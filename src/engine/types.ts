@@ -32,6 +32,7 @@ export type GameEvent =
   | { type: "status"; from: Seat; state: "idle" | "thinking" | "tool"; detail?: string }
   | { type: "sheet"; sheet: CharacterSheet }
   | { type: "state"; state: CampaignState }
+  /** costUsd is the running estimated total for the session, not the cost of this turn */
   | { type: "turn_end"; costUsd: number }
   | { type: "error"; message: string };
 

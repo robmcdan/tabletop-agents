@@ -690,8 +690,9 @@
         loadWorld();
         break;
       case "turn_end":
-        S.cost += Number(ev.costUsd) || 0;
-        $("#cost").textContent = "$" + S.cost.toFixed(4);
+        // The engine reports the session's running total, so show it rather than summing.
+        S.cost = Number(ev.costUsd) || S.cost;
+        $("#cost").textContent = "$" + S.cost.toFixed(2) + " session";
         for (const [seat, live] of S.live) { live.node.classList.remove("live"); S.live.delete(seat); }
         S.settled.clear();
         S.pendingEcho.length = 0;
@@ -714,7 +715,7 @@
       $("#panes").innerHTML = "";
       S.panes.clear();
       S.cost = 0;
-      $("#cost").textContent = "$0.0000";
+      $("#cost").textContent = "$0.00 session";
       S.to = new Set(["coordinator"]);
       S.activeTab = null;
       S.world = "";

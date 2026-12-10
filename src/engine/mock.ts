@@ -449,7 +449,7 @@ export function createMockEngine(slug: string): GameEngine {
       emit({ type: "state", state: structuredClone(state) });
     } finally {
       for (const s of ["coordinator", "dm", "scribe", ...MOCK_SEAT_IDS.players]) emit({ type: "status", from: s, state: "idle" });
-      emit({ type: "turn_end", costUsd: aborted ? 0.004 : 0.0123 + turn * 0.0017 });
+      emit({ type: "turn_end", costUsd: 0.0123 * (turn + 1) + (aborted ? 0.004 : 0) });
       running = false;
     }
   };
