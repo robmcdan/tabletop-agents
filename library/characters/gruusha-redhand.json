@@ -1,0 +1,28 @@
+{
+  "id": "gruusha-redhand",
+  "blurb": "An orc field-surgeon and war-priest who has stitched more wounds than she has made and is not sure which count matters more.",
+  "pick": { "name": "Gruusha Redhand", "species": "orc", "lineage": null, "class": "cleric", "background": "soldier", "alignment": "neutral good", "level": 1 },
+  "personality": {
+    "traits": [
+      "Checks everyone's wounds, feet, and water each evening and will not be argued out of it.",
+      "Laughs loudly at bad jokes and not at all at good ones."
+    ],
+    "ideals": ["The dead do not need me. Everyone else does."],
+    "bonds": ["The Hollowmere Surgeons' Guild, the mixed company of healers that took her in after the Marcher wars and gave her the first letters after her name."],
+    "flaws": [
+      "She cannot stand to see a wound untreated and has gone to heal enemies in the middle of a fight, which has got her friends hurt.",
+      "Grimly certain that everyone she likes will die, and it makes her distant when they most need her close."
+    ],
+    "appearance": "A tall, heavy-boned orc of about forty with grey-green skin, one broken tusk, and a face deeply lined by weather and concentration. Her hands and forearms are stained reddish-brown from the dye the Surgeons' Guild uses to mark its members, and she wears a healer's apron over mail.",
+    "backstory": "Gruusha was a file-closer in the Ninth Marcher Company, which meant she stood at the back of the line and dealt with whoever came through. That is a killing job. After Hollow Ford there were four hundred wounded on the near bank and six surgeons, and one of them put a needle in her hand and told her to sew. She found she could, and she found that when she prayed over a bad one, as the Ninth's chaplain had taught them all to do, something sometimes answered. She did not go home at the peace. She went to Hollowmere, where the Surgeons' Guild takes anyone who can learn, and spent two years in a lecture hall with dwarves and halflings and one very patient human who taught her to write a clean chart. The Guild says she is a surgeon. Her god, whom she calls the Keeper of the Door because that is what the chaplain called it, says she is a priest. She does not see why both cannot be true. She has come back out on the roads because there is a shortage of healers where the fighting is and a surplus where it is not. She carries a kit that costs more than everything else she owns together. She writes to no one. She keeps a list of names of the ones she could not save, and she reads it on the longest night of the year, and that is enough.",
+    "secrets": [
+      "At Hollow Ford she was the one who told Sergeant Holloway the wounded on the far bank could not be moved. She has never known whether that was true or whether she was too tired to try.",
+      "The Guild's reddish hand-dye is permanent, and she has been told it marks her to certain people as a Guild member who can be held accountable for Guild debts. She has one."
+    ],
+    "goals": [
+      "Set up a surgery in a border town that has none, and train two people to run it.",
+      "Find the Ninth's chaplain, who walked away at the peace, and ask him what the Keeper of the Door actually is."
+    ],
+    "voice": "Gruff, brisk, and practical, with a field-surgeon's habit of giving instructions as questions ('and you are going to sit down now, yes?'). She uses anatomical terms without softening them, says 'good' when she means 'alive', and gets quieter and more exact as a situation gets worse."
+  }
+}

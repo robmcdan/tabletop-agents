@@ -1,0 +1,28 @@
+{
+  "id": "corvin-malk",
+  "blurb": "A halfling bodyguard for hire who used to work for the wrong people and now works for whoever asks nicely and pays on time.",
+  "pick": { "name": "Corvin Malk", "species": "halfling", "lineage": null, "class": "fighter", "background": "criminal", "alignment": "neutral", "level": 1 },
+  "personality": {
+    "traits": [
+      "Stands slightly behind and to the left of whoever he is protecting, always, without being asked.",
+      "Never sits with his back to a door and never comments on it; he just quietly moves the chair."
+    ],
+    "ideals": ["You take the coin, you do the job. Who they are is not the job."],
+    "bonds": ["The Pellam family, the Greywater smugglers who raised him from a dock orphan, employed him for fifteen years, and whom he walked out on with no notice."],
+    "flaws": [
+      "He does not ask questions about the job, which means he has done bad things for bad people and will do so again if the terms are clear.",
+      "Loyalty only runs one way with him: he protects his principal absolutely and has no idea how to be protected back."
+    ],
+    "appearance": "A compact, hard-faced halfling of about forty with close-cut dark hair, a crooked nose, and a quiet stillness that reads as either calm or threat depending on the room. He wears unremarkable leathers, carries a shortsword and three knives, and has a Pellam family anchor tattoo on his wrist he keeps under a cuff.",
+    "backstory": "The Pellams run the river trade in Greywater that the Guild of Locks and Wardens does not, and they are family in the sense that everyone works and nobody leaves. Corvin was a dock orphan who got caught stealing from a Pellam boat at nine and was given the choice of the river or a job. He took the job. By twenty he was standing behind Old Mother Pellam at every meeting, and by thirty he was the one the family sent when someone needed walking home, or walking somewhere else. He was good at it. He does not pretend otherwise. What ended it was not conscience, exactly. It was a job to escort a witness out of town before a trial, and the witness was a girl of fourteen, and Corvin understood halfway across the bridge that he was not escorting her anywhere she would come back from. He turned the cart around, put her on the Watch-house steps, and kept walking. He did not go back for his things. The Pellams have not sent anyone after him yet, which he finds more worrying than if they had. He takes bodyguard work now, for merchants and scholars and the sort of people who go into dangerous places and need someone whose only job is to stand between them and the knife. He is clear about his terms, he is clear about his past, and he does not expect to be liked.",
+    "secrets": [
+      "The witness he saved testified against a Watch captain who was in the Pellams' pay, and the captain is now out and knows whose cart it was.",
+      "He still has the Pellam cipher book, which he took by accident in a coat pocket and has not returned because returning it means a conversation."
+    ],
+    "goals": [
+      "Earn enough to leave the river country entirely and stand behind someone in a city where no one knows the anchor tattoo.",
+      "Find out whether the girl he put on the Watch-house steps is still alive, without anyone knowing he looked."
+    ],
+    "voice": "Terse, flat, almost monotone; he speaks only when there is something to say and then says it in the fewest words that work. He calls his principal 'boss' regardless of who they are, says 'noted' when he disagrees, and describes threats with the same calm he uses for the weather."
+  }
+}

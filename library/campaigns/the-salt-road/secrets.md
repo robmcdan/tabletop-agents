@@ -1,0 +1,11 @@
+# The Salt Road: secrets
+
+1. **The coffin holds the Fourth Company's pay.** Three hundred gold in Marcher crowns in a strongbox beneath the body, taken by Elias Marsh from the paymaster's tent at Hollow Ford the night of the peace. Ada knows. Pim does not, yet. The lead seal was done by a Saltquay plumber who was paid very well and has told one person, which is how Ruth's source heard.
+
+2. **Captain Ruth is not a thief, by her own lights.** She was a Fourth Company sergeant, never paid, and has fed forty ex-soldiers in the Hangings for six years. She believes the chest is theirs, which is not unreasonable. She will not kill the widow to get it and has ordered her people accordingly. She will take it by any other means, and if the party kills her people, that order changes. She can be bargained with: a share, or the chest delivered to Coldbrook as pay to the village's own dead soldiers' families, which is close to what Elias intended and would satisfy her if the party can get her to see it that way.
+
+3. **Pim is Ruth's nephew.** He took the driving job on her instruction to find out what was in the coffin. He has not found out, because Ada never lets him near it, and he has grown fond of Ada and the mule in equal measure. He will confess if the party gives him a reason to; he will also warn Ruth of the party's plans unless he has been turned.
+
+4. **Coldbrook will refuse the body.** The village knows Elias as the clerk who vanished with the pay. Hob Marsh, his brother, has spent thirty years living that down. If the chest is simply handed over, Coldbrook's elders will take the money and still bury Elias outside the palisade. If the party makes the restitution public and names the dead soldiers' families as the recipients, Hob can swing the village to bury him inside. This is the campaign's real ending and the party has to earn it with words, not steel.
+
+5. **The thing in the Drowned Wood is a Ghoul**, the remains of a Fourth Company deserter who drowned on the causeway, and it knows the Marcher crowns by their chime. It will go for the coffin on the ferry. If the party opens the coffin to understand why, they learn the truth before Ada tells them, and Ada will know they looked.

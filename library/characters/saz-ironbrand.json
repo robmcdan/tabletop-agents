@@ -1,0 +1,28 @@
+{
+  "id": "saz-ironbrand",
+  "blurb": "A dragonborn temple-guard turned paladin who took her oath over the body of a stranger and has been trying to live up to it since.",
+  "pick": { "name": "Saz Ironbrand", "species": "dragonborn", "lineage": null, "class": "paladin", "background": "acolyte", "alignment": "lawful good", "level": 1 },
+  "personality": {
+    "traits": [
+      "Introduces herself with her full name and her oath, every time, to everyone, including innkeepers.",
+      "Cannot pass a shrine of any god without stopping to tidy it."
+    ],
+    "ideals": ["Every person is owed a defender. If no one else will stand there, I will."],
+    "bonds": ["The Shrine of the Open Door on the Pilgrim Road, which turned no one away and where she stood guard for six years."],
+    "flaws": [
+      "She announces her intentions before acting, including to enemies, because she believes ambush is beneath her oath.",
+      "Rigid about rules of hospitality to the point of defending people who are plainly about to betray her."
+    ],
+    "appearance": "A tall dragonborn with scales the colour of old coin, a heavy jaw, and amber eyes. She wears scale armour polished to a dull glow, a white tabard with an open-door sigil, and carries a longsword and a shield with a dent she refuses to have beaten out.",
+    "backstory": "The Shrine of the Open Door sits where the Pilgrim Road crosses the Greywater, and its rule is simple: anyone may enter, anyone may stay one night, and no one is asked why. Saz was raised there, the egg left in the porch during a winter when a lot of things were left. She grew up as a lay guard, which mostly meant breaking up fights between pilgrims and carrying the elderly across the ford. Six years into that work, a man was stabbed on the shrine steps by someone who had shared his bread the night before. Saz got to him too late. She does not know who he was; he had no papers and no one came. She sat with the body through the night, and by morning she had sworn something, out loud, without planning to, and in the days after she found that her prayers had started to do things. The shrine's elders told her this was not a thing they could train. So she walked. She has been a year on the roads, taking work that puts her between people and harm, which turns out to be most work. She is not a good judge of character and knows it, so she has decided to defend everyone and let the gods sort the rest. She writes to the shrine. They write back with the names of the dead they have buried, in case one of them is her stranger.",
+    "secrets": [
+      "She recognised the killer on the shrine steps, from a pilgrimage years before, and let him walk past her because she had not yet understood what she was seeing. She has never said so.",
+      "Her prayers have stopped answering for a week at a time, twice, and both times it was after she lied to protect someone."
+    ],
+    "goals": [
+      "Find out the dead stranger's name and bring it back to the shrine so it can be said over his grave.",
+      "Find the killer and bring him to a judge, not a sword."
+    ],
+    "voice": "Formal, warm, and slightly too loud, with the cadence of someone who learned speech by reading aloud. She uses full titles, thanks people for things they did not do on purpose, and says 'by the open door' as an oath, a greeting, and a prayer depending on the tone."
+  }
+}

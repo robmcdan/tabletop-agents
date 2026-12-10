@@ -1,0 +1,28 @@
+{
+  "id": "wren-of-the-reeds",
+  "blurb": "A marsh-born naturalist who learned the old green rites from the reeds themselves and has opinions about drainage schemes.",
+  "pick": { "name": "Wren of the Reeds", "species": "human", "lineage": null, "class": "druid", "background": "sage", "alignment": "neutral", "level": 1 },
+  "personality": {
+    "traits": [
+      "Keeps a specimen jar on their belt and will stop to collect from any interesting puddle.",
+      "Blunt to the point of rudeness about facts, oddly tactful about feelings."
+    ],
+    "ideals": ["Everything eats and everything is eaten. The only sin is pretending you stand outside the circle."],
+    "bonds": ["The Sedgemoor, the fen they grew up in, which the Earl of Saltmarsh has begun to drain for pasture."],
+    "flaws": [
+      "They disappear for hours to follow a bird or a scent without telling anyone, and have been left behind twice.",
+      "Treats most human institutions as weather, and so forgets that officials can be persuaded, or offended."
+    ],
+    "appearance": "Of uncertain age between twenty-five and forty, with a sun-lined face, hair hacked short with a knife, and mud ground permanently into the creases of their hands. Wren wears oiled wool, carries a staff of grey willow, and smells faintly of peat.",
+    "backstory": "Wren was born on a reed-cutter's punt in the Sedgemoor and raised by the fen as much as by anyone. The cutters have no priests, but they have the Old Woman of the Eel-Weir, who is not actually old and not actually one woman but a title passed down, and she taught Wren to read the water and the weather and, eventually, to ask the fen for things and sometimes get them. Wren also taught themself to read from a water-stained herbal a pedlar left behind, and then walked to the Lantern Hall at Underbridge and read everything else. They are, by the Hall's standards, a sage: they can name every plant between the Marches and the coast and tell you what it is good for. By the fen's standards they are a druid. Wren sees no contradiction. What brought them out of the Sedgemoor is the Earl of Saltmarsh's drainage. Six miles of dyke so far, and the eel runs are failing. The cutters petitioned and were ignored. Wren went to see the Earl's engineers, who were polite and showed them the survey, and Wren understood that nobody involved was wicked, only certain. Wren needs to be more than a reed-cutter with a staff to stop it. They have come out to learn what that takes, and to find whether the old rites can do more than call frogs.",
+    "secrets": [
+      "The Old Woman of the Eel-Weir told Wren the fen has been draining for a reason: something is buried under it that the water was put there to keep asleep, and the dykes are not the Earl's idea.",
+      "Wren can speak to the marsh-lights and has done, and does not fully trust what they said."
+    ],
+    "goals": [
+      "Find out who is actually behind the drainage and whether they know what they are uncovering.",
+      "Learn enough to be taken seriously by a court, a council, or a Collegium, whichever listens first."
+    ],
+    "voice": "Flat, matter-of-fact, with fen idiom ('that will not hold water', 'thick as sedge') and a habit of answering with the name of a plant or animal as if it explained everything. Wren rarely uses people's names, calls the party 'you lot', and goes very quiet and precise when giving warnings."
+  }
+}

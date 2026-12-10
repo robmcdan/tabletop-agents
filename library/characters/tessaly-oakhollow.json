@@ -1,0 +1,28 @@
+{
+  "id": "tessaly-oakhollow",
+  "blurb": "A halfling fiddler who runs a very good con and a very bad tavern act, and is only honest about which is which when drunk.",
+  "pick": { "name": "Tessaly Oakhollow", "species": "halfling", "lineage": null, "class": "bard", "background": "criminal", "alignment": "chaotic good", "level": 1 },
+  "personality": {
+    "traits": [
+      "Learns the name of every servant, stable hand, and kitchen boy within an hour of arriving somewhere.",
+      "Narrates other people's lives back to them slightly improved, and most of them like it."
+    ],
+    "ideals": ["Rich people have too much and poor people have stories. I move things from one pile to the other."],
+    "bonds": ["Her cousin Fennick, who took the fall for a job they ran together and is serving six years in the salt pits at Greywater."],
+    "flaws": [
+      "She cannot resist an audience, and will keep performing past the moment she should have left.",
+      "Believes she can talk her way out of anything, and so does not plan for the times she cannot."
+    ],
+    "appearance": "A round-faced halfling with copper curls tied up in a scarf, bright dark eyes, and a fiddle case worn pale at the corners. She wears patched travelling clothes with one deliberately good waistcoat so she can pass as a touring musician or a runaway's maid depending on the room.",
+    "backstory": "Tessaly's family are tenant farmers in the Oakhollow bottoms, honest people who thought she would be a wheelwright's wife. She can fix a wheel. She can also play fourteen instruments badly and three very well, and at sixteen she walked to the market town with the fiddle and discovered that people will pay to be told they are interesting. The con came later, after she fell in with a crew in Greywater that worked the merchant inns: she played the common room, read the crowd, and told the crew which doors upstairs had money behind them. It went well for two years. Then a job went wrong and Fennick, her cousin, who had only come along to carry the lute, was the one the Watch caught on the stairs. She has been working toward his release since, which in Greywater means a fine she cannot pay or a judge she cannot reach. She is honest about being a thief and dishonest about nearly everything else. She genuinely likes people, which is how she is good at this, and she is aware that it is also why she keeps getting hurt by them. She joined up with adventurers because they go into rich places and come out with things, and nobody asks a bard why she is there.",
+    "secrets": [
+      "She knows which judge in Greywater takes bribes and how much, because she already paid him once and he kept the money without releasing Fennick.",
+      "She has been quietly writing down everything the party says and does, in a cipher, because a good story is worth money and she has not decided who to sell it to."
+    ],
+    "goals": [
+      "Get Fennick out of the salt pits, by payment or by pry bar.",
+      "Write one song she would be proud of if she were sober."
+    ],
+    "voice": "Fast, warm, full of asides and tangents that circle back to the point just when you had given up on it. She uses pet names freely ('love', 'my duck'), mimics other people's accents without noticing, and when she is actually serious she drops to a quiet, plain voice with no music in it at all."
+  }
+}

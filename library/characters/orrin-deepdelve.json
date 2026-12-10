@@ -1,0 +1,28 @@
+{
+  "id": "orrin-deepdelve",
+  "blurb": "A dwarven temple-keeper who was sent out into the world because his elders decided his questions were better asked somewhere else.",
+  "pick": { "name": "Orrin Deepdelve", "species": "dwarf", "lineage": null, "class": "cleric", "background": "acolyte", "alignment": "lawful good", "level": 1 },
+  "personality": {
+    "traits": [
+      "Keeps a written ledger of every kindness done to him so he can repay each one exactly.",
+      "Asks 'and then what?' until people run out of answers, which they find either clarifying or infuriating."
+    ],
+    "ideals": ["The law is a tool for protecting the weak. When it does the opposite, the law is broken and must be mended, not obeyed."],
+    "bonds": ["The Hearth of the Deep Forge, the temple under Kalderhal where he swept floors for twenty years and where his mother still keeps the kitchen."],
+    "flaws": [
+      "He will not lie, even when a lie would save a life, and he has not yet had to find out how far that goes.",
+      "Holds grudges with the patience of stone and does not notice he is doing it."
+    ],
+    "appearance": "A stocky dwarf of middle years with a chestnut beard braided into two plain plaits, soot-dark eyes, and hands scarred from forge work. He wears a simple grey robe over mail, and a hammer-shaped pendant of iron, not gold, on a leather cord.",
+    "backstory": "The Hearth of the Deep Forge teaches that the god of the anvil made the world by hammering, and that every honest labour is a kind of prayer. Orrin believed it, still does, and spent twenty years as a lay brother keeping the forge-temple lit and the kitchens fed. He also kept asking why the temple's tithe went to the Clan Council rather than to the miners' widows it was meant for. The third time he asked it in open assembly, the Elder-Smith told him, kindly, that the god clearly wished him to carry the faith to the surface, and gave him a letter of introduction, a mace, and a sunrise departure. He has taken this at face value. Orrin is not bitter. He thinks the Elder-Smith is probably right that he was not built to keep quiet in a hall, and he thinks the surface has more than enough broken things that need a hammer. He has been walking from town to town for a year, mending what he can: roofs, bones, arguments. He is in no hurry. He writes to his mother each month and tells her the truth about where he is and what he is doing, and she writes back telling him who in the clan has died and what the Council has stolen now.",
+    "secrets": [
+      "His mother's last letter named the Council member who diverted the widows' tithe, and Orrin has decided that when he is strong enough, he is going home to deal with it.",
+      "He has started to doubt that his god hears him, and has been healing people on faith he is not sure he has."
+    ],
+    "goals": [
+      "Grow strong enough, in body and in reputation, to go back to Kalderhal and not be sent away again.",
+      "Find a surface community that actually needs a temple and build one, with his own hands."
+    ],
+    "voice": "Deliberate and unhurried, with the slight formality of someone who learned the common tongue from scripture. He uses craft metaphors without noticing ('this plan has a cold shut in it'), says 'well now' before disagreeing, and gives blessings as goodbyes."
+  }
+}

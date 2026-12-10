@@ -1,0 +1,40 @@
+{
+  "id": "haskel-brightmoor",
+  "blurb": "A dockside card-sharp whose luck turned out to be sorcery, which was wonderful right up until it set a table on fire.",
+  "pick": {
+    "name": "Haskel Brightmoor",
+    "species": "human",
+    "lineage": null,
+    "class": "sorcerer",
+    "background": "criminal",
+    "alignment": "chaotic good",
+    "level": 1
+  },
+  "personality": {
+    "traits": [
+      "Shuffles something constantly: cards, coins, pebbles. His hands are never still.",
+      "Takes the first bite of any shared meal and the first turn in any dangerous door, out of a vague sense that someone has to."
+    ],
+    "ideals": [
+      "Luck is not fair, so people have to be. Take from the ones who can afford it and tip heavily."
+    ],
+    "bonds": [
+      "His little sister Nell, who keeps the family stall at Saltquay market and thinks he is a clerk."
+    ],
+    "flaws": [
+      "He bets when he is scared, with money, with words, with his life, and he is scared more than he lets on.",
+      "Charming to strangers and careless with friends, who get the leftover attention."
+    ],
+    "appearance": "Twenty-two, slight and quick, with sandy hair that will not lie flat and a dockside tan that stops at the collar. A faint pattern like frost on glass shows on the backs of his hands when he uses magic and fades afterwards. He dresses like a man who won the clothes.",
+    "backstory": "The Brightmoors sell fish at Saltquay and have done for four generations, and Haskel was meant to be the fifth. He was better at the card tables behind the fish market than at gutting, and by eighteen he was making more at one than the other. He always said he was lucky. He was, in the sense that cards turned over in his favour more than they should have, and dice landed well, and the one time a dockside tough grabbed him by the throat the tough let go with a yell and a hand that blistered. Haskel put that down to a hot lamp. Then, eight months ago, in a private game above a chandler's shop with real money on the table, he was caught with a card he had not palmed, and in the moment the knives came out the whole table went up in blue flame. Nobody died. The chandler's shop did not survive. Haskel left Saltquay that night and has been working out what he is ever since. One hedge-wizard told him it was bloodline, and that bloodlines were not her area. He sends money to Nell with letters about a clerkship in a city he has never seen. He has learned to do small things on purpose now: a flame, a push, a lucky draw. He takes work with people who go into danger because it turns out he is useful there, and because the magic, when he is frightened, wants out.",
+    "secrets": [
+      "The card he was caught with really was marked; he cheats, has always cheated, and the magic has been quietly helping him do it since he was a boy.",
+      "The chandler's shop had a family living above it. They got out. He did not check, and only learned they had lived when he read it a month later."
+    ],
+    "goals": [
+      "Learn enough control that he never sets a room on fire by accident again.",
+      "Pay back the chandler in secret, in full, before Nell ever hears the story."
+    ],
+    "voice": "Easy, glib, patter-quick, with dock slang and a gambler's habit of framing everything as odds ('three to one she is lying'). He deflects with jokes, calls people 'squire' or 'captain', and stammers slightly, just once, when something actually frightens him."
+  }
+}

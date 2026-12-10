@@ -1,0 +1,28 @@
+{
+  "id": "marrick-sunder",
+  "blurb": "A goliath shieldbreaker from the high passes who took a lowland contract for money and stayed because he found he liked being argued with.",
+  "pick": { "name": "Marrick Sunder", "species": "goliath", "lineage": "stone-giant", "class": "barbarian", "background": "soldier", "alignment": "neutral", "level": 1 },
+  "personality": {
+    "traits": [
+      "Keeps score. Every contest, every argument, every drink. He will tell you the tally if you ask and sometimes if you do not.",
+      "Sits on the ground rather than break another chair."
+    ],
+    "ideals": ["Strength is a debt. If you have it and do not use it for the ones who do not, you are a thief."],
+    "bonds": ["His shield-sister Ketta, who stayed in the passes to lead the clan's war-band and who he believes is the better of the two of them."],
+    "flaws": [
+      "He turns every disagreement into a contest and cannot leave one unfinished, even when the other party has stopped playing.",
+      "Lowlanders look fragile to him, and he underestimates them until one proves otherwise, which has cost him."
+    ],
+    "appearance": "Over seven feet tall, grey-skinned and marked with the pale stone-lines of his ancestry across his shoulders and brow, with a shaved head and a short black beard. He carries a greataxe with a haft wrapped in red cord, one knot per year of service.",
+    "backstory": "The Sunder clan holds the Thunderhead passes and hires its young out to the lowland lords as shock troops, two years at a time, for salt and iron the mountain cannot grow. Marrick went down at nineteen with eleven others and came back at twenty-one with eight. That is a normal count. He went down again at twenty-three, and that time he did not come back on schedule. The company he served with was a mixed lowland outfit: humans, a dwarf, two halflings who ran the supply wagon and cheated at dice. Marrick had never been argued with before. In the passes, the strongest speaks and the rest listen. In the lowlands the halflings talked over him and were right about half the time, and he found he wanted to know which half. The company disbanded at the peace. The halflings opened an inn. The dwarf went home. Marrick, who had eighteen months left on his clan contract and a reputation that gets him hired, went looking for another company to be argued with. He sends his pay up the mountain as his contract requires and keeps a little back, which the contract does not allow. He wants to see the sea before he goes back up. He has been told it is very large and he does not believe it.",
+    "secrets": [
+      "He is six months overdue on his clan contract and has not written to tell them why; by Sunder law, Ketta is obliged to come down and fetch him, and he is half hoping she will.",
+      "He lost a contest of strength to a halfling, by a trick, and has never told anyone because the halfling asked him not to and he keeps his word."
+    ],
+    "goals": [
+      "See the sea and decide whether it is as large as people say.",
+      "Find out whether a lowland company would follow him if he led it, before he has to go home and lead his own."
+    ],
+    "voice": "Deep, slow, and literal; he does not do metaphor and asks what one meant if someone uses one. Sentences are short declaratives, numbers are exact ('I have beaten you four times, you have beaten me twice'), and he laughs rarely but completely, a single loud bark."
+  }
+}

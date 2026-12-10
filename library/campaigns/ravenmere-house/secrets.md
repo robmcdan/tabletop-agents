@@ -1,0 +1,11 @@
+# Ravenmere House: secrets
+
+1. **The payments.** Osric Ravenmere's ledger in the study lists eleven names, dates, and the words "to the chapel" beside each. The first seven are servants. The last four are his children. Alys's "recovery" is recorded between the third and fourth entries. Reading the ledger aloud, in full, is recitation under the compact's terms (the ledger is its schedule of payments) and binds the reader as a successor party. Lady Mabyn knows because her grandfather, the one Ravenmere who returned to the House in sixty years, read it, and died of something slow a year later.
+
+2. **The heirs want the compact, not the House.** Edwin believes the compact can be re-executed with a different price, something cheaper than children, and that it will make him Lord of a Sedgemoor estate once the Earl's drainage turns the fen into pasture. He wrote to the Earl's engineer to open the sluice early. He has not told Mabyn. Mabyn has worked it out and is deciding whether to stop him or leave.
+
+3. **Alys Ravenmere is not a ghost.** She is alive, sixty years later, in the undercroft chapel, held by the compact at the moment of her recovery. She is lucid, courteous, and remembers everything. The compact requires her to be fed and she cannot refuse it; when the water was high she slept, and nothing was fed. Now it is low. She would rather be dead and will say so, clearly, which is the hardest conversation in the campaign. Treat her as a **Wight** (`wight`) for stats, with full intelligence and her own voice.
+
+4. **The fen-folk did it on purpose.** Sixty years ago the Old Woman of the time understood what the bell meant, could not get into the House, and drowned the island instead, with the Ravenmere children's bodies still in the chapel and Alys still alive. The fen-folk have kept the weir and the rules ever since as penance as much as protection. The current Old Woman will tell the party this only if they have held the walkway.
+
+5. **The counterparty has other contracts.** The undercroft library holds six old-empire compacts with the same counterparty's seal, from other houses. Only Ravenmere's was executed. The others are unsigned and could be. The Collegium at Ashford would pay a great deal for them. So would Dorran Ashvale's patron, who is the same counterparty and is, through him, watching the party's progress with interest.

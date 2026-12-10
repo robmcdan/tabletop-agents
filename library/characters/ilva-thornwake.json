@@ -1,0 +1,28 @@
+{
+  "id": "ilva-thornwake",
+  "blurb": "A wood elf border scout who served thirty years in a human militia and finds she cannot go back to a forest that has not noticed she left.",
+  "pick": { "name": "Ilva Thornwake", "species": "elf", "lineage": "wood-elf", "class": "ranger", "background": "soldier", "alignment": "neutral good", "level": 1 },
+  "personality": {
+    "traits": [
+      "Speaks to animals and children in the same tone, which is to say more gently than to anyone else.",
+      "Will stop a conversation mid-sentence to listen to something nobody else heard, and is usually right."
+    ],
+    "ideals": ["Protect the ones who are passing through. The land will outlast all of us; people will not."],
+    "bonds": ["The village of Coldbrook on the Ashen Marches, whose children she taught to track and whose dead she helped bury for three decades."],
+    "flaws": [
+      "She assumes she is the only competent person in any group and quietly redoes other people's work.",
+      "Grief makes her reckless; she has walked into fights she should have walked around because someone reminded her of someone."
+    ],
+    "appearance": "Tall and lean, with weather-browned skin, grey-green eyes, and dark hair worn in a single soldier's braid going silver at the temples. Her leathers are militia issue, patched many times, with the Coldbrook ash-leaf badge still stitched at the shoulder.",
+    "backstory": "I was born in the Thornwake, the old forest beyond the Ashen Marches, and I left it at sixty because I was bored. That is the truth and my kin found it embarrassing. The humans of Coldbrook needed scouts against the hill raiders and did not care what I was, only whether I could read a trail. I could. I stayed one season, then ten, then thirty. I taught two generations of their children to walk quietly. I buried the first generation's parents and some of the children too. When the militia was absorbed into the Marcher levies and the levies were disbanded, I went back to the Thornwake and found that thirty years is nothing there. The same trees, the same arguments, my mother asking if I had eaten. I lasted a month. What I learned on the Marches is that short-lived people burn brighter and need more watching, and that I like watching them. So I came back out. I take work that keeps the roads safe and I avoid work that does not. I visit Coldbrook when I can. The ones I taught are grey now. Their grandchildren know me as the elf who comes at midsummer and makes everyone practice with the bow. That is a good thing to be. I would like to be it for a while longer.",
+    "secrets": [
+      "The hill raiders she fought for thirty years were being paid by a Marcher lord to keep the levies funded, and she found out from a dying one; she has told no one because she does not know whom to tell.",
+      "She has outlived three lovers in Coldbrook and has decided, without telling anyone, not to take a fourth."
+    ],
+    "goals": [
+      "Find proof of who paid the raiders, and find someone with the power to act on it.",
+      "Teach at least one person in this party to move quietly enough that she stops worrying about them."
+    ],
+    "voice": "Quiet, economical, with long pauses she does not feel any need to fill. She names things precisely (not 'a bird', but 'a jay, alarmed, north'), uses 'child' for anyone under forty regardless of species, and answers hard questions with a question about what you plan to do with the answer."
+  }
+}

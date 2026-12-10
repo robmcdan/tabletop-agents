@@ -1,0 +1,28 @@
+{
+  "id": "vesper-lowe",
+  "blurb": "A tiefling street-singer and burglar whose songs are mostly true and whose alibis mostly are not.",
+  "pick": { "name": "Vesper Lowe", "species": "tiefling", "lineage": "chthonic", "class": "bard", "background": "criminal", "alignment": "chaotic neutral", "level": 1 },
+  "personality": {
+    "traits": [
+      "Collects rumours the way other people collect coins, and will trade one for one, never for free.",
+      "Sings under their breath while working, which they know is a bad habit and cannot stop."
+    ],
+    "ideals": ["Every locked door is a story someone wants to keep. I only steal the ones worth telling."],
+    "bonds": ["The Lamplighters, a loose crew of Ashford street performers and petty thieves who share a loft over a dyer's and who are the closest thing Vesper has to a family they chose."],
+    "flaws": [
+      "They cannot keep a secret that would make a good verse, and have lost two friends by singing something true in a crowded room.",
+      "Assumes everyone is working an angle, and treats sincerity as a particularly clever one."
+    ],
+    "appearance": "Ashen-grey skin, dark backswept horns, and eyes with no visible white, deep violet from edge to edge. Vesper is slim and quick, wears layers of mismatched finery acquired from other people's wardrobes, and carries a small lute slung across the back like a weapon.",
+    "backstory": "Vesper came up in the Dyers' Quarter of Ashford, where the river runs whatever colour the vats were that day and nobody looks twice at a tiefling because there are stranger things in the water. Their mother ran a wash-house and taught Vesper the songs the dye-workers sing to keep time; their father, a sometime musician, taught them the rest and then went north with a company and sent back one letter. Vesper did not take that personally. Vesper sang in the market by twelve and climbed in windows by fifteen, and the two trades fed each other: a singer hears everything, and a thief who knows which merchant is away, which clerk is in debt, which house has a new strongbox, does not need luck. The Lamplighters formed around Vesper's loft almost by accident, a dozen performers and pickers who needed somewhere to sleep, and Vesper, without meaning to, became the one who decided who got which job. That worked until a Lamplighter named Oska sold out a job to the Ashford Watch, and two of the crew went to the cells, and Vesper, who had written a song about the job that night, could not prove it was not the song that did it. They left town for a while. They tell people they are touring. They are, mostly, looking for the kind of story that pays off a lawyer, and for Oska.",
+    "secrets": [
+      "It was the song. A Watch informer heard it in the Dyer's Arms and worked the rest out. Vesper suspects this and has not let themself confirm it.",
+      "They are carrying a letter stolen from a noble's desk that names a Collegium fellow as a buyer of stolen manuscripts, and they have not decided whether to sell it, sing it, or burn it."
+    ],
+    "goals": [
+      "Get the two jailed Lamplighters out, by fee or by proof that Oska lied.",
+      "Write a song that is entirely true and sing it somewhere it cannot hurt anyone."
+    ],
+    "voice": "Musical and quick, with a half-smile audible in every sentence; they rhyme by accident and apologise for it. Vesper uses Dyers' Quarter slang ('vat-blind' for drunk, 'a clean rinse' for an escape), calls everyone 'darling' or 'friend' interchangeably, and when genuinely rattled the performance drops and the sentences get short and ugly."
+  }
+}

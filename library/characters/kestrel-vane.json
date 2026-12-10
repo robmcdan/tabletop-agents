@@ -1,0 +1,28 @@
+{
+  "id": "kestrel-vane",
+  "blurb": "A river-town pickpocket who got good enough to be noticed and left before the noticing turned into an arrest.",
+  "pick": { "name": "Kestrel Vane", "species": "human", "lineage": null, "class": "rogue", "background": "criminal", "alignment": "chaotic neutral", "level": 1 },
+  "personality": {
+    "traits": [
+      "Counts exits before sitting down and will move seats to get her back to a wall.",
+      "Tells the truth in small things so people will not check the big ones."
+    ],
+    "ideals": ["Nobody owns me. Debts are the only chains I take seriously, so I pay them fast."],
+    "bonds": ["Old Marguerite, the fence on Tanner's Row who taught her to read and never once asked for a cut of her takings."],
+    "flaws": [
+      "If someone is rude to her, she will steal from them on principle, even when the job needs her to stay invisible.",
+      "Cannot leave a locked box alone."
+    ],
+    "appearance": "Mid-twenties, wiry, with cropped dark hair, a nose that was broken once and set well, and a habit of standing with her weight on her toes. She dresses one notch nicer than she can afford so that doormen hesitate.",
+    "backstory": "I grew up in Lowbank, the part of Harrowford that floods every spring, and I learned early that a thing left on a windowsill is a thing that wants a new owner. By fourteen I was working the market, by seventeen I was working the merchants' houses, and by twenty I was good enough that the Guild of Locks and Wardens sent a polite man to tell me I needed to join or stop. I did neither. That was a mistake. The Guild does not hurt people who ignore them; it just makes sure the Watch hears a name. I left Harrowford on a grain barge with a sack of clothes and a set of picks I made myself. I have been moving since. I do honest work when it is there, which is less often than priests pretend, and I do the other kind when it pays. I send money to Marguerite every few months with no return address. She was the only person on Tanner's Row who ever gave me something without wanting it back, and I have never worked out how to say so, so I send coin instead. What I want is a place where my name is not on anyone's list. I have not found it yet. I have found that people who travel with a sword and a cause tend to get paid, and that they need someone who can open doors.",
+    "secrets": [
+      "The job that finally got her name to the Watch was a house she robbed for the Guild itself; they framed her to keep their own hands clean, and she has the ledger page that proves it.",
+      "She still has a stolen signet ring she has never dared sell, because she does not know whose it is."
+    ],
+    "goals": [
+      "Earn enough to buy Marguerite out of Tanner's Row.",
+      "Find out who the signet ring belongs to without getting caught holding it."
+    ],
+    "voice": "Short sentences, quick, clipped, with a river-town accent that drops the ends of words when she is relaxed and sharpens when she is lying. She answers questions with questions, calls people 'friend' when she does not trust them, and goes quiet rather than loud when she is angry."
+  }
+}

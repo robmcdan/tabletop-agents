@@ -1,0 +1,28 @@
+{
+  "id": "pell-quickwhistle",
+  "blurb": "A rock gnome archivist who left the catalogue halls with a theory about old magic and no one left to argue it with.",
+  "pick": { "name": "Pell Quickwhistle", "species": "gnome", "lineage": "rock-gnome", "class": "wizard", "background": "sage", "alignment": "neutral good", "level": 1 },
+  "personality": {
+    "traits": [
+      "Takes notes on everything, in a shorthand nobody else can read, and references them mid-conversation.",
+      "Gets visibly delighted by being wrong, because it means there is something new to learn."
+    ],
+    "ideals": ["Knowledge kept secret rots. Write it down, copy it twice, give one copy away."],
+    "bonds": ["The Lantern Hall at Underbridge, the public library Pell catalogued for twelve years, and the apprentice Dessa who is now doing the job alone."],
+    "flaws": [
+      "Pell cannot stop explaining once started and has talked through two ambushes and one proposal of marriage.",
+      "Trusts anyone who shows an interest in the work, which is exactly how the theory got stolen the first time."
+    ],
+    "appearance": "A small, round gnome with wild grey-brown hair, ink-stained fingers, spectacles pushed up on the forehead and forgotten, and a satchel that is heavier than it looks. Pell wears a many-pocketed coat in a colour that was once green.",
+    "backstory": "The Lantern Hall is the only free library between the Marches and the sea, and Pell spent twelve years there cataloguing other people's donations. Most of it was sermons and tax rolls. Some of it was not. Over those years Pell noticed something in the margins of five unrelated books by five unrelated authors: the same diagram, drawn the same way, with the same mistake in it. Pell wrote a monograph arguing that the diagram was a fragment of a working, a pre-imperial spell structure that nobody had reassembled, and sent it to the Collegium at Ashford for review. The Collegium declined to publish. Eight months later a Collegium fellow published something very similar under his own name, with the mistake corrected, and Pell understood that the review process had worked as designed, for him. Pell is not angry. Pell is curious, which in a gnome is a more durable condition. Pell left the Hall with a letter of leave, a spellbook built from the Lantern's own holdings, and a list of nine places where the diagram might appear in the wild: old shrines, a barrow or two, a bathhouse. Pell has been to three. Adventurers go to the kind of places on the list, and they tend to need someone who can read the inscription before they touch it.",
+    "secrets": [
+      "The corrected diagram the Collegium fellow published is still wrong, and Pell knows what the actual correction is and has told no one, because the last time went badly.",
+      "Pell has been forging Dessa's signature on the Lantern Hall's letters of leave to extend the sabbatical indefinitely."
+    ],
+    "goals": [
+      "Find the diagram in the field, intact, and reassemble the working before anyone from the Collegium does.",
+      "Get Dessa an assistant, which means getting the Hall money, which means finding something worth selling to it."
+    ],
+    "voice": "Quick and bright, in long sentences stacked with subordinate clauses and parenthetical corrections of things just said. Pell says 'oh, now' when something is interesting and 'hm, no' when it is not, addresses everyone as 'colleague', and tends to answer the question that should have been asked rather than the one that was."
+  }
+}

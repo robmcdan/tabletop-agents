@@ -1,0 +1,28 @@
+{
+  "id": "dorran-ashvale",
+  "blurb": "A tiefling scholar of contract law who read one contract too closely and is now bound by it.",
+  "pick": { "name": "Dorran Ashvale", "species": "tiefling", "lineage": "infernal", "class": "warlock", "background": "sage", "alignment": "neutral", "level": 1 },
+  "personality": {
+    "traits": [
+      "Reads every document twice before signing, including inn registers, and comments on the drafting.",
+      "Polite to a fault, especially to people he dislikes; the politeness gets colder, not warmer."
+    ],
+    "ideals": ["A bargain is sacred, which is exactly why you must read it. The gods do not punish the careless; the careless punish themselves."],
+    "bonds": ["His former students at the Ashford Collegium, three of whom still write to him as if nothing happened, which he finds harder than the ones who stopped."],
+    "flaws": [
+      "He negotiates everything, including things that should simply be given, and has lost friends over the terms.",
+      "Will not admit he is in over his head until he is drowning."
+    ],
+    "appearance": "A lean, precise tiefling with dark red skin, small back-curving horns he keeps filed smooth, and a neat black beard. He wears a scholar's dark coat with ink-cuffs, and gloves he does not take off at table.",
+    "backstory": "I lectured on contract law at the Ashford Collegium for eleven years, which is a long time to study how people trap each other with words. I was good at it. I was asked to examine a document that had come into the Collegium's holdings, a purported infernal compact from the old empire, and determine whether it was genuine. It was. It was also unexecuted: it named a counterparty and left a line for a signature that no one had ever supplied. I will say plainly that I read it aloud, in full, because that is how one checks the drafting, and I will say equally plainly that I did not sign it. I did not have to. The compact's terms treat recitation as assent. I have since learned a great deal about the counterparty, who is patient and courteous and has very long-term interests, and who has yet to ask me for anything I would call wrong. That is what worries me. I left the Collegium before it could dismiss me. I now take work in the field, partly because the compact's interests seem to run that way and partly because the field is where the old documents are, and I believe I can find the one that lets me out. The counterparty knows I am looking. It said it would be disappointed if I were not.",
+    "secrets": [
+      "The compact's price, so far, has been small favours: a letter delivered, a door left unlocked. He has stopped asking what they were for.",
+      "He kept a copy of the compact and has found what he thinks is a flaw in its execution clause, but testing it means saying the words again."
+    ],
+    "goals": [
+      "Find the old-empire archive at Ravenmere, which the compact's own recitals reference, and read what else was signed there.",
+      "Get one honest, unconditional gift accepted from him by someone, without negotiating it."
+    ],
+    "voice": "Measured, dry, and exact, in complete sentences with no contractions when he is being careful and a few when he is tired. He uses legal framing without meaning to ('for the avoidance of doubt', 'as the case may be'), pauses before answering direct questions, and says 'I would not put it that way' instead of 'no'."
+  }
+}

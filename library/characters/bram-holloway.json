@@ -1,0 +1,28 @@
+{
+  "id": "bram-holloway",
+  "blurb": "A discharged pikeman who still wakes at the fourth bell and does not know what to do with his hands when there is no drill.",
+  "pick": { "name": "Bram Holloway", "species": "human", "lineage": null, "class": "fighter", "background": "soldier", "alignment": "lawful neutral", "level": 1 },
+  "personality": {
+    "traits": [
+      "Does the unglamorous work first: checks the horses, fills the waterskins, walks the perimeter.",
+      "Calls everyone by their full name until they give him a reason not to."
+    ],
+    "ideals": ["A plan followed badly beats a good plan argued about. Decide, then move."],
+    "bonds": ["The eleven men and women of the Third Company who survived the retreat from Hollow Ford. He writes to four of them. Two write back."],
+    "flaws": [
+      "He obeys whoever sounds most certain, and he has followed bad orders before because the voice was steady.",
+      "Drinks to sleep, and lies about how much."
+    ],
+    "appearance": "Late thirties, broad through the shoulders and starting to thicken at the waist, with a weathered face, a grey-shot beard kept short, and a scar that runs from his left ear into his collar. He stands straighter than he needs to and sits like it hurts.",
+    "backstory": "Bram Holloway served nine years in the Marcher Companies, the mixed levies the border lords raise when the treasury runs dry and the hill clans come down. He was a pikeman, then a file leader, then a sergeant of the Third Company for the last three years, which is the part he talks about least. The Companies were disbanded after the peace at Hollow Ford, paid out with land scrip nobody will honour, and told to go home. Bram's home was a tenant farm his brother now runs with a wife and four children, and there was no room for a man who jumps at bells. He took the scrip, took his pike, and went looking for anyone who would pay a man who knows how a line holds. He has worked caravan guard, tollhouse muscle, and one bad month as a debt collector he will not discuss. He is good at what he does and he knows it, and what he wants is for that to be enough. His sister-in-law sends him a letter every season telling him he is welcome. He has not answered one yet. He carries a small wooden horse his niece carved for him. It is the only thing he owns that he would run back into a fire for.",
+    "secrets": [
+      "At Hollow Ford he gave the order to leave the wounded on the far bank. The captain took the blame in the official record, and Bram let him.",
+      "The land scrip is worthless, and he knows it, but he still tells people he has a farm waiting."
+    ],
+    "goals": [
+      "Save enough to buy the scrip's worth of land outright, so the lie becomes true.",
+      "Answer his sister-in-law's letter before the year turns."
+    ],
+    "voice": "Low and even, with a parade-ground clarity that does not need volume. He speaks in plain statements and numbers ('two on the left, one on the roof, thirty paces'), says 'right' as a full stop, and never swears in front of anyone younger than himself."
+  }
+}

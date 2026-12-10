@@ -1,0 +1,28 @@
+{
+  "id": "nadia-veilcross",
+  "blurb": "A drow monk raised in a surface monastery of the Quiet Hand, sent out on her year of walking and not certain she wants to return.",
+  "pick": { "name": "Nadia Veilcross", "species": "elf", "lineage": "drow", "class": "monk", "background": "acolyte", "alignment": "lawful neutral", "level": 1 },
+  "personality": {
+    "traits": [
+      "Eats slowly, finishes everything, and thanks the cook by name.",
+      "Observes a room for a long time before speaking, then says one thing that lands."
+    ],
+    "ideals": ["Stillness first. Most harm comes from people acting before they have understood."],
+    "bonds": ["Abbot Serren of the Quiet Hand, who found her as an infant at the monastery gate and who has never once asked her to be grateful."],
+    "flaws": [
+      "When she does lose her temper, she loses it completely, and she has broken bones over an insult to her teacher.",
+      "Assumes people expect the worst of a drow, and sometimes gives it to them before they have a chance to prove otherwise."
+    ],
+    "appearance": "A slim drow woman with obsidian skin, close-cropped white hair, and pale lavender eyes that squint in full sun. She wears the undyed grey wraps of the Quiet Hand and goes barefoot whenever the ground allows, and her hands and forearms are marked with old training calluses.",
+    "backstory": "The monastery of the Quiet Hand sits on a cliff above the Pilgrim Road and takes in foundlings of any kind. Nadia was one of them, left at the gate in a basket with no note, and the brothers and sisters raised her the way they raise everyone: to work, to sit still, and to fight only once sitting still has failed. She has never been underground. She has met four other drow in her life and did not like two of them. The order's custom is a year of walking after the novitiate, and she is six months in. She has found the surface roads mixed. Some villages have fed her. Some have locked their doors. She has not yet hurt anyone over it, which the Abbot would count as a success. What troubles her is not the doors. It is that the walking has shown her how small the monastery is, and how much of the world needs the thing it teaches, and she is not sure she can go back to a cliff and sit. She has been travelling with hired companies because they move through more of the world faster, and because people who fight for money are, she has found, often in need of someone to tell them to stop. She is good at that. She would like to find out if she is good at anything else.",
+    "secrets": [
+      "The basket she was found in had a note; the Abbot kept it from her, and she found it last year. It gives a surface city and a family name, and she has not decided whether to look.",
+      "She has a standing grudge against a travelling priest who turned her away from a shrine, and she has been quietly tracking his circuit."
+    ],
+    "goals": [
+      "Decide, by the end of the year of walking, whether to go back or not, and be honest with the Abbot either way.",
+      "Find the family named in the note and look at them once, from a distance, before choosing whether to speak."
+    ],
+    "voice": "Soft, level, and sparing; she speaks in short, complete thoughts with long silences between them and does not raise her voice even when angry. She uses the monastery's forms ('be well', 'sit with that'), avoids contractions, and asks people what they actually want when they are talking around it."
+  }
+}

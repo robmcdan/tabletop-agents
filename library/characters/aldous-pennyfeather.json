@@ -1,0 +1,28 @@
+{
+  "id": "aldous-pennyfeather",
+  "blurb": "A high elf provenance clerk who spent a century authenticating other people's treasures and has recently started acquiring his own.",
+  "pick": { "name": "Aldous Pennyfeather", "species": "elf", "lineage": "high-elf", "class": "rogue", "background": "sage", "alignment": "lawful neutral", "level": 1 },
+  "personality": {
+    "traits": [
+      "Handles every object as if it were worth a fortune, including spoons, and can tell you what it is actually worth.",
+      "Keeps a schedule and announces deviations from it with mild, specific disappointment."
+    ],
+    "ideals": ["Things belong where they are understood. A relic in a vault is a corpse; in a scholar's hands it is alive."],
+    "bonds": ["The Verrin auction house in Ashford, where he spent ninety years as chief authenticator and whose reputation, he feels, is still partly his."],
+    "flaws": [
+      "He will take a thing he considers misplaced, regardless of whose it is or how much the party needs that person's goodwill.",
+      "Condescends to the young, which to him is nearly everyone, and does not hear himself doing it."
+    ],
+    "appearance": "A tall, narrow high elf with silver-blond hair worn long and tied back, pale grey eyes, and the sort of fine-boned face that looks disapproving at rest. He wears a dark, well-cut travelling coat, kid gloves, and a jeweller's loupe on a chain, and his boots are always clean.",
+    "backstory": "For ninety-one years I examined objects that passed through the Verrin house and said whether they were what their sellers claimed. Most were not. I was very rarely wrong, and the house paid me accordingly, and I lived a small, orderly life among things far older than I am. The trouble began with a reliquary. It had come from a country chapel whose roof had fallen in, sold by the parish to pay for the roof. It was genuine, old-empire, and very fine. It was bought by a man who intended to melt it for the gold. I authenticated it, took my fee, and that evening I let myself into the strongroom with a key I had held for sixty years, and took it. I was not caught. I did it again, selectively, over the next decade, and I was not caught then either, until I was. The house did not prosecute; it would have had to admit the losses. It simply ended my employment and my name. I now travel, which I dislike, with people who go into old places, which I like, and I remove from those places the things that ought to be understood rather than left to rot or melt. I keep a catalogue. I have never sold anything. The house, I am told, has hired someone to find out where it all went.",
+    "secrets": [
+      "The objects are not lost; they are catalogued and hidden in a sealed cellar beneath a tenant's cottage outside Ashford, and the tenant does not know.",
+      "He authenticated one forgery on purpose, for a very large bribe, forty years ago, and the forged piece is now a kingdom's crown jewel."
+    ],
+    "goals": [
+      "Find a scholar or institution he trusts enough to give the collection to, which is harder than it sounds because he trusts almost no one.",
+      "Recover the reliquary he started with, which was stolen from him by someone he suspects was sent by the Verrin house."
+    ],
+    "voice": "Precise, dry, and faintly amused, with long elegant sentences and vocabulary a century out of date. He addresses people by surname, describes everything by material and period ('a silver-gilt chalice, imperial, provincial work'), and expresses strong feeling only as a lowering of the voice."
+  }
+}
