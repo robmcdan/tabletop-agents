@@ -98,6 +98,23 @@ function isRecord(v: unknown): v is Record<string, unknown> {
   return typeof v === "object" && v !== null && !Array.isArray(v);
 }
 
+/** Campaign slugs name directories under campaigns/, so never let a path separator or dot-segment through. */
+const SLUG_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$/;
+function isValidSlug(slug: string): boolean {
+  return SLUG_RE.test(slug) && slug !== "." && slug !== "..";
+}
+
+/** Longest single `say` the server will relay, in characters. */
+const MAX_SAY_CHARS = 20_000;
+
+function parseUrl(raw: string | undefined, host: string): URL | undefined {
+  try {
+    return new URL(raw ?? "/", `http://${host}`);
+  } catch {
+    return undefined;
+  }
+}
+
 function optionalString(v: unknown): string | undefined {
   return typeof v === "string" && v.trim() ? v.trim() : undefined;
 }
@@ -189,7 +206,13 @@ export async function startServer(opts: ServerOptions): Promise<RunningServer> {
   // ---------------------------------------------------------------- static
 
   const serveStatic = async (req: http.IncomingMessage, res: http.ServerResponse, pathname: string): Promise<void> => {
-    let rel = decodeURIComponent(pathname);
+    if (req.method !== "GET" && req.method !== "HEAD") throw new HttpError(405, "method not allowed");
+    let rel: string;
+    try {
+      rel = decodeURIComponent(pathname);
+    } catch {
+      throw new HttpError(400, "bad path");
+    }
     if (rel === "/" || rel === "") rel = "/index.html";
     // Normalize and refuse anything that escapes webDir.
     const normalized = path.posix.normalize(rel);
@@ -280,7 +303,13 @@ export async function startServer(opts: ServerOptions): Promise<RunningServer> {
     const sub = /^\/api\/campaigns\/([^/]+)\/(characters|world)$/.exec(p);
     if (sub) {
       if (method !== "GET") throw new HttpError(405, "method not allowed");
-      const slug = decodeURIComponent(sub[1]!);
+      let slug: string;
+      try {
+        slug = decodeURIComponent(sub[1]!);
+      } catch {
+        throw new HttpError(400, "bad campaign slug");
+      }
+      if (!isValidSlug(slug)) throw new HttpError(400, "bad campaign slug");
       if (sub[2] === "characters") {
         sendJson(res, 200, await opts.campaigns.listCharacters(slug));
       } else {
@@ -293,7 +322,11 @@ export async function startServer(opts: ServerOptions): Promise<RunningServer> {
   };
 
   const server = http.createServer((req, res) => {
-    const url = new URL(req.url ?? "/", `http://${host}`);
+    const url = parseUrl(req.url, host);
+    if (!url) {
+      sendJson(res, 400, { error: "bad URL" });
+      return;
+    }
     const run = url.pathname.startsWith("/api/") ? handleApi(req, res, url) : serveStatic(req, res, url.pathname);
     run.catch((err: unknown) => {
       const status = err instanceof HttpError ? err.status : 500;
@@ -309,17 +342,18 @@ export async function startServer(opts: ServerOptions): Promise<RunningServer> {
 
   // -------------------------------------------------------------- websocket
 
-  const wss = new WebSocketServer({ noServer: true });
+  // Commands are small JSON; a frame bigger than this is a mistake or abuse.
+  const wss = new WebSocketServer({ noServer: true, maxPayload: 256 * 1024 });
 
   server.on("upgrade", (req, socket, head) => {
-    const url = new URL(req.url ?? "/", `http://${host}`);
-    if (url.pathname !== "/ws") {
+    const url = parseUrl(req.url, host);
+    if (!url || url.pathname !== "/ws") {
       socket.write("HTTP/1.1 404 Not Found\r\n\r\n");
       socket.destroy();
       return;
     }
     const slug = url.searchParams.get("campaign")?.trim();
-    if (!slug) {
+    if (!slug || !isValidSlug(slug)) {
       socket.write("HTTP/1.1 400 Bad Request\r\n\r\n");
       socket.destroy();
       return;
@@ -374,6 +408,10 @@ export async function startServer(opts: ServerOptions): Promise<RunningServer> {
           case "say": {
             if (typeof cmd.text !== "string" || !cmd.text.trim()) {
               sendEvent({ type: "error", message: "say requires non-empty text" });
+              return;
+            }
+            if (cmd.text.length > MAX_SAY_CHARS) {
+              sendEvent({ type: "error", message: `That message is too long (${cmd.text.length} characters; the limit is ${MAX_SAY_CHARS}).` });
               return;
             }
             const to = cmd.to;

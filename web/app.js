@@ -40,6 +40,8 @@
     gameState: null,
     panes: new Map(),
     live: new Map(),
+    /** Live bubbles closed by an "idle" status before their final message arrived, so that message replaces rather than duplicates. */
+    settled: new Map(),
     cost: 0,
     to: new Set(["coordinator"]),
     humanSeat: null,
@@ -75,30 +77,52 @@
     const lines = esc(text || "").replace(/\r\n?/g, "\n").split("\n");
     const out = [];
     let para = [];
-    let list = null; // { tag, items }
+    // Open lists, innermost last: { tag, indent, open } where open means an <li> is still unclosed.
+    let lists = [];
+    let listHtml = "";
     const flushPara = () => {
       if (para.length) out.push("<p>" + para.map(inline).join("<br>") + "</p>");
       para = [];
     };
+    const closeListsTo = (indent) => {
+      while (lists.length && lists[lists.length - 1].indent > indent) {
+        const l = lists.pop();
+        listHtml += (l.open ? "</li>" : "") + "</" + l.tag + ">";
+      }
+    };
     const flushList = () => {
-      if (list) out.push("<" + list.tag + ">" + list.items.map((i) => "<li>" + inline(i) + "</li>").join("") + "</" + list.tag + ">");
-      list = null;
+      closeListsTo(-1);
+      if (listHtml) out.push(listHtml);
+      listHtml = "";
     };
     for (const raw of lines) {
       const line = raw.replace(/\s+$/, "");
       if (!line.trim()) { flushPara(); flushList(); continue; }
       const h = /^(#{1,3})\s+(.*)$/.exec(line);
       if (h) { flushPara(); flushList(); out.push("<h" + h[1].length + ">" + inline(h[2]) + "</h" + h[1].length + ">"); continue; }
-      const ul = /^\s*[-*]\s+(.*)$/.exec(line);
-      const ol = /^\s*\d+[.)]\s+(.*)$/.exec(line);
-      if (ul || ol) {
+      const li = /^(\s*)(?:[-*]|\d+[.)])\s+(.*)$/.exec(line);
+      if (li) {
         flushPara();
-        const tag = ul ? "ul" : "ol";
-        if (!list || list.tag !== tag) { flushList(); list = { tag, items: [] }; }
-        list.items.push((ul || ol)[1]);
+        const tag = /^\s*\d/.test(line) ? "ol" : "ul";
+        const indent = li[1].length;
+        let top = lists[lists.length - 1];
+        if (top && indent >= top.indent + 2 && top.open) {
+          listHtml += "<" + tag + ">";
+          lists.push((top = { tag, indent, open: false }));
+        } else {
+          if (top && indent < top.indent) { closeListsTo(indent); top = lists[lists.length - 1]; }
+          if (top && top.tag !== tag) { closeListsTo(top.indent - 1); top = lists[lists.length - 1]; }
+          if (!top) {
+            listHtml += "<" + tag + ">";
+            lists.push((top = { tag, indent, open: false }));
+          }
+        }
+        if (top.open) listHtml += "</li>";
+        listHtml += "<li>" + inline(li[2]);
+        top.open = true;
         continue;
       }
-      if (list) flushList();
+      if (lists.length) flushList();
       para.push(line);
     }
     flushPara();
@@ -141,6 +165,12 @@
     }
   }
 
+  /** Navigate by hash; re-routes explicitly when the hash would not change (no hashchange fires then). */
+  function go(hash) {
+    if ((location.hash || "#/") === hash) { route(); return; }
+    location.hash = hash;
+  }
+
   async function route() {
     const hash = location.hash || "#/";
     if (hash === "#/setup") { await showSetup(); return; }
@@ -174,13 +204,17 @@
       input.value = "";
       $("#setup-key-status").textContent = "Saved.";
       banner("API key saved.", "ok", 2500);
-      location.hash = "#/";
+      go("#/");
     } catch (err) {
       $("#setup-key-status").textContent = "Could not save: " + err.message;
     }
   });
-  $("#setup-continue").addEventListener("click", () => sessionStorage.setItem("skipSetup", "1"));
-  $("#btn-settings").addEventListener("click", () => { location.hash = "#/setup"; });
+  $("#setup-continue").addEventListener("click", (e) => {
+    e.preventDefault();
+    sessionStorage.setItem("skipSetup", "1");
+    go("#/");
+  });
+  $("#btn-settings").addEventListener("click", () => go("#/setup"));
 
   // --------------------------------------------------------------- picker
 
@@ -295,7 +329,9 @@
       form.reset();
       S.libCampaign = null;
       S.libCharacter = null;
-      location.hash = "#/c/" + encodeURIComponent(slug);
+      syncFormVisibility();
+      renderLibrary();
+      go("#/c/" + encodeURIComponent(slug));
     } catch (err) {
       status.textContent = "Failed: " + err.message;
     } finally {
@@ -304,6 +340,18 @@
   });
 
   // ---------------------------------------------------------------- table
+
+  /** Resolve a `from` value to a roster id. Transcript lines may carry a display name instead of an id. */
+  function seatId(from) {
+    if (S.panes.has(from)) return from;
+    const r = S.roster.find((x) => x.name === from);
+    return r ? r.id : from;
+  }
+
+  /** The engine labels the human's own lines "human" even when the roster seat is the character id (or "dm"). */
+  function isHumanFrom(from) {
+    return from === "human" || (S.humanSeat !== null && seatId(from) === S.humanSeat);
+  }
 
   function seatName(id) {
     const r = S.roster.find((x) => x.id === id);
@@ -315,17 +363,23 @@
   }
 
   function paneFor(seat) {
-    return S.panes.get(seat) || S.panes.get("coordinator");
+    return S.panes.get(seatId(seat)) || S.panes.get("coordinator");
   }
 
   function nearBottom(node) {
     return node.scrollHeight - node.scrollTop - node.clientHeight < 48;
   }
 
+  /** Scroll to the bottom if the reader was already there; otherwise show the "new" pill instead of yanking. */
+  function settle(pane, stick) {
+    if (stick) { pane.messages.scrollTop = pane.messages.scrollHeight; pane.jump.classList.add("hidden"); }
+    else if (pane.messages.scrollHeight > pane.messages.clientHeight) pane.jump.classList.remove("hidden");
+  }
+
   function appendToPane(pane, node) {
     const stick = nearBottom(pane.messages);
     pane.messages.appendChild(node);
-    if (stick) pane.messages.scrollTop = pane.messages.scrollHeight;
+    settle(pane, stick);
     if (pane.el.classList.contains("helper") && pane.el.classList.contains("collapsed")) {
       pane.count++;
       pane.caret.textContent = "▸ " + pane.count;
@@ -406,8 +460,15 @@
     pane.el.appendChild(head);
     pane.sub = el("div", "pane-sub");
     pane.el.appendChild(pane.sub);
+    const body = el("div", "pane-body");
     pane.messages = el("div", "messages");
-    pane.el.appendChild(pane.messages);
+    body.appendChild(pane.messages);
+    pane.jump = el("button", "jump hidden", "↓ New messages");
+    pane.jump.type = "button";
+    pane.jump.addEventListener("click", () => settle(pane, true));
+    body.appendChild(pane.jump);
+    pane.messages.addEventListener("scroll", () => { if (nearBottom(pane.messages)) pane.jump.classList.add("hidden"); });
+    pane.el.appendChild(body);
     return pane;
   }
 
@@ -416,10 +477,14 @@
     root.innerHTML = "";
     S.panes.clear();
     S.live.clear();
+    S.settled.clear();
     const roster = S.roster.slice();
     if (!roster.some((r) => r.role === "coordinator")) roster.unshift({ id: "coordinator", name: "Table", role: "coordinator", controller: "agent" });
     const order = { coordinator: 0, dm: 1, player: 2, helper: 3 };
     roster.sort((a, b) => (order[a.role] ?? 9) - (order[b.role] ?? 9));
+    // Main seats share a grid; helper panes sit in their own row below it so a collapsed helper costs one header, not a grid row.
+    const grid = el("div", "grid");
+    root.appendChild(grid);
     let helperRow = null;
     for (const entry of roster) {
       const pane = buildPane(entry);
@@ -427,7 +492,7 @@
       if (entry.role === "helper") {
         if (!helperRow) { helperRow = el("div", "helper-row"); root.appendChild(helperRow); }
         helperRow.appendChild(pane.el);
-      } else root.appendChild(pane.el);
+      } else grid.appendChild(pane.el);
       if (entry.role === "player") pane.hp.textContent = hpText(S.sheets.get(entry.id));
     }
   }
@@ -486,10 +551,11 @@
 
   function renderLog(log) {
     for (const line of log || []) {
-      if (S.humanSeat && line.from === S.humanSeat) { addHumanMessage(line.text, [], line.ts); continue; }
-      addMessage(line.from, { from: seatName(line.from), text: line.text, kind: line.kind || "text", ts: line.ts });
+      const kind = line.kind || "text";
+      if (kind === "text" && isHumanFrom(line.from)) { addHumanMessage(line.text, [], line.ts); continue; }
+      addMessage(line.from, { from: seatName(seatId(line.from)), text: line.text, kind, ts: line.ts });
     }
-    for (const pane of S.panes.values()) pane.messages.scrollTop = pane.messages.scrollHeight;
+    for (const pane of S.panes.values()) settle(pane, true);
   }
 
   function applySnapshot(snap) {
@@ -526,11 +592,17 @@
       try { ev = JSON.parse(e.data); } catch { return; }
       handleEvent(ev);
     });
-    ws.addEventListener("close", () => {
+    ws.addEventListener("close", (e) => {
       if (S.ws !== ws) return;
       S.ws = null;
       for (const seat of S.panes.keys()) setStatus(seat, "idle");
       if (!S.wantSocket) return;
+      if (e.code === 1011) {
+        // The server could not start the engine for this campaign; retrying would just repeat the failure.
+        S.wantSocket = false;
+        banner("The game engine could not start for this campaign. Check the server log, then reload to try again.", "error");
+        return;
+      }
       banner("Connection lost. Reconnecting…", "");
       S.reconnectTimer = setTimeout(connect, S.reconnectDelay);
       S.reconnectDelay = Math.min(S.reconnectDelay * 2, 5000);
@@ -557,52 +629,59 @@
         applySnapshot(ev.snapshot);
         break;
       case "stream": {
+        if (typeof ev.delta !== "string" || !ev.delta) break;
+        const pane = paneFor(ev.from);
+        if (!pane) break;
         let live = S.live.get(ev.from);
         if (!live) {
-          const pane = paneFor(ev.from);
-          if (!pane) return;
-          live = { text: "", node: makeMessage({ from: seatName(ev.from), text: "", kind: "text", live: true, ts: Date.now() }) };
+          live = { text: "", node: makeMessage({ from: seatName(seatId(ev.from)), text: "", kind: "text", live: true, ts: Date.now() }) };
           appendToPane(pane, live.node);
           S.live.set(ev.from, live);
         }
         live.text += ev.delta;
-        const pane = paneFor(ev.from);
         const stick = nearBottom(pane.messages);
         $(".body", live.node).innerHTML = renderMd(live.text);
-        if (stick) pane.messages.scrollTop = pane.messages.scrollHeight;
+        settle(pane, stick);
         break;
       }
       case "message": {
-        if (S.humanSeat && ev.from === S.humanSeat) {
+        if (typeof ev.text !== "string") break;
+        if (ev.kind !== "system" && isHumanFrom(ev.from)) {
           const idx = S.pendingEcho.findIndex((p) => p.text === ev.text);
           if (idx >= 0) { S.pendingEcho.splice(idx, 1); break; }
           addHumanMessage(ev.text, [], ev.ts);
           break;
         }
-        const live = ev.kind === "text" ? S.live.get(ev.from) : null;
-        if (live) {
+        // Finish the live bubble this text was streamed into (or one that an "idle" status already closed with the same text).
+        const live = ev.kind === "text" ? S.live.get(ev.from) || S.settled.get(ev.from) : null;
+        S.settled.delete(ev.from);
+        if (live && (S.live.has(ev.from) || live.text === ev.text)) {
           S.live.delete(ev.from);
           live.node.classList.remove("live");
-          $(".body", live.node).innerHTML = renderMd(ev.text);
           const pane = paneFor(ev.from);
-          if (nearBottom(pane.messages)) pane.messages.scrollTop = pane.messages.scrollHeight;
+          const stick = nearBottom(pane.messages);
+          $(".body", live.node).innerHTML = renderMd(ev.text);
+          settle(pane, stick);
         } else {
-          addMessage(ev.from, { from: seatName(ev.from), text: ev.text, kind: ev.kind, ts: ev.ts });
+          addMessage(ev.from, { from: seatName(seatId(ev.from)), text: ev.text, kind: ev.kind, ts: ev.ts });
         }
         break;
       }
       case "status":
-        setStatus(ev.from, ev.state, ev.detail);
+        setStatus(seatId(ev.from), ev.state, ev.detail);
         if (ev.state === "idle") {
           const live = S.live.get(ev.from);
-          if (live && live.text) { live.node.classList.remove("live"); S.live.delete(ev.from); }
+          if (live && live.text) { live.node.classList.remove("live"); S.live.delete(ev.from); S.settled.set(ev.from, live); }
         }
         break;
       case "sheet": {
+        if (!ev.sheet || !ev.sheet.id) break;
+        const isNew = !S.sheets.has(ev.sheet.id);
         S.sheets.set(ev.sheet.id, ev.sheet);
         const pane = S.panes.get(ev.sheet.id);
         if (pane) pane.hp.textContent = hpText(ev.sheet);
-        if (S.activeTab === ev.sheet.id) renderSheet(ev.sheet);
+        if (isNew) buildTabs();
+        else if (S.activeTab === ev.sheet.id) renderSheet(ev.sheet);
         break;
       }
       case "state":
@@ -614,7 +693,9 @@
         S.cost += Number(ev.costUsd) || 0;
         $("#cost").textContent = "$" + S.cost.toFixed(4);
         for (const [seat, live] of S.live) { live.node.classList.remove("live"); S.live.delete(seat); }
+        S.settled.clear();
         S.pendingEcho.length = 0;
+        for (const seat of S.panes.keys()) setStatus(seat, "idle");
         break;
       case "error":
         banner(ev.message, "error", 6000);
@@ -728,20 +809,23 @@
   function renderSheet(sheet) {
     const v = $("#sheet-view");
     v.innerHTML = "";
-    const level = (sheet.classes || []).reduce((a, c) => a + (c.level || 0), 0) || 1;
-    const prof = 2 + Math.floor((level - 1) / 4);
-    const ab = sheet.abilities || {};
     const derived = sheet.derived || {};
-    const ac = sheet.acOverride ?? derived.ac ?? sheet.ac;
+    const level = derived.level || (sheet.classes || []).reduce((a, c) => a + (c.level || 0), 0) || 1;
+    const prof = derived.proficiencyBonus || 2 + Math.floor((level - 1) / 4);
+    const ab = sheet.abilities || {};
+    const ac = sheet.acOverride ?? derived.ac;
     const h = (tag, cls, html) => { const n = el(tag, cls); if (html !== undefined) n.innerHTML = html; return n; };
 
     v.appendChild(el("h2", "", sheet.name));
     const classes = (sheet.classes || []).map((c) => title(c.class) + " " + c.level + (c.subclass ? " (" + title(c.subclass) + ")" : "")).join(" / ");
-    v.appendChild(el("div", "subtitle", [title(sheet.species) + (sheet.lineage ? " (" + title(sheet.lineage) + ")" : ""), classes, title(sheet.background), sheet.alignment].filter(Boolean).join("  ·  ")));
+    const who = [title(sheet.species) + (sheet.lineage ? " (" + title(sheet.lineage) + ")" : ""), classes, title(sheet.background), sheet.alignment];
+    if (sheet.size && sheet.size !== "medium") who.push(title(sheet.size));
+    if (sheet.controller === "agent" && sheet.model) who.push("played by " + sheet.model);
+    v.appendChild(el("div", "subtitle", who.filter(Boolean).join("  ·  ")));
 
     // HP
     const hp = sheet.hp || { max: 1, current: 0, temp: 0 };
-    const pct = Math.max(0, Math.min(100, (hp.current / hp.max) * 100));
+    const pct = hp.max > 0 ? Math.max(0, Math.min(100, (hp.current / hp.max) * 100)) : 0;
     const bar = el("div", "hpbar" + (pct <= 25 ? " critical" : pct <= 50 ? " low" : ""));
     const fill = el("div");
     fill.style.width = pct + "%";
@@ -759,11 +843,11 @@
 
     // Core stats
     const stats = el("div", "stats");
-    const stat = (label, value) => { const d = el("div", "stat"); d.appendChild(el("div", "label", label)); d.appendChild(el("div", "value", String(value))); stats.appendChild(d); };
-    stat("AC", ac !== undefined ? ac : "see sheet");
+    const stat = (label, value, tip) => { const d = el("div", "stat"); d.appendChild(el("div", "label", label)); d.appendChild(el("div", "value", String(value))); if (tip) d.title = tip; stats.appendChild(d); };
+    stat("AC", ac !== undefined ? ac : "see sheet", derived.acSource);
     stat("Prof", fmt(prof));
     stat("Init", fmt(derived.initiative ?? mod(ab.dex ?? 10)));
-    stat("Speed", (sheet.speed || 30) + " ft");
+    stat("Speed", (derived.speed ?? sheet.speed ?? 30) + " ft" + (derived.speed !== undefined && derived.speed !== sheet.speed ? " (base " + sheet.speed + ")" : ""));
     stat("Level", level + (sheet.xp ? " (" + sheet.xp + " xp)" : ""));
     stat("Hit dice", (sheet.hitDice || []).map((d) => (d.total - d.used) + "/" + d.total + "d" + d.die).join(" ") || "—");
     v.appendChild(stats);
@@ -773,11 +857,13 @@
     const abil = el("div", "abilities");
     const saves = new Set((sheet.proficiencies && sheet.proficiencies.saves) || []);
     for (const a of ABILITIES) {
+      const score = ab[a] ?? 10;
+      const save = (derived.saves && derived.saves[a]) ?? (mod(score) + (saves.has(a) ? prof : 0));
       const d = el("div", "ability" + (saves.has(a) ? " save" : ""));
-      d.title = saves.has(a) ? "Saving throw proficiency: " + fmt(mod(ab[a]) + prof) : "Save " + fmt(mod(ab[a] ?? 10));
+      d.title = (saves.has(a) ? "Saving throw (proficient) " : "Saving throw ") + fmt(save);
       d.appendChild(el("div", "label", a));
-      d.appendChild(el("div", "mod", fmt(mod(ab[a] ?? 10))));
-      d.appendChild(el("div", "score", String(ab[a] ?? 10)));
+      d.appendChild(el("div", "mod", fmt((derived.abilityMods && derived.abilityMods[a]) ?? mod(score))));
+      d.appendChild(el("div", "score", String(score)));
       abil.appendChild(d);
     }
     v.appendChild(abil);
@@ -787,25 +873,47 @@
     const p = sheet.proficiencies || {};
     const profSkills = new Set(p.skills || []);
     const expSkills = new Set(p.expertise || []);
+    const skillBonus = (key, a) => (derived.skills && derived.skills[key]) ?? (mod(ab[a] ?? 10) + (expSkills.has(key) ? prof * 2 : profSkills.has(key) ? prof : 0));
     const skills = el("div", "skills");
     for (const [key, label, a] of SKILLS) {
       const cls = expSkills.has(key) ? "exp" : profSkills.has(key) ? "prof" : "none";
-      const bonus = mod(ab[a] ?? 10) + (expSkills.has(key) ? prof * 2 : profSkills.has(key) ? prof : 0);
       const row = el("div", cls);
       row.appendChild(el("span", "", (expSkills.has(key) ? "★ " : profSkills.has(key) ? "● " : "○ ") + label));
-      row.appendChild(el("span", "bonus", fmt(bonus)));
+      row.appendChild(el("span", "bonus", fmt(skillBonus(key, a))));
       skills.appendChild(row);
     }
     v.appendChild(skills);
-    const passive = 10 + mod(ab.wis ?? 10) + (expSkills.has("perception") ? prof * 2 : profSkills.has("perception") ? prof : 0);
-    v.appendChild(el("div", "muted small", "Passive Perception " + passive));
+    const passive = derived.passive || {};
+    const passiveLine = ["Passive Perception " + (passive.perception ?? 10 + skillBonus("perception", "wis"))];
+    if (passive.investigation !== undefined) passiveLine.push("Investigation " + passive.investigation);
+    if (passive.insight !== undefined) passiveLine.push("Insight " + passive.insight);
+    v.appendChild(el("div", "muted small", passiveLine.join("  ·  ")));
+
+    // Attacks (only the engine computes these)
+    if (derived.attacks && derived.attacks.length) {
+      v.appendChild(el("h3", "", "Attacks"));
+      const table = el("table", "attacks");
+      for (const a of derived.attacks) {
+        const tr = el("tr");
+        const nameCell = el("td", "", a.name || title(a.index));
+        if (a.mastery) nameCell.appendChild(el("span", "fsrc", a.mastery));
+        tr.appendChild(nameCell);
+        tr.appendChild(el("td", "bonus", a.toHit !== undefined ? String(a.toHit) : fmt(a.toHitBonus || 0)));
+        tr.appendChild(el("td", "", a.damage + (a.versatileDamage ? " (" + a.versatileDamage + " 2H)" : "")));
+        tr.appendChild(el("td", "muted", [a.range, (a.properties || []).join(", ")].filter(Boolean).join("  ")));
+        table.appendChild(tr);
+      }
+      v.appendChild(table);
+    }
 
     // Spellcasting
     if (sheet.spellcasting) {
       const sc = sheet.spellcasting;
-      v.appendChild(el("h3", "", "Spellcasting (" + sc.ability.toUpperCase() + ")"));
-      const dc = 8 + prof + mod(ab[sc.ability] ?? 10);
-      v.appendChild(el("div", "small", "Spell save DC " + dc + "  ·  Spell attack " + fmt(prof + mod(ab[sc.ability] ?? 10)) + (sc.concentratingOn ? "  ·  Concentrating on " + title(sc.concentratingOn) : "")));
+      const scMod = mod(ab[sc.ability] ?? 10);
+      v.appendChild(el("h3", "", "Spellcasting (" + String(sc.ability || "?").toUpperCase() + ")"));
+      const dc = derived.spellSaveDc ?? (8 + prof + scMod);
+      const atk = derived.spellAttackBonus ?? (prof + scMod);
+      v.appendChild(el("div", "small", "Spell save DC " + dc + "  ·  Spell attack " + fmt(atk) + (sc.concentratingOn ? "  ·  Concentrating on " + title(sc.concentratingOn) : "")));
       const slots = el("div", "slots");
       for (const lvl of Object.keys(sc.slots || {}).sort()) {
         const s = sc.slots[lvl];
@@ -892,6 +1000,12 @@
       if (per.voice) { v.appendChild(el("div", "small muted", "Voice")); v.appendChild(el("p", "prose", per.voice)); }
     }
     if (sheet.notes) { v.appendChild(el("h3", "", "Notes")); v.appendChild(el("p", "prose", sheet.notes)); }
+    if (derived.warnings && derived.warnings.length) {
+      v.appendChild(el("h3", "", "Sheet warnings"));
+      const ul = el("ul", "plist warn");
+      for (const w of derived.warnings) ul.appendChild(el("li", "", w));
+      v.appendChild(ul);
+    }
   }
 
   // ----------------------------------------------------------------- boot

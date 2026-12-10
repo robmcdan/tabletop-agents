@@ -5,6 +5,7 @@
  */
 import type { CharacterSheet, CharacterSheetInput } from "../rules/schema.js";
 import { parseCharacterSheet } from "../rules/schema.js";
+import { derive } from "../rules/derive.js";
 import type { Campaign, CampaignState } from "../campaign/types.js";
 import type { ClientCommand, GameEngine, GameEvent, LogLine, RosterEntry, Snapshot } from "./types.js";
 
@@ -335,8 +336,18 @@ export function createMockEngine(slug: string): GameEngine {
   let aborted = false;
   let started = false;
 
+  /** Like the real engine, sheets sent to the browser carry a `derived` block. */
+  const withDerived = (s: CharacterSheet): CharacterSheet => {
+    try {
+      return { ...s, derived: derive(s) } as CharacterSheet;
+    } catch {
+      return s;
+    }
+  };
+
   const emit = (e: GameEvent): void => {
-    if (e.type === "message") log.push({ from: e.from, text: e.text, ts: e.ts });
+    // The transcript holds spoken lines only; tool and system chatter is not replayed on reconnect.
+    if (e.type === "message" && e.kind === "text") log.push({ from: e.from, text: e.text, ts: e.ts });
     for (const l of listeners) {
       try {
         l(e);
@@ -418,7 +429,7 @@ export function createMockEngine(slug: string): GameEngine {
       const dmg = i === 2 ? 7 : 2 + (turn % 3);
       victim.hp.current = Math.max(0, victim.hp.current - dmg);
       if (victim.hp.current < victim.hp.max / 3 && i !== 2) victim.hp.current = victim.hp.max; // keep the demo alive
-      emit({ type: "sheet", sheet: structuredClone(victim) });
+      emit({ type: "sheet", sheet: withDerived(structuredClone(victim)) });
       if (i === 2) {
         state.inCombat = true;
         state.round = 1;
@@ -467,7 +478,7 @@ export function createMockEngine(slug: string): GameEngine {
       }
     },
     snapshot(): Snapshot {
-      return structuredClone({ campaign, state, roster, sheets, log });
+      return structuredClone({ campaign, state, roster, sheets: sheets.map(withDerived), log });
     },
     subscribe(listener) {
       listeners.add(listener);
