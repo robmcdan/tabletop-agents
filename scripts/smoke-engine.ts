@@ -33,7 +33,7 @@ try {
   await engine.start();
   await Promise.race([t, timeout(600_000)]);
   const t2 = nextTurn();
-  engine.send({ text: mode === "agent-dm"
+  engine.send({ type: "say", text: mode === "agent-dm"
     ? "I walk up to the widow and ask, as politely as I can manage, what is really in the coffin."
     : "You are gathered at the Saltquay gate at dawn. The widow Marren stands by a cart with a lead-sealed coffin on it and asks which of you is in charge. What do you do?" });
   await Promise.race([t2, timeout(600_000)]);

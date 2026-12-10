@@ -1,0 +1,5871 @@
+{
+  "source": "System Reference Document 5.2.1 (CC-BY-4.0), Wizards of the Coast LLC",
+  "chapters": [
+    {
+      "title": "Playing the Game",
+      "file": "playing-the-game.md"
+    },
+    {
+      "title": "Character Creation",
+      "file": "character-creation.md"
+    },
+    {
+      "title": "Equipment",
+      "file": "equipment.md"
+    },
+    {
+      "title": "Spells",
+      "file": "spellcasting.md"
+    },
+    {
+      "title": "Rules Glossary",
+      "file": "rules-glossary.md"
+    },
+    {
+      "title": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md"
+    }
+  ],
+  "sections": [
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Exceptions Supersede General Rules",
+      "slug": "exceptions-supersede-general-rules",
+      "level": 3,
+      "path": "Playing the Game > Exceptions Supersede General Rules",
+      "startLine": 3,
+      "endLine": 9
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Round Down",
+      "slug": "round-down",
+      "level": 3,
+      "path": "Playing the Game > Round Down",
+      "startLine": 10,
+      "endLine": 13
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Rhythm of Play",
+      "slug": "rhythm-of-play",
+      "level": 2,
+      "path": "Playing the Game > Rhythm of Play",
+      "startLine": 14,
+      "endLine": 25
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "The Six Abilities",
+      "slug": "the-six-abilities",
+      "level": 2,
+      "path": "Playing the Game > The Six Abilities",
+      "startLine": 26,
+      "endLine": 74
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Ability Scores",
+      "slug": "ability-scores",
+      "level": 3,
+      "path": "Playing the Game > The Six Abilities > Ability Scores",
+      "startLine": 38,
+      "endLine": 51
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Ability Modifiers",
+      "slug": "ability-modifiers",
+      "level": 3,
+      "path": "Playing the Game > The Six Abilities > Ability Modifiers",
+      "startLine": 52,
+      "endLine": 74
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "D20 Tests",
+      "slug": "d20-tests",
+      "level": 2,
+      "path": "Playing the Game > D20 Tests",
+      "startLine": 75,
+      "endLine": 87
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Ability Checks",
+      "slug": "ability-checks",
+      "level": 2,
+      "path": "Playing the Game > Ability Checks",
+      "startLine": 88,
+      "endLine": 117
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Ability Modifier",
+      "slug": "ability-modifier",
+      "level": 3,
+      "path": "Playing the Game > Ability Checks > Ability Modifier",
+      "startLine": 92,
+      "endLine": 104
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Difficulty Class",
+      "slug": "difficulty-class",
+      "level": 3,
+      "path": "Playing the Game > Ability Checks > Difficulty Class",
+      "startLine": 105,
+      "endLine": 117
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Saving Throws",
+      "slug": "saving-throws",
+      "level": 2,
+      "path": "Playing the Game > Saving Throws",
+      "startLine": 118,
+      "endLine": 144
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Ability Modifier",
+      "slug": "ability-modifier-2",
+      "level": 3,
+      "path": "Playing the Game > Saving Throws > Ability Modifier",
+      "startLine": 124,
+      "endLine": 135
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Proficiency Bonus",
+      "slug": "proficiency-bonus",
+      "level": 3,
+      "path": "Playing the Game > Saving Throws > Proficiency Bonus",
+      "startLine": 136,
+      "endLine": 140
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Difficulty Class",
+      "slug": "difficulty-class-2",
+      "level": 3,
+      "path": "Playing the Game > Saving Throws > Difficulty Class",
+      "startLine": 141,
+      "endLine": 144
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Attack Rolls",
+      "slug": "attack-rolls",
+      "level": 2,
+      "path": "Playing the Game > Attack Rolls",
+      "startLine": 145,
+      "endLine": 182
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Ability Modifier",
+      "slug": "ability-modifier-3",
+      "level": 3,
+      "path": "Playing the Game > Attack Rolls > Ability Modifier",
+      "startLine": 149,
+      "endLine": 152
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Attack Roll Abilities",
+      "slug": "attack-roll-abilities",
+      "level": 3,
+      "path": "Playing the Game > Attack Rolls > Attack Roll Abilities",
+      "startLine": 153,
+      "endLine": 161
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Proficiency Bonus",
+      "slug": "proficiency-bonus-2",
+      "level": 3,
+      "path": "Playing the Game > Attack Rolls > Proficiency Bonus",
+      "startLine": 162,
+      "endLine": 166
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Armor Class",
+      "slug": "armor-class",
+      "level": 3,
+      "path": "Playing the Game > Attack Rolls > Armor Class",
+      "startLine": 167,
+      "endLine": 176
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Rolling 20 or 1",
+      "slug": "rolling-20-or-1",
+      "level": 3,
+      "path": "Playing the Game > Attack Rolls > Rolling 20 or 1",
+      "startLine": 177,
+      "endLine": 182
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Advantage/Disadvantage",
+      "slug": "advantage-disadvantage",
+      "level": 2,
+      "path": "Playing the Game > Advantage/Disadvantage",
+      "startLine": 183,
+      "endLine": 217
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Roll Two D20s",
+      "slug": "roll-two-d20s",
+      "level": 3,
+      "path": "Playing the Game > Advantage/Disadvantage > Roll Two D20s",
+      "startLine": 200,
+      "endLine": 204
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "They Don’t Stack",
+      "slug": "they-dont-stack",
+      "level": 3,
+      "path": "Playing the Game > Advantage/Disadvantage > They Don’t Stack",
+      "startLine": 205,
+      "endLine": 210
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Interactions with Rerolls",
+      "slug": "interactions-with-rerolls",
+      "level": 3,
+      "path": "Playing the Game > Advantage/Disadvantage > Interactions with Rerolls",
+      "startLine": 211,
+      "endLine": 217
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Proficiency",
+      "slug": "proficiency",
+      "level": 2,
+      "path": "Playing the Game > Proficiency",
+      "startLine": 218,
+      "endLine": 267
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "The Bonus Doesn’t Stack",
+      "slug": "the-bonus-doesnt-stack",
+      "level": 3,
+      "path": "Playing the Game > Proficiency > The Bonus Doesn’t Stack",
+      "startLine": 235,
+      "endLine": 240
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Skill Proficiencies",
+      "slug": "skill-proficiencies",
+      "level": 3,
+      "path": "Playing the Game > Proficiency > Skill Proficiencies",
+      "startLine": 241,
+      "endLine": 247
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Skill List",
+      "slug": "skill-list",
+      "level": 3,
+      "path": "Playing the Game > Proficiency > Skill List",
+      "startLine": 248,
+      "endLine": 251
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Determining Skills",
+      "slug": "determining-skills",
+      "level": 3,
+      "path": "Playing the Game > Proficiency > Determining Skills",
+      "startLine": 252,
+      "endLine": 255
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Saving Throw Proficiencies",
+      "slug": "saving-throw-proficiencies",
+      "level": 3,
+      "path": "Playing the Game > Proficiency > Saving Throw Proficiencies",
+      "startLine": 256,
+      "endLine": 261
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Equipment Proficiencies",
+      "slug": "equipment-proficiencies",
+      "level": 3,
+      "path": "Playing the Game > Proficiency > Equipment Proficiencies",
+      "startLine": 262,
+      "endLine": 267
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Actions",
+      "slug": "actions",
+      "level": 2,
+      "path": "Playing the Game > Actions",
+      "startLine": 268,
+      "endLine": 322
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Skills",
+      "slug": "skills",
+      "level": 3,
+      "path": "Playing the Game > Actions > Skills",
+      "startLine": 277,
+      "endLine": 299
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Action Summary",
+      "slug": "action-summary",
+      "level": 3,
+      "path": "Playing the Game > Actions > Action Summary",
+      "startLine": 300,
+      "endLine": 316
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "One Thing at a Time",
+      "slug": "one-thing-at-a-time",
+      "level": 3,
+      "path": "Playing the Game > Actions > One Thing at a Time",
+      "startLine": 317,
+      "endLine": 322
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Bonus Actions",
+      "slug": "bonus-actions",
+      "level": 2,
+      "path": "Playing the Game > Bonus Actions",
+      "startLine": 323,
+      "endLine": 330
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Reactions",
+      "slug": "reactions",
+      "level": 2,
+      "path": "Playing the Game > Reactions",
+      "startLine": 331,
+      "endLine": 339
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Social Interaction",
+      "slug": "social-interaction",
+      "level": 2,
+      "path": "Playing the Game > Social Interaction",
+      "startLine": 340,
+      "endLine": 368
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Roleplaying",
+      "slug": "roleplaying",
+      "level": 3,
+      "path": "Playing the Game > Social Interaction > Roleplaying",
+      "startLine": 350,
+      "endLine": 362
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Ability Checks",
+      "slug": "ability-checks-2",
+      "level": 3,
+      "path": "Playing the Game > Social Interaction > Ability Checks",
+      "startLine": 363,
+      "endLine": 368
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Exploration",
+      "slug": "exploration",
+      "level": 2,
+      "path": "Playing the Game > Exploration",
+      "startLine": 369,
+      "endLine": 379
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Adventuring Equipment",
+      "slug": "adventuring-equipment",
+      "level": 3,
+      "path": "Playing the Game > Exploration > Adventuring Equipment",
+      "startLine": 373,
+      "endLine": 379
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Vision and Light",
+      "slug": "vision-and-light",
+      "level": 2,
+      "path": "Playing the Game > Vision and Light",
+      "startLine": 380,
+      "endLine": 411
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Obscured Areas",
+      "slug": "obscured-areas",
+      "level": 3,
+      "path": "Playing the Game > Vision and Light > Obscured Areas",
+      "startLine": 384,
+      "endLine": 393
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Light",
+      "slug": "light",
+      "level": 3,
+      "path": "Playing the Game > Vision and Light > Light",
+      "startLine": 394,
+      "endLine": 403
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Special Senses",
+      "slug": "special-senses",
+      "level": 3,
+      "path": "Playing the Game > Vision and Light > Special Senses",
+      "startLine": 404,
+      "endLine": 411
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Hiding",
+      "slug": "hiding",
+      "level": 2,
+      "path": "Playing the Game > Hiding",
+      "startLine": 412,
+      "endLine": 415
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Interacting with Objects",
+      "slug": "interacting-with-objects",
+      "level": 2,
+      "path": "Playing the Game > Interacting with Objects",
+      "startLine": 416,
+      "endLine": 444
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Marching Order",
+      "slug": "marching-order",
+      "level": 3,
+      "path": "Playing the Game > Interacting with Objects > Marching Order",
+      "startLine": 421,
+      "endLine": 426
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Time-Limited Object Interactions",
+      "slug": "time-limited-object-interactions",
+      "level": 3,
+      "path": "Playing the Game > Interacting with Objects > Time-Limited Object Interactions",
+      "startLine": 427,
+      "endLine": 430
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Finding Hidden Objects",
+      "slug": "finding-hidden-objects",
+      "level": 3,
+      "path": "Playing the Game > Interacting with Objects > Finding Hidden Objects",
+      "startLine": 431,
+      "endLine": 436
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Carrying Objects",
+      "slug": "carrying-objects",
+      "level": 3,
+      "path": "Playing the Game > Interacting with Objects > Carrying Objects",
+      "startLine": 437,
+      "endLine": 440
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Breaking Objects",
+      "slug": "breaking-objects",
+      "level": 3,
+      "path": "Playing the Game > Interacting with Objects > Breaking Objects",
+      "startLine": 441,
+      "endLine": 444
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Hazards",
+      "slug": "hazards",
+      "level": 2,
+      "path": "Playing the Game > Hazards",
+      "startLine": 445,
+      "endLine": 453
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Travel",
+      "slug": "travel",
+      "level": 2,
+      "path": "Playing the Game > Travel",
+      "startLine": 454,
+      "endLine": 499
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Travel Pace",
+      "slug": "travel-pace",
+      "level": 3,
+      "path": "Playing the Game > Travel > Travel Pace",
+      "startLine": 461,
+      "endLine": 478
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Vehicles",
+      "slug": "vehicles",
+      "level": 3,
+      "path": "Playing the Game > Travel > Vehicles",
+      "startLine": 479,
+      "endLine": 482
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Playing on a Grid",
+      "slug": "playing-on-a-grid",
+      "level": 3,
+      "path": "Playing the Game > Travel > Playing on a Grid",
+      "startLine": 483,
+      "endLine": 499
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Combat",
+      "slug": "combat",
+      "level": 2,
+      "path": "Playing the Game > Combat",
+      "startLine": 500,
+      "endLine": 503
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "The Order of Combat",
+      "slug": "the-order-of-combat",
+      "level": 2,
+      "path": "Playing the Game > The Order of Combat",
+      "startLine": 504,
+      "endLine": 554
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Initiative",
+      "slug": "initiative",
+      "level": 3,
+      "path": "Playing the Game > The Order of Combat > Initiative",
+      "startLine": 514,
+      "endLine": 524
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Your Turn",
+      "slug": "your-turn",
+      "level": 3,
+      "path": "Playing the Game > The Order of Combat > Your Turn",
+      "startLine": 525,
+      "endLine": 538
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Unseen Attackers and Targets",
+      "slug": "unseen-attackers-and-targets",
+      "level": 3,
+      "path": "Playing the Game > The Order of Combat > Unseen Attackers and Targets",
+      "startLine": 539,
+      "endLine": 550
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Ending Combat",
+      "slug": "ending-combat",
+      "level": 3,
+      "path": "Playing the Game > The Order of Combat > Ending Combat",
+      "startLine": 551,
+      "endLine": 554
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Movement and Position",
+      "slug": "movement-and-position",
+      "level": 2,
+      "path": "Playing the Game > Movement and Position",
+      "startLine": 555,
+      "endLine": 602
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Difficult Terrain",
+      "slug": "difficult-terrain",
+      "level": 3,
+      "path": "Playing the Game > Movement and Position > Difficult Terrain",
+      "startLine": 566,
+      "endLine": 573
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Breaking Up Your Move",
+      "slug": "breaking-up-your-move",
+      "level": 3,
+      "path": "Playing the Game > Movement and Position > Breaking Up Your Move",
+      "startLine": 574,
+      "endLine": 578
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Dropping Prone",
+      "slug": "dropping-prone",
+      "level": 3,
+      "path": "Playing the Game > Movement and Position > Dropping Prone",
+      "startLine": 579,
+      "endLine": 582
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Creature Size",
+      "slug": "creature-size",
+      "level": 3,
+      "path": "Playing the Game > Movement and Position > Creature Size",
+      "startLine": 583,
+      "endLine": 602
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Making an Attack",
+      "slug": "making-an-attack",
+      "level": 2,
+      "path": "Playing the Game > Making an Attack",
+      "startLine": 603,
+      "endLine": 626
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Cover",
+      "slug": "cover",
+      "level": 3,
+      "path": "Playing the Game > Making an Attack > Cover",
+      "startLine": 610,
+      "endLine": 626
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Ranged Attacks",
+      "slug": "ranged-attacks",
+      "level": 2,
+      "path": "Playing the Game > Ranged Attacks",
+      "startLine": 627,
+      "endLine": 641
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Range",
+      "slug": "range",
+      "level": 3,
+      "path": "Playing the Game > Ranged Attacks > Range",
+      "startLine": 631,
+      "endLine": 637
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Ranged Attacks in Close Combat",
+      "slug": "ranged-attacks-in-close-combat",
+      "level": 3,
+      "path": "Playing the Game > Ranged Attacks > Ranged Attacks in Close Combat",
+      "startLine": 638,
+      "endLine": 641
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Melee Attacks",
+      "slug": "melee-attacks",
+      "level": 2,
+      "path": "Playing the Game > Melee Attacks",
+      "startLine": 642,
+      "endLine": 661
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Reach",
+      "slug": "reach",
+      "level": 3,
+      "path": "Playing the Game > Melee Attacks > Reach",
+      "startLine": 646,
+      "endLine": 650
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Opportunity Attacks",
+      "slug": "opportunity-attacks",
+      "level": 3,
+      "path": "Playing the Game > Melee Attacks > Opportunity Attacks",
+      "startLine": 651,
+      "endLine": 661
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Mounted Combat",
+      "slug": "mounted-combat",
+      "level": 2,
+      "path": "Playing the Game > Mounted Combat",
+      "startLine": 662,
+      "endLine": 691
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Mounting and Dismounting",
+      "slug": "mounting-and-dismounting",
+      "level": 3,
+      "path": "Playing the Game > Mounted Combat > Mounting and Dismounting",
+      "startLine": 666,
+      "endLine": 670
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Resting",
+      "slug": "resting",
+      "level": 3,
+      "path": "Playing the Game > Mounted Combat > Resting",
+      "startLine": 671,
+      "endLine": 676
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Controlling a Mount",
+      "slug": "controlling-a-mount",
+      "level": 3,
+      "path": "Playing the Game > Mounted Combat > Controlling a Mount",
+      "startLine": 677,
+      "endLine": 685
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Falling Off",
+      "slug": "falling-off",
+      "level": 3,
+      "path": "Playing the Game > Mounted Combat > Falling Off",
+      "startLine": 686,
+      "endLine": 691
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Underwater Combat",
+      "slug": "underwater-combat",
+      "level": 2,
+      "path": "Playing the Game > Underwater Combat",
+      "startLine": 692,
+      "endLine": 705
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Impeded Weapons",
+      "slug": "impeded-weapons",
+      "level": 3,
+      "path": "Playing the Game > Underwater Combat > Impeded Weapons",
+      "startLine": 696,
+      "endLine": 701
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Fire Resistance",
+      "slug": "fire-resistance",
+      "level": 3,
+      "path": "Playing the Game > Underwater Combat > Fire Resistance",
+      "startLine": 702,
+      "endLine": 705
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Damage and Healing",
+      "slug": "damage-and-healing",
+      "level": 2,
+      "path": "Playing the Game > Damage and Healing",
+      "startLine": 706,
+      "endLine": 709
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Hit Points",
+      "slug": "hit-points",
+      "level": 2,
+      "path": "Playing the Game > Hit Points",
+      "startLine": 710,
+      "endLine": 719
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Damage Rolls",
+      "slug": "damage-rolls",
+      "level": 2,
+      "path": "Playing the Game > Damage Rolls",
+      "startLine": 720,
+      "endLine": 727
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Critical Hits",
+      "slug": "critical-hits",
+      "level": 2,
+      "path": "Playing the Game > Critical Hits",
+      "startLine": 728,
+      "endLine": 732
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Saving Throws and Damage",
+      "slug": "saving-throws-and-damage",
+      "level": 2,
+      "path": "Playing the Game > Saving Throws and Damage",
+      "startLine": 733,
+      "endLine": 742
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Half Damage",
+      "slug": "half-damage",
+      "level": 3,
+      "path": "Playing the Game > Saving Throws and Damage > Half Damage",
+      "startLine": 739,
+      "endLine": 742
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Damage Types",
+      "slug": "damage-types",
+      "level": 2,
+      "path": "Playing the Game > Damage Types",
+      "startLine": 743,
+      "endLine": 751
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Knocking out a Creature",
+      "slug": "knocking-out-a-creature",
+      "level": 3,
+      "path": "Playing the Game > Damage Types > Knocking out a Creature",
+      "startLine": 747,
+      "endLine": 751
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Resistance and Vulnerability",
+      "slug": "resistance-and-vulnerability",
+      "level": 2,
+      "path": "Playing the Game > Resistance and Vulnerability",
+      "startLine": 752,
+      "endLine": 767
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "No Stacking",
+      "slug": "no-stacking",
+      "level": 3,
+      "path": "Playing the Game > Resistance and Vulnerability > No Stacking",
+      "startLine": 758,
+      "endLine": 761
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Order of Application",
+      "slug": "order-of-application",
+      "level": 3,
+      "path": "Playing the Game > Resistance and Vulnerability > Order of Application",
+      "startLine": 762,
+      "endLine": 767
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Immunity",
+      "slug": "immunity",
+      "level": 2,
+      "path": "Playing the Game > Immunity",
+      "startLine": 768,
+      "endLine": 771
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Healing",
+      "slug": "healing",
+      "level": 2,
+      "path": "Playing the Game > Healing",
+      "startLine": 772,
+      "endLine": 781
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Dropping to 0 Hit Points",
+      "slug": "dropping-to-0-hit-points",
+      "level": 2,
+      "path": "Playing the Game > Dropping to 0 Hit Points",
+      "startLine": 782,
+      "endLine": 825
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Instant Death",
+      "slug": "instant-death",
+      "level": 3,
+      "path": "Playing the Game > Dropping to 0 Hit Points > Instant Death",
+      "startLine": 786,
+      "endLine": 796
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Character Demise",
+      "slug": "character-demise",
+      "level": 3,
+      "path": "Playing the Game > Dropping to 0 Hit Points > Character Demise",
+      "startLine": 797,
+      "endLine": 800
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Falling Unconscious",
+      "slug": "falling-unconscious",
+      "level": 3,
+      "path": "Playing the Game > Dropping to 0 Hit Points > Falling Unconscious",
+      "startLine": 801,
+      "endLine": 804
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Death Saving Throws",
+      "slug": "death-saving-throws",
+      "level": 3,
+      "path": "Playing the Game > Dropping to 0 Hit Points > Death Saving Throws",
+      "startLine": 805,
+      "endLine": 817
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Stabilizing a Character",
+      "slug": "stabilizing-a-character",
+      "level": 3,
+      "path": "Playing the Game > Dropping to 0 Hit Points > Stabilizing a Character",
+      "startLine": 818,
+      "endLine": 825
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Temporary Hit Points",
+      "slug": "temporary-hit-points",
+      "level": 2,
+      "path": "Playing the Game > Temporary Hit Points",
+      "startLine": 826,
+      "endLine": 848
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Lose Temporary Hit Points First",
+      "slug": "lose-temporary-hit-points-first",
+      "level": 3,
+      "path": "Playing the Game > Temporary Hit Points > Lose Temporary Hit Points First",
+      "startLine": 830,
+      "endLine": 833
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "Duration",
+      "slug": "duration",
+      "level": 3,
+      "path": "Playing the Game > Temporary Hit Points > Duration",
+      "startLine": 834,
+      "endLine": 837
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "They Don’t Stack",
+      "slug": "they-dont-stack-2",
+      "level": 3,
+      "path": "Playing the Game > Temporary Hit Points > They Don’t Stack",
+      "startLine": 838,
+      "endLine": 841
+    },
+    {
+      "chapter": "Playing the Game",
+      "file": "playing-the-game.md",
+      "heading": "They’re Not Hit Points or Healing",
+      "slug": "theyre-not-hit-points-or-healing",
+      "level": 3,
+      "path": "Playing the Game > Temporary Hit Points > They’re Not Hit Points or Healing",
+      "startLine": 842,
+      "endLine": 848
+    },
+    {
+      "chapter": "Character Creation",
+      "file": "character-creation.md",
+      "heading": "Choose a Character Sheet",
+      "slug": "choose-a-character-sheet",
+      "level": 2,
+      "path": "Character Creation > Choose a Character Sheet",
+      "startLine": 3,
+      "endLine": 6
+    },
+    {
+      "chapter": "Character Creation",
+      "file": "character-creation.md",
+      "heading": "Create Your Character",
+      "slug": "create-your-character",
+      "level": 2,
+      "path": "Character Creation > Create Your Character",
+      "startLine": 7,
+      "endLine": 312
+    },
+    {
+      "chapter": "Character Creation",
+      "file": "character-creation.md",
+      "heading": "Step 1: Choose Class",
+      "slug": "step-1-choose-class",
+      "level": 3,
+      "path": "Character Creation > Create Your Character > Step 1: Choose Class",
+      "startLine": 17,
+      "endLine": 54
+    },
+    {
+      "chapter": "Character Creation",
+      "file": "character-creation.md",
+      "heading": "Note Armor Training",
+      "slug": "note-armor-training",
+      "level": 3,
+      "path": "Character Creation > Create Your Character > Note Armor Training",
+      "startLine": 55,
+      "endLine": 58
+    },
+    {
+      "chapter": "Character Creation",
+      "file": "character-creation.md",
+      "heading": "Step 2: Character Origin",
+      "slug": "step-2-character-origin",
+      "level": 3,
+      "path": "Character Creation > Create Your Character > Step 2: Character Origin",
+      "startLine": 59,
+      "endLine": 64
+    },
+    {
+      "chapter": "Character Creation",
+      "file": "character-creation.md",
+      "heading": "Choose a Background",
+      "slug": "choose-a-background",
+      "level": 3,
+      "path": "Character Creation > Create Your Character > Choose a Background",
+      "startLine": 65,
+      "endLine": 89
+    },
+    {
+      "chapter": "Character Creation",
+      "file": "character-creation.md",
+      "heading": "Choose Starting Equipment",
+      "slug": "choose-starting-equipment",
+      "level": 3,
+      "path": "Character Creation > Create Your Character > Choose Starting Equipment",
+      "startLine": 90,
+      "endLine": 96
+    },
+    {
+      "chapter": "Character Creation",
+      "file": "character-creation.md",
+      "heading": "Choose a Species",
+      "slug": "choose-a-species",
+      "level": 3,
+      "path": "Character Creation > Create Your Character > Choose a Species",
+      "startLine": 97,
+      "endLine": 103
+    },
+    {
+      "chapter": "Character Creation",
+      "file": "character-creation.md",
+      "heading": "Imagine Your Past and Present",
+      "slug": "imagine-your-past-and-present",
+      "level": 3,
+      "path": "Character Creation > Create Your Character > Imagine Your Past and Present",
+      "startLine": 104,
+      "endLine": 113
+    },
+    {
+      "chapter": "Character Creation",
+      "file": "character-creation.md",
+      "heading": "Choose Languages",
+      "slug": "choose-languages",
+      "level": 3,
+      "path": "Character Creation > Create Your Character > Choose Languages",
+      "startLine": 114,
+      "endLine": 143
+    },
+    {
+      "chapter": "Character Creation",
+      "file": "character-creation.md",
+      "heading": "Step 3: Ability Scores",
+      "slug": "step-3-ability-scores",
+      "level": 3,
+      "path": "Character Creation > Create Your Character > Step 3: Ability Scores",
+      "startLine": 144,
+      "endLine": 147
+    },
+    {
+      "chapter": "Character Creation",
+      "file": "character-creation.md",
+      "heading": "Generate Your Scores",
+      "slug": "generate-your-scores",
+      "level": 3,
+      "path": "Character Creation > Create Your Character > Generate Your Scores",
+      "startLine": 148,
+      "endLine": 168
+    },
+    {
+      "chapter": "Character Creation",
+      "file": "character-creation.md",
+      "heading": "Assign Ability Scores",
+      "slug": "assign-ability-scores",
+      "level": 3,
+      "path": "Character Creation > Create Your Character > Assign Ability Scores",
+      "startLine": 169,
+      "endLine": 175
+    },
+    {
+      "chapter": "Character Creation",
+      "file": "character-creation.md",
+      "heading": "Standard Array by Class",
+      "slug": "standard-array-by-class",
+      "level": 3,
+      "path": "Character Creation > Create Your Character > Standard Array by Class",
+      "startLine": 176,
+      "endLine": 191
+    },
+    {
+      "chapter": "Character Creation",
+      "file": "character-creation.md",
+      "heading": "Adjust Ability Scores",
+      "slug": "adjust-ability-scores",
+      "level": 3,
+      "path": "Character Creation > Create Your Character > Adjust Ability Scores",
+      "startLine": 192,
+      "endLine": 197
+    },
+    {
+      "chapter": "Character Creation",
+      "file": "character-creation.md",
+      "heading": "Determine Ability Modifiers",
+      "slug": "determine-ability-modifiers",
+      "level": 3,
+      "path": "Character Creation > Create Your Character > Determine Ability Modifiers",
+      "startLine": 198,
+      "endLine": 214
+    },
+    {
+      "chapter": "Character Creation",
+      "file": "character-creation.md",
+      "heading": "Step 4: Alignment",
+      "slug": "step-4-alignment",
+      "level": 3,
+      "path": "Character Creation > Create Your Character > Step 4: Alignment",
+      "startLine": 215,
+      "endLine": 220
+    },
+    {
+      "chapter": "Character Creation",
+      "file": "character-creation.md",
+      "heading": "The Nine Alignments",
+      "slug": "the-nine-alignments",
+      "level": 3,
+      "path": "Character Creation > Create Your Character > The Nine Alignments",
+      "startLine": 221,
+      "endLine": 237
+    },
+    {
+      "chapter": "Character Creation",
+      "file": "character-creation.md",
+      "heading": "Unaligned Creatures",
+      "slug": "unaligned-creatures",
+      "level": 3,
+      "path": "Character Creation > Create Your Character > Unaligned Creatures",
+      "startLine": 238,
+      "endLine": 250
+    },
+    {
+      "chapter": "Character Creation",
+      "file": "character-creation.md",
+      "heading": "Step 5: Character Creation Details",
+      "slug": "step-5-character-creation-details",
+      "level": 3,
+      "path": "Character Creation > Create Your Character > Step 5: Character Creation Details",
+      "startLine": 251,
+      "endLine": 254
+    },
+    {
+      "chapter": "Character Creation",
+      "file": "character-creation.md",
+      "heading": "Record Class Features",
+      "slug": "record-class-features",
+      "level": 3,
+      "path": "Character Creation > Create Your Character > Record Class Features",
+      "startLine": 255,
+      "endLine": 260
+    },
+    {
+      "chapter": "Character Creation",
+      "file": "character-creation.md",
+      "heading": "Fill In Numbers",
+      "slug": "fill-in-numbers",
+      "level": 3,
+      "path": "Character Creation > Create Your Character > Fill In Numbers",
+      "startLine": 261,
+      "endLine": 312
+    },
+    {
+      "chapter": "Character Creation",
+      "file": "character-creation.md",
+      "heading": "Level Advancement",
+      "slug": "level-advancement",
+      "level": 2,
+      "path": "Character Creation > Level Advancement",
+      "startLine": 313,
+      "endLine": 384
+    },
+    {
+      "chapter": "Character Creation",
+      "file": "character-creation.md",
+      "heading": "Tiers of Play",
+      "slug": "tiers-of-play",
+      "level": 3,
+      "path": "Character Creation > Level Advancement > Tiers of Play",
+      "startLine": 359,
+      "endLine": 362
+    },
+    {
+      "chapter": "Character Creation",
+      "file": "character-creation.md",
+      "heading": "Bonus Feats at Level 20",
+      "slug": "bonus-feats-at-level-20",
+      "level": 3,
+      "path": "Character Creation > Level Advancement > Bonus Feats at Level 20",
+      "startLine": 363,
+      "endLine": 366
+    },
+    {
+      "chapter": "Character Creation",
+      "file": "character-creation.md",
+      "heading": "Tier 1 (Levels 1–4)",
+      "slug": "tier-1",
+      "level": 3,
+      "path": "Character Creation > Level Advancement > Tier 1 (Levels 1–4)",
+      "startLine": 367,
+      "endLine": 371
+    },
+    {
+      "chapter": "Character Creation",
+      "file": "character-creation.md",
+      "heading": "Tier 2 (Levels 5–10)",
+      "slug": "tier-2",
+      "level": 3,
+      "path": "Character Creation > Level Advancement > Tier 2 (Levels 5–10)",
+      "startLine": 372,
+      "endLine": 376
+    },
+    {
+      "chapter": "Character Creation",
+      "file": "character-creation.md",
+      "heading": "Tier 3 (Levels 11–16)",
+      "slug": "tier-3",
+      "level": 3,
+      "path": "Character Creation > Level Advancement > Tier 3 (Levels 11–16)",
+      "startLine": 377,
+      "endLine": 380
+    },
+    {
+      "chapter": "Character Creation",
+      "file": "character-creation.md",
+      "heading": "Tier 4 (Levels 17–20)",
+      "slug": "tier-4",
+      "level": 3,
+      "path": "Character Creation > Level Advancement > Tier 4 (Levels 17–20)",
+      "startLine": 381,
+      "endLine": 384
+    },
+    {
+      "chapter": "Character Creation",
+      "file": "character-creation.md",
+      "heading": "Starting at Higher Levels",
+      "slug": "starting-at-higher-levels",
+      "level": 2,
+      "path": "Character Creation > Starting at Higher Levels",
+      "startLine": 385,
+      "endLine": 400
+    },
+    {
+      "chapter": "Character Creation",
+      "file": "character-creation.md",
+      "heading": "Creating Your Character",
+      "slug": "creating-your-character",
+      "level": 3,
+      "path": "Character Creation > Starting at Higher Levels > Creating Your Character",
+      "startLine": 389,
+      "endLine": 392
+    },
+    {
+      "chapter": "Character Creation",
+      "file": "character-creation.md",
+      "heading": "Starting Equipment",
+      "slug": "starting-equipment",
+      "level": 3,
+      "path": "Character Creation > Starting at Higher Levels > Starting Equipment",
+      "startLine": 393,
+      "endLine": 400
+    },
+    {
+      "chapter": "Character Creation",
+      "file": "character-creation.md",
+      "heading": "Multiclassing",
+      "slug": "multiclassing",
+      "level": 2,
+      "path": "Character Creation > Multiclassing",
+      "startLine": 401,
+      "endLine": 500
+    },
+    {
+      "chapter": "Character Creation",
+      "file": "character-creation.md",
+      "heading": "Prerequisites",
+      "slug": "prerequisites",
+      "level": 3,
+      "path": "Character Creation > Multiclassing > Prerequisites",
+      "startLine": 406,
+      "endLine": 418
+    },
+    {
+      "chapter": "Character Creation",
+      "file": "character-creation.md",
+      "heading": "Experience Points",
+      "slug": "experience-points",
+      "level": 3,
+      "path": "Character Creation > Multiclassing > Experience Points",
+      "startLine": 419,
+      "endLine": 422
+    },
+    {
+      "chapter": "Character Creation",
+      "file": "character-creation.md",
+      "heading": "Hit Points and Hit Point Dice",
+      "slug": "hit-points-and-hit-point-dice",
+      "level": 3,
+      "path": "Character Creation > Multiclassing > Hit Points and Hit Point Dice",
+      "startLine": 423,
+      "endLine": 429
+    },
+    {
+      "chapter": "Character Creation",
+      "file": "character-creation.md",
+      "heading": "Proficiency Bonus",
+      "slug": "proficiency-bonus",
+      "level": 3,
+      "path": "Character Creation > Multiclassing > Proficiency Bonus",
+      "startLine": 430,
+      "endLine": 433
+    },
+    {
+      "chapter": "Character Creation",
+      "file": "character-creation.md",
+      "heading": "Proficiencies",
+      "slug": "proficiencies",
+      "level": 3,
+      "path": "Character Creation > Multiclassing > Proficiencies",
+      "startLine": 434,
+      "endLine": 437
+    },
+    {
+      "chapter": "Character Creation",
+      "file": "character-creation.md",
+      "heading": "Class Features",
+      "slug": "class-features",
+      "level": 3,
+      "path": "Character Creation > Multiclassing > Class Features",
+      "startLine": 438,
+      "endLine": 443
+    },
+    {
+      "chapter": "Character Creation",
+      "file": "character-creation.md",
+      "heading": "Armor Class",
+      "slug": "armor-class",
+      "level": 3,
+      "path": "Character Creation > Multiclassing > Armor Class",
+      "startLine": 444,
+      "endLine": 449
+    },
+    {
+      "chapter": "Character Creation",
+      "file": "character-creation.md",
+      "heading": "Extra Attack",
+      "slug": "extra-attack",
+      "level": 3,
+      "path": "Character Creation > Multiclassing > Extra Attack",
+      "startLine": 450,
+      "endLine": 455
+    },
+    {
+      "chapter": "Character Creation",
+      "file": "character-creation.md",
+      "heading": "Spellcasting",
+      "slug": "spellcasting",
+      "level": 3,
+      "path": "Character Creation > Multiclassing > Spellcasting",
+      "startLine": 456,
+      "endLine": 500
+    },
+    {
+      "chapter": "Character Creation",
+      "file": "character-creation.md",
+      "heading": "Trinkets",
+      "slug": "trinkets",
+      "level": 2,
+      "path": "Character Creation > Trinkets",
+      "startLine": 501,
+      "endLine": 609
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Selling Equipment",
+      "slug": "selling-equipment",
+      "level": 3,
+      "path": "Equipment > Selling Equipment",
+      "startLine": 3,
+      "endLine": 7
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Coins",
+      "slug": "coins",
+      "level": 2,
+      "path": "Equipment > Coins",
+      "startLine": 8,
+      "endLine": 20
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Weapons",
+      "slug": "weapons",
+      "level": 2,
+      "path": "Equipment > Weapons",
+      "startLine": 21,
+      "endLine": 33
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Weapon Proficiency",
+      "slug": "weapon-proficiency",
+      "level": 3,
+      "path": "Equipment > Weapons > Weapon Proficiency",
+      "startLine": 30,
+      "endLine": 33
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Properties",
+      "slug": "properties",
+      "level": 2,
+      "path": "Equipment > Properties",
+      "startLine": 34,
+      "endLine": 84
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Ammunition",
+      "slug": "ammunition",
+      "level": 3,
+      "path": "Equipment > Properties > Ammunition",
+      "startLine": 38,
+      "endLine": 41
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Finesse",
+      "slug": "finesse",
+      "level": 3,
+      "path": "Equipment > Properties > Finesse",
+      "startLine": 42,
+      "endLine": 45
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Heavy",
+      "slug": "heavy",
+      "level": 3,
+      "path": "Equipment > Properties > Heavy",
+      "startLine": 46,
+      "endLine": 49
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Light",
+      "slug": "light",
+      "level": 3,
+      "path": "Equipment > Properties > Light",
+      "startLine": 50,
+      "endLine": 55
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Improvised Weapons",
+      "slug": "improvised-weapons",
+      "level": 3,
+      "path": "Equipment > Properties > Improvised Weapons",
+      "startLine": 56,
+      "endLine": 59
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Loading",
+      "slug": "loading",
+      "level": 3,
+      "path": "Equipment > Properties > Loading",
+      "startLine": 60,
+      "endLine": 64
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Range",
+      "slug": "range",
+      "level": 3,
+      "path": "Equipment > Properties > Range",
+      "startLine": 65,
+      "endLine": 68
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Reach",
+      "slug": "reach",
+      "level": 3,
+      "path": "Equipment > Properties > Reach",
+      "startLine": 69,
+      "endLine": 72
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Thrown",
+      "slug": "thrown",
+      "level": 3,
+      "path": "Equipment > Properties > Thrown",
+      "startLine": 73,
+      "endLine": 76
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Two-Handed",
+      "slug": "two-handed",
+      "level": 3,
+      "path": "Equipment > Properties > Two-Handed",
+      "startLine": 77,
+      "endLine": 80
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Versatile",
+      "slug": "versatile",
+      "level": 3,
+      "path": "Equipment > Properties > Versatile",
+      "startLine": 81,
+      "endLine": 84
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Mastery Properties",
+      "slug": "mastery-properties",
+      "level": 2,
+      "path": "Equipment > Mastery Properties",
+      "startLine": 85,
+      "endLine": 144
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Cleave",
+      "slug": "cleave",
+      "level": 3,
+      "path": "Equipment > Mastery Properties > Cleave",
+      "startLine": 89,
+      "endLine": 92
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Graze",
+      "slug": "graze",
+      "level": 3,
+      "path": "Equipment > Mastery Properties > Graze",
+      "startLine": 93,
+      "endLine": 96
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Nick",
+      "slug": "nick",
+      "level": 3,
+      "path": "Equipment > Mastery Properties > Nick",
+      "startLine": 97,
+      "endLine": 100
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Push",
+      "slug": "push",
+      "level": 3,
+      "path": "Equipment > Mastery Properties > Push",
+      "startLine": 101,
+      "endLine": 104
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Sap",
+      "slug": "sap",
+      "level": 3,
+      "path": "Equipment > Mastery Properties > Sap",
+      "startLine": 105,
+      "endLine": 108
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Slow",
+      "slug": "slow",
+      "level": 3,
+      "path": "Equipment > Mastery Properties > Slow",
+      "startLine": 109,
+      "endLine": 112
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Topple",
+      "slug": "topple",
+      "level": 3,
+      "path": "Equipment > Mastery Properties > Topple",
+      "startLine": 113,
+      "endLine": 116
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Vex",
+      "slug": "vex",
+      "level": 3,
+      "path": "Equipment > Mastery Properties > Vex",
+      "startLine": 117,
+      "endLine": 144
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Armor",
+      "slug": "armor",
+      "level": 2,
+      "path": "Equipment > Armor",
+      "startLine": 145,
+      "endLine": 182
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Armor Training",
+      "slug": "armor-training",
+      "level": 3,
+      "path": "Equipment > Armor > Armor Training",
+      "startLine": 155,
+      "endLine": 159
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Light, Medium, or Heavy Armor",
+      "slug": "light-medium-or-heavy-armor",
+      "level": 3,
+      "path": "Equipment > Armor > Light, Medium, or Heavy Armor",
+      "startLine": 160,
+      "endLine": 163
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Shield",
+      "slug": "shield",
+      "level": 3,
+      "path": "Equipment > Armor > Shield",
+      "startLine": 164,
+      "endLine": 167
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "One at a Time",
+      "slug": "one-at-a-time",
+      "level": 3,
+      "path": "Equipment > Armor > One at a Time",
+      "startLine": 168,
+      "endLine": 171
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Armor",
+      "slug": "armor-2",
+      "level": 3,
+      "path": "Equipment > Armor > Armor",
+      "startLine": 172,
+      "endLine": 182
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Tools",
+      "slug": "tools",
+      "level": 2,
+      "path": "Equipment > Tools",
+      "startLine": 183,
+      "endLine": 333
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Tool Proficiency",
+      "slug": "tool-proficiency",
+      "level": 3,
+      "path": "Equipment > Tools > Tool Proficiency",
+      "startLine": 192,
+      "endLine": 197
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Artisan’s Tools",
+      "slug": "artisans-tools",
+      "level": 3,
+      "path": "Equipment > Tools > Artisan’s Tools",
+      "startLine": 198,
+      "endLine": 201
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Alchemist’s Supplies (50 GP)",
+      "slug": "alchemists-supplies",
+      "level": 3,
+      "path": "Equipment > Tools > Alchemist’s Supplies (50 GP)",
+      "startLine": 202,
+      "endLine": 211
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Calligrapher’s Supplies (10 GP)",
+      "slug": "calligraphers-supplies",
+      "level": 3,
+      "path": "Equipment > Tools > Calligrapher’s Supplies (10 GP)",
+      "startLine": 212,
+      "endLine": 217
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Carpenter’s Tools (8 GP)",
+      "slug": "carpenters-tools",
+      "level": 3,
+      "path": "Equipment > Tools > Carpenter’s Tools (8 GP)",
+      "startLine": 218,
+      "endLine": 227
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Cobbler’s Tools (5 GP)",
+      "slug": "cobblers-tools",
+      "level": 3,
+      "path": "Equipment > Tools > Cobbler’s Tools (5 GP)",
+      "startLine": 228,
+      "endLine": 233
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Cook’s Utensils (1 GP)",
+      "slug": "cooks-utensils",
+      "level": 3,
+      "path": "Equipment > Tools > Cook’s Utensils (1 GP)",
+      "startLine": 234,
+      "endLine": 239
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Glassblower’s Tools (30 GP)",
+      "slug": "glassblowers-tools",
+      "level": 3,
+      "path": "Equipment > Tools > Glassblower’s Tools (30 GP)",
+      "startLine": 240,
+      "endLine": 248
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Leatherworker’s Tools (5 GP)",
+      "slug": "leatherworkers-tools",
+      "level": 3,
+      "path": "Equipment > Tools > Leatherworker’s Tools (5 GP)",
+      "startLine": 249,
+      "endLine": 257
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Painter’s Supplies (10 GP)",
+      "slug": "painters-supplies",
+      "level": 3,
+      "path": "Equipment > Tools > Painter’s Supplies (10 GP)",
+      "startLine": 258,
+      "endLine": 263
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Potter’s Tools (10 GP)",
+      "slug": "potters-tools",
+      "level": 3,
+      "path": "Equipment > Tools > Potter’s Tools (10 GP)",
+      "startLine": 264,
+      "endLine": 270
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Smith’s Tools (20 GP)",
+      "slug": "smiths-tools",
+      "level": 3,
+      "path": "Equipment > Tools > Smith’s Tools (20 GP)",
+      "startLine": 271,
+      "endLine": 289
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Disguise Kit (25 GP)",
+      "slug": "disguise-kit",
+      "level": 3,
+      "path": "Equipment > Tools > Disguise Kit (25 GP)",
+      "startLine": 290,
+      "endLine": 295
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Forgery Kit (15 GP)",
+      "slug": "forgery-kit",
+      "level": 3,
+      "path": "Equipment > Tools > Forgery Kit (15 GP)",
+      "startLine": 296,
+      "endLine": 300
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Gaming Set (Varies)",
+      "slug": "gaming-set",
+      "level": 3,
+      "path": "Equipment > Tools > Gaming Set (Varies)",
+      "startLine": 301,
+      "endLine": 308
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Herbalism Kit (5 GP)",
+      "slug": "herbalism-kit",
+      "level": 3,
+      "path": "Equipment > Tools > Herbalism Kit (5 GP)",
+      "startLine": 309,
+      "endLine": 317
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Navigator’s Tools (25 GP)",
+      "slug": "navigators-tools",
+      "level": 3,
+      "path": "Equipment > Tools > Navigator’s Tools (25 GP)",
+      "startLine": 318,
+      "endLine": 322
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Poisoner’s Kit (50 GP)",
+      "slug": "poisoners-kit",
+      "level": 3,
+      "path": "Equipment > Tools > Poisoner’s Kit (50 GP)",
+      "startLine": 323,
+      "endLine": 328
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Thieves’ Tools (25 GP)",
+      "slug": "thieves-tools",
+      "level": 3,
+      "path": "Equipment > Tools > Thieves’ Tools (25 GP)",
+      "startLine": 329,
+      "endLine": 333
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Adventuring Gear",
+      "slug": "adventuring-gear",
+      "level": 2,
+      "path": "Equipment > Adventuring Gear",
+      "startLine": 334,
+      "endLine": 810
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Acid (25 GP)",
+      "slug": "acid",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Acid (25 GP)",
+      "startLine": 338,
+      "endLine": 343
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Alchemist’s Fire (50 GP)",
+      "slug": "alchemists-fire",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Alchemist’s Fire (50 GP)",
+      "startLine": 344,
+      "endLine": 347
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Ammunition (Varies)",
+      "slug": "ammunition-2",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Ammunition (Varies)",
+      "startLine": 348,
+      "endLine": 445
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Antitoxin (50 GP)",
+      "slug": "antitoxin",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Antitoxin (50 GP)",
+      "startLine": 446,
+      "endLine": 449
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Arcane Focus (Varies)",
+      "slug": "arcane-focus",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Arcane Focus (Varies)",
+      "startLine": 450,
+      "endLine": 461
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Backpack (2 GP)",
+      "slug": "backpack",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Backpack (2 GP)",
+      "startLine": 462,
+      "endLine": 465
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Ball Bearings (1 GP)",
+      "slug": "ball-bearings",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Ball Bearings (1 GP)",
+      "startLine": 466,
+      "endLine": 469
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Barrel (2 GP)",
+      "slug": "barrel",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Barrel (2 GP)",
+      "startLine": 470,
+      "endLine": 473
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Basket (4 SP)",
+      "slug": "basket",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Basket (4 SP)",
+      "startLine": 474,
+      "endLine": 477
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Bedroll (1 GP)",
+      "slug": "bedroll",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Bedroll (1 GP)",
+      "startLine": 478,
+      "endLine": 482
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Bell (1 GP)",
+      "slug": "bell",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Bell (1 GP)",
+      "startLine": 483,
+      "endLine": 486
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Blanket (5 SP)",
+      "slug": "blanket",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Blanket (5 SP)",
+      "startLine": 487,
+      "endLine": 490
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Block and Tackle (1 GP)",
+      "slug": "block-and-tackle",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Block and Tackle (1 GP)",
+      "startLine": 491,
+      "endLine": 494
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Book (25 GP)",
+      "slug": "book",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Book (25 GP)",
+      "startLine": 495,
+      "endLine": 498
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Bottle, Glass (2 GP)",
+      "slug": "bottle-glass",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Bottle, Glass (2 GP)",
+      "startLine": 499,
+      "endLine": 502
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Bucket (5 CP)",
+      "slug": "bucket",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Bucket (5 CP)",
+      "startLine": 503,
+      "endLine": 506
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Burglar’s Pack (16 GP)",
+      "slug": "burglars-pack",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Burglar’s Pack (16 GP)",
+      "startLine": 507,
+      "endLine": 511
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Caltrops (1 GP)",
+      "slug": "caltrops",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Caltrops (1 GP)",
+      "startLine": 512,
+      "endLine": 515
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Candle (1 CP)",
+      "slug": "candle",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Candle (1 CP)",
+      "startLine": 516,
+      "endLine": 519
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Case, Crossbow Bolt (1 GP)",
+      "slug": "case-crossbow-bolt",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Case, Crossbow Bolt (1 GP)",
+      "startLine": 520,
+      "endLine": 523
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Case, Map or Scroll (1 GP)",
+      "slug": "case-map-or-scroll",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Case, Map or Scroll (1 GP)",
+      "startLine": 524,
+      "endLine": 527
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Chain (5 GP)",
+      "slug": "chain",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Chain (5 GP)",
+      "startLine": 528,
+      "endLine": 532
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Chest (5 GP)",
+      "slug": "chest",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Chest (5 GP)",
+      "startLine": 533,
+      "endLine": 536
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Climber’s Kit (25 GP)",
+      "slug": "climbers-kit",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Climber’s Kit (25 GP)",
+      "startLine": 537,
+      "endLine": 540
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Clothes, Fine (15 GP)",
+      "slug": "clothes-fine",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Clothes, Fine (15 GP)",
+      "startLine": 541,
+      "endLine": 544
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Clothes, Traveler’s (2 GP)",
+      "slug": "clothes-travelers",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Clothes, Traveler’s (2 GP)",
+      "startLine": 545,
+      "endLine": 548
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Component Pouch (25 GP)",
+      "slug": "component-pouch",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Component Pouch (25 GP)",
+      "startLine": 549,
+      "endLine": 552
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Costume (5 GP)",
+      "slug": "costume",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Costume (5 GP)",
+      "startLine": 553,
+      "endLine": 556
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Crowbar (2 GP)",
+      "slug": "crowbar",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Crowbar (2 GP)",
+      "startLine": 557,
+      "endLine": 560
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Diplomat’s Pack (39 GP)",
+      "slug": "diplomats-pack",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Diplomat’s Pack (39 GP)",
+      "startLine": 561,
+      "endLine": 565
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Druidic Focus (Varies)",
+      "slug": "druidic-focus",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Druidic Focus (Varies)",
+      "startLine": 566,
+      "endLine": 574
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Dungeoneer’s Pack (12 GP)",
+      "slug": "dungeoneers-pack",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Dungeoneer’s Pack (12 GP)",
+      "startLine": 575,
+      "endLine": 579
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Entertainer’s Pack (40 GP)",
+      "slug": "entertainers-pack",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Entertainer’s Pack (40 GP)",
+      "startLine": 580,
+      "endLine": 584
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Explorer’s Pack (10 GP)",
+      "slug": "explorers-pack",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Explorer’s Pack (10 GP)",
+      "startLine": 585,
+      "endLine": 589
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Flask (2 CP)",
+      "slug": "flask",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Flask (2 CP)",
+      "startLine": 590,
+      "endLine": 593
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Grappling Hook (2 GP)",
+      "slug": "grappling-hook",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Grappling Hook (2 GP)",
+      "startLine": 594,
+      "endLine": 597
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Healer’s Kit (5 GP)",
+      "slug": "healers-kit",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Healer’s Kit (5 GP)",
+      "startLine": 598,
+      "endLine": 601
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Holy Symbol (Varies)",
+      "slug": "holy-symbol",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Holy Symbol (Varies)",
+      "startLine": 602,
+      "endLine": 612
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Holy Water (25 GP)",
+      "slug": "holy-water",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Holy Water (25 GP)",
+      "startLine": 613,
+      "endLine": 616
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Hunting Trap (5 GP)",
+      "slug": "hunting-trap",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Hunting Trap (5 GP)",
+      "startLine": 617,
+      "endLine": 624
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Ink (10 GP)",
+      "slug": "ink",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Ink (10 GP)",
+      "startLine": 625,
+      "endLine": 628
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Ink Pen (2 CP)",
+      "slug": "ink-pen",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Ink Pen (2 CP)",
+      "startLine": 629,
+      "endLine": 632
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Jug (2 CP)",
+      "slug": "jug",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Jug (2 CP)",
+      "startLine": 633,
+      "endLine": 636
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Ladder (1 SP)",
+      "slug": "ladder",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Ladder (1 SP)",
+      "startLine": 637,
+      "endLine": 640
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Lamp (5 SP)",
+      "slug": "lamp",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Lamp (5 SP)",
+      "startLine": 641,
+      "endLine": 644
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Lantern, Bullseye (10 GP)",
+      "slug": "lantern-bullseye",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Lantern, Bullseye (10 GP)",
+      "startLine": 645,
+      "endLine": 648
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Lantern, Hooded (5 GP)",
+      "slug": "lantern-hooded",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Lantern, Hooded (5 GP)",
+      "startLine": 649,
+      "endLine": 652
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Lock (10 GP)",
+      "slug": "lock",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Lock (10 GP)",
+      "startLine": 653,
+      "endLine": 656
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Magnifying Glass (100 GP)",
+      "slug": "magnifying-glass",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Magnifying Glass (100 GP)",
+      "startLine": 657,
+      "endLine": 660
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Manacles (2 GP)",
+      "slug": "manacles",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Manacles (2 GP)",
+      "startLine": 661,
+      "endLine": 666
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Map (1 GP)",
+      "slug": "map",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Map (1 GP)",
+      "startLine": 667,
+      "endLine": 670
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Mirror (5 GP)",
+      "slug": "mirror",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Mirror (5 GP)",
+      "startLine": 671,
+      "endLine": 674
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Net (1 GP)",
+      "slug": "net",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Net (1 GP)",
+      "startLine": 675,
+      "endLine": 681
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Oil (1 SP)",
+      "slug": "oil",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Oil (1 SP)",
+      "startLine": 682,
+      "endLine": 693
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Paper (2 SP)",
+      "slug": "paper",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Paper (2 SP)",
+      "startLine": 694,
+      "endLine": 697
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Parchment (1 SP)",
+      "slug": "parchment",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Parchment (1 SP)",
+      "startLine": 698,
+      "endLine": 701
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Perfume (5 GP)",
+      "slug": "perfume",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Perfume (5 GP)",
+      "startLine": 702,
+      "endLine": 705
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Poison, Basic (100 GP)",
+      "slug": "poison-basic",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Poison, Basic (100 GP)",
+      "startLine": 706,
+      "endLine": 709
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Pole (5 CP)",
+      "slug": "pole",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Pole (5 CP)",
+      "startLine": 710,
+      "endLine": 713
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Pot, Iron (2 GP)",
+      "slug": "pot-iron",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Pot, Iron (2 GP)",
+      "startLine": 714,
+      "endLine": 717
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Potion of Healing (50 GP)",
+      "slug": "potion-of-healing",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Potion of Healing (50 GP)",
+      "startLine": 718,
+      "endLine": 721
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Pouch (5 SP)",
+      "slug": "pouch",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Pouch (5 SP)",
+      "startLine": 722,
+      "endLine": 725
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Priest’s Pack (33 GP)",
+      "slug": "priests-pack",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Priest’s Pack (33 GP)",
+      "startLine": 726,
+      "endLine": 729
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Quiver (1 GP)",
+      "slug": "quiver",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Quiver (1 GP)",
+      "startLine": 730,
+      "endLine": 733
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Ram, Portable (4 GP)",
+      "slug": "ram-portable",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Ram, Portable (4 GP)",
+      "startLine": 734,
+      "endLine": 738
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Rations (5 SP)",
+      "slug": "rations",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Rations (5 SP)",
+      "startLine": 739,
+      "endLine": 742
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Robe (1 GP)",
+      "slug": "robe",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Robe (1 GP)",
+      "startLine": 743,
+      "endLine": 747
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Rope (1 GP)",
+      "slug": "rope",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Rope (1 GP)",
+      "startLine": 748,
+      "endLine": 754
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Sack (1 CP)",
+      "slug": "sack",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Sack (1 CP)",
+      "startLine": 755,
+      "endLine": 758
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Scholar’s Pack (40 GP)",
+      "slug": "scholars-pack",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Scholar’s Pack (40 GP)",
+      "startLine": 759,
+      "endLine": 762
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Shovel (2 GP)",
+      "slug": "shovel",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Shovel (2 GP)",
+      "startLine": 763,
+      "endLine": 766
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Signal Whistle (5 CP)",
+      "slug": "signal-whistle",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Signal Whistle (5 CP)",
+      "startLine": 767,
+      "endLine": 770
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Spell Scroll (Cantrip, 30 GP; Level 1, 50 GP)",
+      "slug": "spell-scroll",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Spell Scroll (Cantrip, 30 GP; Level 1, 50 GP)",
+      "startLine": 771,
+      "endLine": 777
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Spikes, Iron (1 GP)",
+      "slug": "spikes-iron",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Spikes, Iron (1 GP)",
+      "startLine": 778,
+      "endLine": 781
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Spyglass (1,000 GP)",
+      "slug": "spyglass",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Spyglass (1,000 GP)",
+      "startLine": 782,
+      "endLine": 785
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "String (1 SP)",
+      "slug": "string",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > String (1 SP)",
+      "startLine": 786,
+      "endLine": 789
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Tent (2 GP)",
+      "slug": "tent",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Tent (2 GP)",
+      "startLine": 790,
+      "endLine": 793
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Tinderbox (5 SP)",
+      "slug": "tinderbox",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Tinderbox (5 SP)",
+      "startLine": 794,
+      "endLine": 797
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Torch (1 CP)",
+      "slug": "torch",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Torch (1 CP)",
+      "startLine": 798,
+      "endLine": 802
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Vial (1 GP)",
+      "slug": "vial",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Vial (1 GP)",
+      "startLine": 803,
+      "endLine": 806
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Waterskin (2 SP)",
+      "slug": "waterskin",
+      "level": 3,
+      "path": "Equipment > Adventuring Gear > Waterskin (2 SP)",
+      "startLine": 807,
+      "endLine": 810
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Mounts and Vehicles",
+      "slug": "mounts-and-vehicles",
+      "level": 2,
+      "path": "Equipment > Mounts and Vehicles",
+      "startLine": 811,
+      "endLine": 876
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Mounts and Cargo",
+      "slug": "mounts-and-cargo",
+      "level": 3,
+      "path": "Equipment > Mounts and Vehicles > Mounts and Cargo",
+      "startLine": 816,
+      "endLine": 819
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Barding",
+      "slug": "barding",
+      "level": 3,
+      "path": "Equipment > Mounts and Vehicles > Barding",
+      "startLine": 820,
+      "endLine": 823
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Saddles",
+      "slug": "saddles",
+      "level": 3,
+      "path": "Equipment > Mounts and Vehicles > Saddles",
+      "startLine": 824,
+      "endLine": 850
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Large Vehicles",
+      "slug": "large-vehicles",
+      "level": 3,
+      "path": "Equipment > Mounts and Vehicles > Large Vehicles",
+      "startLine": 851,
+      "endLine": 855
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Speed",
+      "slug": "speed",
+      "level": 3,
+      "path": "Equipment > Mounts and Vehicles > Speed",
+      "startLine": 856,
+      "endLine": 860
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Crew",
+      "slug": "crew",
+      "level": 3,
+      "path": "Equipment > Mounts and Vehicles > Crew",
+      "startLine": 861,
+      "endLine": 864
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Passengers",
+      "slug": "passengers",
+      "level": 3,
+      "path": "Equipment > Mounts and Vehicles > Passengers",
+      "startLine": 865,
+      "endLine": 868
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Damage Threshold",
+      "slug": "damage-threshold",
+      "level": 3,
+      "path": "Equipment > Mounts and Vehicles > Damage Threshold",
+      "startLine": 869,
+      "endLine": 872
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Ship Repair",
+      "slug": "ship-repair",
+      "level": 3,
+      "path": "Equipment > Mounts and Vehicles > Ship Repair",
+      "startLine": 873,
+      "endLine": 876
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Lifestyle Expenses",
+      "slug": "lifestyle-expenses",
+      "level": 2,
+      "path": "Equipment > Lifestyle Expenses",
+      "startLine": 877,
+      "endLine": 913
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Wretched (Free)",
+      "slug": "wretched",
+      "level": 3,
+      "path": "Equipment > Lifestyle Expenses > Wretched (Free)",
+      "startLine": 885,
+      "endLine": 888
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Squalid (1 SP per Day)",
+      "slug": "squalid",
+      "level": 3,
+      "path": "Equipment > Lifestyle Expenses > Squalid (1 SP per Day)",
+      "startLine": 889,
+      "endLine": 893
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Poor (2 SP per Day)",
+      "slug": "poor",
+      "level": 3,
+      "path": "Equipment > Lifestyle Expenses > Poor (2 SP per Day)",
+      "startLine": 894,
+      "endLine": 897
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Modest (1 GP per Day)",
+      "slug": "modest",
+      "level": 3,
+      "path": "Equipment > Lifestyle Expenses > Modest (1 GP per Day)",
+      "startLine": 898,
+      "endLine": 901
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Comfortable (2 GP per Day)",
+      "slug": "comfortable",
+      "level": 3,
+      "path": "Equipment > Lifestyle Expenses > Comfortable (2 GP per Day)",
+      "startLine": 902,
+      "endLine": 905
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Wealthy (4 GP per Day)",
+      "slug": "wealthy",
+      "level": 3,
+      "path": "Equipment > Lifestyle Expenses > Wealthy (4 GP per Day)",
+      "startLine": 906,
+      "endLine": 909
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Aristocratic (10 GP per Day)",
+      "slug": "aristocratic",
+      "level": 3,
+      "path": "Equipment > Lifestyle Expenses > Aristocratic (10 GP per Day)",
+      "startLine": 910,
+      "endLine": 913
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Food, Drink, and Lodging",
+      "slug": "food-drink-and-lodging",
+      "level": 2,
+      "path": "Equipment > Food, Drink, and Lodging",
+      "startLine": 914,
+      "endLine": 951
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Airborne and Waterborne Vehicles",
+      "slug": "airborne-and-waterborne-vehicles",
+      "level": 3,
+      "path": "Equipment > Food, Drink, and Lodging > Airborne and Waterborne Vehicles",
+      "startLine": 935,
+      "endLine": 951
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Hirelings",
+      "slug": "hirelings",
+      "level": 2,
+      "path": "Equipment > Hirelings",
+      "startLine": 952,
+      "endLine": 960
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Spellcasting",
+      "slug": "spellcasting",
+      "level": 2,
+      "path": "Equipment > Spellcasting",
+      "startLine": 961,
+      "endLine": 973
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Magic Items",
+      "slug": "magic-items",
+      "level": 2,
+      "path": "Equipment > Magic Items",
+      "startLine": 974,
+      "endLine": 1016
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Identifying a Magic Item",
+      "slug": "identifying-a-magic-item",
+      "level": 3,
+      "path": "Equipment > Magic Items > Identifying a Magic Item",
+      "startLine": 978,
+      "endLine": 987
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Attunement",
+      "slug": "attunement",
+      "level": 3,
+      "path": "Equipment > Magic Items > Attunement",
+      "startLine": 988,
+      "endLine": 993
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "No More Than Three Items",
+      "slug": "no-more-than-three-items",
+      "level": 3,
+      "path": "Equipment > Magic Items > No More Than Three Items",
+      "startLine": 994,
+      "endLine": 997
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Ending Attunement",
+      "slug": "ending-attunement",
+      "level": 3,
+      "path": "Equipment > Magic Items > Ending Attunement",
+      "startLine": 998,
+      "endLine": 1001
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Wearing and Wielding Items",
+      "slug": "wearing-and-wielding-items",
+      "level": 3,
+      "path": "Equipment > Magic Items > Wearing and Wielding Items",
+      "startLine": 1002,
+      "endLine": 1008
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Multiple Items of the Same Kind",
+      "slug": "multiple-items-of-the-same-kind",
+      "level": 3,
+      "path": "Equipment > Magic Items > Multiple Items of the Same Kind",
+      "startLine": 1009,
+      "endLine": 1012
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Paired Items",
+      "slug": "paired-items",
+      "level": 3,
+      "path": "Equipment > Magic Items > Paired Items",
+      "startLine": 1013,
+      "endLine": 1016
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Crafting Nonmagical Items",
+      "slug": "crafting-nonmagical-items",
+      "level": 2,
+      "path": "Equipment > Crafting Nonmagical Items",
+      "startLine": 1017,
+      "endLine": 1040
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Tools",
+      "slug": "tools-2",
+      "level": 3,
+      "path": "Equipment > Crafting Nonmagical Items > Tools",
+      "startLine": 1021,
+      "endLine": 1026
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Raw Materials",
+      "slug": "raw-materials",
+      "level": 3,
+      "path": "Equipment > Crafting Nonmagical Items > Raw Materials",
+      "startLine": 1027,
+      "endLine": 1031
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Time",
+      "slug": "time",
+      "level": 3,
+      "path": "Equipment > Crafting Nonmagical Items > Time",
+      "startLine": 1032,
+      "endLine": 1040
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Brewing Potions of Healing",
+      "slug": "brewing-potions-of-healing",
+      "level": 2,
+      "path": "Equipment > Brewing Potions of Healing",
+      "startLine": 1041,
+      "endLine": 1044
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Scribing Spell Scrolls",
+      "slug": "scribing-spell-scrolls",
+      "level": 2,
+      "path": "Equipment > Scribing Spell Scrolls",
+      "startLine": 1045,
+      "endLine": 1072
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Time and Cost",
+      "slug": "time-and-cost",
+      "level": 3,
+      "path": "Equipment > Scribing Spell Scrolls > Time and Cost",
+      "startLine": 1049,
+      "endLine": 1052
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Prerequisites for the Scribe",
+      "slug": "prerequisites-for-the-scribe",
+      "level": 3,
+      "path": "Equipment > Scribing Spell Scrolls > Prerequisites for the Scribe",
+      "startLine": 1053,
+      "endLine": 1056
+    },
+    {
+      "chapter": "Equipment",
+      "file": "equipment.md",
+      "heading": "Cantrips",
+      "slug": "cantrips",
+      "level": 3,
+      "path": "Equipment > Scribing Spell Scrolls > Cantrips",
+      "startLine": 1057,
+      "endLine": 1072
+    },
+    {
+      "chapter": "Spells",
+      "file": "spellcasting.md",
+      "heading": "Casting in Armor",
+      "slug": "casting-in-armor",
+      "level": 3,
+      "path": "Spells > Casting in Armor",
+      "startLine": 3,
+      "endLine": 6
+    },
+    {
+      "chapter": "Spells",
+      "file": "spellcasting.md",
+      "heading": "Gaining Spells",
+      "slug": "gaining-spells",
+      "level": 2,
+      "path": "Spells > Gaining Spells",
+      "startLine": 7,
+      "endLine": 31
+    },
+    {
+      "chapter": "Spells",
+      "file": "spellcasting.md",
+      "heading": "Preparing Spells",
+      "slug": "preparing-spells",
+      "level": 3,
+      "path": "Spells > Gaining Spells > Preparing Spells",
+      "startLine": 11,
+      "endLine": 27
+    },
+    {
+      "chapter": "Spells",
+      "file": "spellcasting.md",
+      "heading": "Always-Prepared Spells",
+      "slug": "always-prepared-spells",
+      "level": 3,
+      "path": "Spells > Gaining Spells > Always-Prepared Spells",
+      "startLine": 28,
+      "endLine": 31
+    },
+    {
+      "chapter": "Spells",
+      "file": "spellcasting.md",
+      "heading": "Casting Spells",
+      "slug": "casting-spells",
+      "level": 2,
+      "path": "Spells > Casting Spells",
+      "startLine": 32,
+      "endLine": 178
+    },
+    {
+      "chapter": "Spells",
+      "file": "spellcasting.md",
+      "heading": "Spell Level",
+      "slug": "spell-level",
+      "level": 3,
+      "path": "Spells > Casting Spells > Spell Level",
+      "startLine": 36,
+      "endLine": 40
+    },
+    {
+      "chapter": "Spells",
+      "file": "spellcasting.md",
+      "heading": "Spell Slots",
+      "slug": "spell-slots",
+      "level": 3,
+      "path": "Spells > Casting Spells > Spell Slots",
+      "startLine": 41,
+      "endLine": 49
+    },
+    {
+      "chapter": "Spells",
+      "file": "spellcasting.md",
+      "heading": "Casting without Slots",
+      "slug": "casting-without-slots",
+      "level": 3,
+      "path": "Spells > Casting Spells > Casting without Slots",
+      "startLine": 50,
+      "endLine": 57
+    },
+    {
+      "chapter": "Spells",
+      "file": "spellcasting.md",
+      "heading": "Using a Higher-Level Spell Slot",
+      "slug": "using-a-higher-level-spell-slot",
+      "level": 3,
+      "path": "Spells > Casting Spells > Using a Higher-Level Spell Slot",
+      "startLine": 58,
+      "endLine": 64
+    },
+    {
+      "chapter": "Spells",
+      "file": "spellcasting.md",
+      "heading": "School of Magic",
+      "slug": "school-of-magic",
+      "level": 3,
+      "path": "Spells > Casting Spells > School of Magic",
+      "startLine": 65,
+      "endLine": 68
+    },
+    {
+      "chapter": "Spells",
+      "file": "spellcasting.md",
+      "heading": "Schools of Magic",
+      "slug": "schools-of-magic",
+      "level": 3,
+      "path": "Spells > Casting Spells > Schools of Magic",
+      "startLine": 69,
+      "endLine": 83
+    },
+    {
+      "chapter": "Spells",
+      "file": "spellcasting.md",
+      "heading": "Casting Time",
+      "slug": "casting-time",
+      "level": 3,
+      "path": "Spells > Casting Spells > Casting Time",
+      "startLine": 84,
+      "endLine": 87
+    },
+    {
+      "chapter": "Spells",
+      "file": "spellcasting.md",
+      "heading": "One Spell with a Spell Slot per Turn",
+      "slug": "one-spell-with-a-spell-slot-per-turn",
+      "level": 3,
+      "path": "Spells > Casting Spells > One Spell with a Spell Slot per Turn",
+      "startLine": 88,
+      "endLine": 91
+    },
+    {
+      "chapter": "Spells",
+      "file": "spellcasting.md",
+      "heading": "Reaction and Bonus Action Triggers",
+      "slug": "reaction-and-bonus-action-triggers",
+      "level": 3,
+      "path": "Spells > Casting Spells > Reaction and Bonus Action Triggers",
+      "startLine": 92,
+      "endLine": 95
+    },
+    {
+      "chapter": "Spells",
+      "file": "spellcasting.md",
+      "heading": "Longer Casting Times",
+      "slug": "longer-casting-times",
+      "level": 3,
+      "path": "Spells > Casting Spells > Longer Casting Times",
+      "startLine": 96,
+      "endLine": 100
+    },
+    {
+      "chapter": "Spells",
+      "file": "spellcasting.md",
+      "heading": "Range",
+      "slug": "range",
+      "level": 3,
+      "path": "Spells > Casting Spells > Range",
+      "startLine": 101,
+      "endLine": 110
+    },
+    {
+      "chapter": "Spells",
+      "file": "spellcasting.md",
+      "heading": "Components",
+      "slug": "components",
+      "level": 3,
+      "path": "Spells > Casting Spells > Components",
+      "startLine": 111,
+      "endLine": 114
+    },
+    {
+      "chapter": "Spells",
+      "file": "spellcasting.md",
+      "heading": "Verbal (V)",
+      "slug": "verbal",
+      "level": 3,
+      "path": "Spells > Casting Spells > Verbal (V)",
+      "startLine": 115,
+      "endLine": 119
+    },
+    {
+      "chapter": "Spells",
+      "file": "spellcasting.md",
+      "heading": "Somatic (S)",
+      "slug": "somatic",
+      "level": 3,
+      "path": "Spells > Casting Spells > Somatic (S)",
+      "startLine": 120,
+      "endLine": 123
+    },
+    {
+      "chapter": "Spells",
+      "file": "spellcasting.md",
+      "heading": "Material (M)",
+      "slug": "material",
+      "level": 3,
+      "path": "Spells > Casting Spells > Material (M)",
+      "startLine": 124,
+      "endLine": 129
+    },
+    {
+      "chapter": "Spells",
+      "file": "spellcasting.md",
+      "heading": "Identifying an Ongoing Spell",
+      "slug": "identifying-an-ongoing-spell",
+      "level": 3,
+      "path": "Spells > Casting Spells > Identifying an Ongoing Spell",
+      "startLine": 130,
+      "endLine": 133
+    },
+    {
+      "chapter": "Spells",
+      "file": "spellcasting.md",
+      "heading": "Duration",
+      "slug": "duration",
+      "level": 3,
+      "path": "Spells > Casting Spells > Duration",
+      "startLine": 134,
+      "endLine": 140
+    },
+    {
+      "chapter": "Spells",
+      "file": "spellcasting.md",
+      "heading": "Effects",
+      "slug": "effects",
+      "level": 3,
+      "path": "Spells > Casting Spells > Effects",
+      "startLine": 141,
+      "endLine": 145
+    },
+    {
+      "chapter": "Spells",
+      "file": "spellcasting.md",
+      "heading": "Targets",
+      "slug": "targets",
+      "level": 3,
+      "path": "Spells > Casting Spells > Targets",
+      "startLine": 146,
+      "endLine": 161
+    },
+    {
+      "chapter": "Spells",
+      "file": "spellcasting.md",
+      "heading": "Saving Throws",
+      "slug": "saving-throws",
+      "level": 3,
+      "path": "Spells > Casting Spells > Saving Throws",
+      "startLine": 162,
+      "endLine": 168
+    },
+    {
+      "chapter": "Spells",
+      "file": "spellcasting.md",
+      "heading": "Attack Rolls",
+      "slug": "attack-rolls",
+      "level": 3,
+      "path": "Spells > Casting Spells > Attack Rolls",
+      "startLine": 169,
+      "endLine": 178
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Glossary Conventions",
+      "slug": "glossary-conventions",
+      "level": 2,
+      "path": "Rules Glossary > Glossary Conventions",
+      "startLine": 3,
+      "endLine": 46
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Rules Definitions",
+      "slug": "rules-definitions",
+      "level": 2,
+      "path": "Rules Glossary > Rules Definitions",
+      "startLine": 47,
+      "endLine": 1179
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Ability Check",
+      "slug": "ability-check",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Ability Check",
+      "startLine": 51,
+      "endLine": 54
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Ability Score and Modifier",
+      "slug": "ability-score-and-modifier",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Ability Score and Modifier",
+      "startLine": 55,
+      "endLine": 59
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Action",
+      "slug": "action",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Action",
+      "startLine": 60,
+      "endLine": 75
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Advantage",
+      "slug": "advantage",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Advantage",
+      "startLine": 76,
+      "endLine": 79
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Adventure",
+      "slug": "adventure",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Adventure",
+      "startLine": 80,
+      "endLine": 84
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Alignment",
+      "slug": "alignment",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Alignment",
+      "startLine": 85,
+      "endLine": 89
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Ally",
+      "slug": "ally",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Ally",
+      "startLine": 90,
+      "endLine": 93
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Area of Effect",
+      "slug": "area-of-effect",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Area of Effect",
+      "startLine": 94,
+      "endLine": 107
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Armor Class",
+      "slug": "armor-class",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Armor Class",
+      "startLine": 108,
+      "endLine": 113
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Armor Training",
+      "slug": "armor-training",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Armor Training",
+      "startLine": 114,
+      "endLine": 117
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Attack [Action]",
+      "slug": "attack",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Attack [Action]",
+      "startLine": 118,
+      "endLine": 125
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Attack Roll",
+      "slug": "attack-roll",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Attack Roll",
+      "startLine": 126,
+      "endLine": 129
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Attitude",
+      "slug": "attitude",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Attitude",
+      "startLine": 130,
+      "endLine": 133
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Attunement",
+      "slug": "attunement",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Attunement",
+      "startLine": 134,
+      "endLine": 138
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Blinded [Condition]",
+      "slug": "blinded",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Blinded [Condition]",
+      "startLine": 139,
+      "endLine": 146
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Blindsight",
+      "slug": "blindsight",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Blindsight",
+      "startLine": 147,
+      "endLine": 150
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Bloodied",
+      "slug": "bloodied",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Bloodied",
+      "startLine": 151,
+      "endLine": 154
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Bonus Action",
+      "slug": "bonus-action",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Bonus Action",
+      "startLine": 155,
+      "endLine": 158
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Breaking Objects",
+      "slug": "breaking-objects",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Breaking Objects",
+      "startLine": 159,
+      "endLine": 184
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Bright Light",
+      "slug": "bright-light",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Bright Light",
+      "startLine": 185,
+      "endLine": 188
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Burning [Hazard]",
+      "slug": "burning",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Burning [Hazard]",
+      "startLine": 189,
+      "endLine": 193
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Burrow Speed",
+      "slug": "burrow-speed",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Burrow Speed",
+      "startLine": 194,
+      "endLine": 197
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Campaign",
+      "slug": "campaign",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Campaign",
+      "startLine": 198,
+      "endLine": 202
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Cantrip",
+      "slug": "cantrip",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Cantrip",
+      "startLine": 203,
+      "endLine": 206
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Carrying Capacity",
+      "slug": "carrying-capacity",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Carrying Capacity",
+      "startLine": 207,
+      "endLine": 220
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Challenge Rating",
+      "slug": "challenge-rating",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Challenge Rating",
+      "startLine": 221,
+      "endLine": 226
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Character Sheet",
+      "slug": "character-sheet",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Character Sheet",
+      "startLine": 227,
+      "endLine": 230
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Charmed [Condition]",
+      "slug": "charmed",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Charmed [Condition]",
+      "startLine": 231,
+      "endLine": 238
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Climbing",
+      "slug": "climbing",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Climbing",
+      "startLine": 239,
+      "endLine": 245
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Climb Speed",
+      "slug": "climb-speed",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Climb Speed",
+      "startLine": 246,
+      "endLine": 249
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Concentration",
+      "slug": "concentration",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Concentration",
+      "startLine": 250,
+      "endLine": 260
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Condition",
+      "slug": "condition",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Condition",
+      "startLine": 261,
+      "endLine": 281
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Cone [Area of Effect]",
+      "slug": "cone",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Cone [Area of Effect]",
+      "startLine": 282,
+      "endLine": 287
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Cover",
+      "slug": "cover",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Cover",
+      "startLine": 288,
+      "endLine": 291
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Crawling",
+      "slug": "crawling",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Crawling",
+      "startLine": 292,
+      "endLine": 296
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Creature",
+      "slug": "creature",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Creature",
+      "startLine": 297,
+      "endLine": 300
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Creature Type",
+      "slug": "creature-type",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Creature Type",
+      "startLine": 301,
+      "endLine": 319
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Critical Hit",
+      "slug": "critical-hit",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Critical Hit",
+      "startLine": 320,
+      "endLine": 323
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Cube [Area of Effect]",
+      "slug": "cube",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Cube [Area of Effect]",
+      "startLine": 324,
+      "endLine": 329
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Curses",
+      "slug": "curses",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Curses",
+      "startLine": 330,
+      "endLine": 335
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Cylinder [Area of Effect]",
+      "slug": "cylinder",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Cylinder [Area of Effect]",
+      "startLine": 336,
+      "endLine": 342
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "D20 Test",
+      "slug": "d20-test",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > D20 Test",
+      "startLine": 343,
+      "endLine": 346
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Damage",
+      "slug": "damage",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Damage",
+      "startLine": 347,
+      "endLine": 350
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Damage Roll",
+      "slug": "damage-roll",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Damage Roll",
+      "startLine": 351,
+      "endLine": 354
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Damage Threshold",
+      "slug": "damage-threshold",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Damage Threshold",
+      "startLine": 355,
+      "endLine": 358
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Damage Types",
+      "slug": "damage-types",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Damage Types",
+      "startLine": 359,
+      "endLine": 377
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Darkness",
+      "slug": "darkness",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Darkness",
+      "startLine": 378,
+      "endLine": 382
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Darkvision",
+      "slug": "darkvision",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Darkvision",
+      "startLine": 383,
+      "endLine": 388
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Dash [Action]",
+      "slug": "dash",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Dash [Action]",
+      "startLine": 389,
+      "endLine": 396
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Dead",
+      "slug": "dead",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Dead",
+      "startLine": 397,
+      "endLine": 402
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Deafened [Condition]",
+      "slug": "deafened",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Deafened [Condition]",
+      "startLine": 403,
+      "endLine": 412
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Dehydration [Hazard]",
+      "slug": "dehydration",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Dehydration [Hazard]",
+      "startLine": 413,
+      "endLine": 425
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Difficult Terrain",
+      "slug": "difficult-terrain",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Difficult Terrain",
+      "startLine": 426,
+      "endLine": 437
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Difficulty Class",
+      "slug": "difficulty-class",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Difficulty Class",
+      "startLine": 438,
+      "endLine": 441
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Dim Light",
+      "slug": "dim-light",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Dim Light",
+      "startLine": 442,
+      "endLine": 446
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Disadvantage",
+      "slug": "disadvantage",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Disadvantage",
+      "startLine": 447,
+      "endLine": 450
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Disengage [Action]",
+      "slug": "disengage",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Disengage [Action]",
+      "startLine": 451,
+      "endLine": 454
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Dodge [Action]",
+      "slug": "dodge",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Dodge [Action]",
+      "startLine": 455,
+      "endLine": 460
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Emanation [Area of Effect]",
+      "slug": "emanation",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Emanation [Area of Effect]",
+      "startLine": 461,
+      "endLine": 468
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Encounter",
+      "slug": "encounter",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Encounter",
+      "startLine": 469,
+      "endLine": 472
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Enemy",
+      "slug": "enemy",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Enemy",
+      "startLine": 473,
+      "endLine": 476
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Exhaustion [Condition]",
+      "slug": "exhaustion",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Exhaustion [Condition]",
+      "startLine": 477,
+      "endLine": 490
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Experience Points",
+      "slug": "experience-points",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Experience Points",
+      "startLine": 491,
+      "endLine": 494
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Expertise",
+      "slug": "expertise",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Expertise",
+      "startLine": 495,
+      "endLine": 502
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Falling [Hazard]",
+      "slug": "falling",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Falling [Hazard]",
+      "startLine": 503,
+      "endLine": 508
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Flying",
+      "slug": "flying",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Flying",
+      "startLine": 509,
+      "endLine": 513
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Fly Speed",
+      "slug": "fly-speed",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Fly Speed",
+      "startLine": 514,
+      "endLine": 518
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Friendly [Attitude]",
+      "slug": "friendly",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Friendly [Attitude]",
+      "startLine": 519,
+      "endLine": 522
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Frightened [Condition]",
+      "slug": "frightened",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Frightened [Condition]",
+      "startLine": 523,
+      "endLine": 531
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Grappled [Condition]",
+      "slug": "grappled",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Grappled [Condition]",
+      "startLine": 532,
+      "endLine": 541
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Grappling",
+      "slug": "grappling",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Grappling",
+      "startLine": 542,
+      "endLine": 552
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Hazard",
+      "slug": "hazard",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Hazard",
+      "startLine": 553,
+      "endLine": 557
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Healing",
+      "slug": "healing",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Healing",
+      "startLine": 558,
+      "endLine": 561
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Heavily Obscured",
+      "slug": "heavily-obscured",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Heavily Obscured",
+      "startLine": 562,
+      "endLine": 567
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Help [Action]",
+      "slug": "help",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Help [Action]",
+      "startLine": 568,
+      "endLine": 575
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Heroic Inspiration",
+      "slug": "heroic-inspiration",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Heroic Inspiration",
+      "startLine": 576,
+      "endLine": 581
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Hide [Action]",
+      "slug": "hide",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Hide [Action]",
+      "startLine": 582,
+      "endLine": 590
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "High Jump",
+      "slug": "high-jump",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > High Jump",
+      "startLine": 591,
+      "endLine": 597
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Hit Point Dice",
+      "slug": "hit-point-dice",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Hit Point Dice",
+      "startLine": 598,
+      "endLine": 601
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Hit Points",
+      "slug": "hit-points",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Hit Points",
+      "startLine": 602,
+      "endLine": 606
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Hostile [Attitude]",
+      "slug": "hostile",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Hostile [Attitude]",
+      "startLine": 607,
+      "endLine": 610
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Hover",
+      "slug": "hover",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Hover",
+      "startLine": 611,
+      "endLine": 614
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Illusions",
+      "slug": "illusions",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Illusions",
+      "startLine": 615,
+      "endLine": 620
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Immunity",
+      "slug": "immunity",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Immunity",
+      "startLine": 621,
+      "endLine": 624
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Improvised Weapons",
+      "slug": "improvised-weapons",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Improvised Weapons",
+      "startLine": 625,
+      "endLine": 636
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Incapacitated [Condition]",
+      "slug": "incapacitated",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Incapacitated [Condition]",
+      "startLine": 637,
+      "endLine": 648
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Indifferent [Attitude]",
+      "slug": "indifferent",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Indifferent [Attitude]",
+      "startLine": 649,
+      "endLine": 652
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Influence [Action]",
+      "slug": "influence",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Influence [Action]",
+      "startLine": 653,
+      "endLine": 664
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Influence Checks",
+      "slug": "influence-checks",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Influence Checks",
+      "startLine": 665,
+      "endLine": 680
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Invisible [Condition]",
+      "slug": "invisible",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Invisible [Condition]",
+      "startLine": 681,
+      "endLine": 690
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Jumping",
+      "slug": "jumping",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Jumping",
+      "startLine": 691,
+      "endLine": 694
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Knocking Out a Creature",
+      "slug": "knocking-out-a-creature",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Knocking Out a Creature",
+      "startLine": 695,
+      "endLine": 700
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Lightly Obscured",
+      "slug": "lightly-obscured",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Lightly Obscured",
+      "startLine": 701,
+      "endLine": 705
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Line [Area of Effect]",
+      "slug": "line",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Line [Area of Effect]",
+      "startLine": 706,
+      "endLine": 711
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Long Jump",
+      "slug": "long-jump",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Long Jump",
+      "startLine": 712,
+      "endLine": 720
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Long Rest",
+      "slug": "long-rest",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Long Rest",
+      "startLine": 721,
+      "endLine": 744
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Magic [Action]",
+      "slug": "magic",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Magic [Action]",
+      "startLine": 745,
+      "endLine": 750
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Magical Effect",
+      "slug": "magical-effect",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Magical Effect",
+      "startLine": 751,
+      "endLine": 754
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Malnutrition [Hazard]",
+      "slug": "malnutrition",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Malnutrition [Hazard]",
+      "startLine": 755,
+      "endLine": 766
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Monster",
+      "slug": "monster",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Monster",
+      "startLine": 767,
+      "endLine": 770
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Nonplayer Character",
+      "slug": "nonplayer-character",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Nonplayer Character",
+      "startLine": 771,
+      "endLine": 774
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Object",
+      "slug": "object",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Object",
+      "startLine": 775,
+      "endLine": 778
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Occupied Space",
+      "slug": "occupied-space",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Occupied Space",
+      "startLine": 779,
+      "endLine": 782
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Opportunity Attacks",
+      "slug": "opportunity-attacks",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Opportunity Attacks",
+      "startLine": 783,
+      "endLine": 787
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Paralyzed [Condition]",
+      "slug": "paralyzed",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Paralyzed [Condition]",
+      "startLine": 788,
+      "endLine": 802
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Passive Perception",
+      "slug": "passive-perception",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Passive Perception",
+      "startLine": 803,
+      "endLine": 810
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Per Day",
+      "slug": "per-day",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Per Day",
+      "startLine": 811,
+      "endLine": 814
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Petrified [Condition]",
+      "slug": "petrified",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Petrified [Condition]",
+      "startLine": 815,
+      "endLine": 833
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Player Character",
+      "slug": "player-character",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Player Character",
+      "startLine": 834,
+      "endLine": 837
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Poisoned [Condition]",
+      "slug": "poisoned",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Poisoned [Condition]",
+      "startLine": 838,
+      "endLine": 844
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Possession",
+      "slug": "possession",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Possession",
+      "startLine": 845,
+      "endLine": 848
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Proficiency",
+      "slug": "proficiency",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Proficiency",
+      "startLine": 849,
+      "endLine": 853
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Prone [Condition]",
+      "slug": "prone",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Prone [Condition]",
+      "startLine": 854,
+      "endLine": 861
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Reach",
+      "slug": "reach",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Reach",
+      "startLine": 862,
+      "endLine": 865
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Reaction",
+      "slug": "reaction",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Reaction",
+      "startLine": 866,
+      "endLine": 870
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Ready [Action]",
+      "slug": "ready",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Ready [Action]",
+      "startLine": 871,
+      "endLine": 880
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Resistance",
+      "slug": "resistance",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Resistance",
+      "startLine": 881,
+      "endLine": 885
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Restrained [Condition]",
+      "slug": "restrained",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Restrained [Condition]",
+      "startLine": 886,
+      "endLine": 895
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Ritual",
+      "slug": "ritual",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Ritual",
+      "startLine": 896,
+      "endLine": 899
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Round Down",
+      "slug": "round-down",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Round Down",
+      "startLine": 900,
+      "endLine": 903
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Save",
+      "slug": "save",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Save",
+      "startLine": 904,
+      "endLine": 907
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Saving Throw",
+      "slug": "saving-throw",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Saving Throw",
+      "startLine": 908,
+      "endLine": 911
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Search [Action]",
+      "slug": "search",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Search [Action]",
+      "startLine": 912,
+      "endLine": 922
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Shape-Shifting",
+      "slug": "shape-shifting",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Shape-Shifting",
+      "startLine": 923,
+      "endLine": 926
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Short Rest",
+      "slug": "short-rest",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Short Rest",
+      "startLine": 927,
+      "endLine": 940
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Simultaneous Effects",
+      "slug": "simultaneous-effects",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Simultaneous Effects",
+      "startLine": 941,
+      "endLine": 944
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Size",
+      "slug": "size",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Size",
+      "startLine": 945,
+      "endLine": 950
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Skill",
+      "slug": "skill",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Skill",
+      "startLine": 951,
+      "endLine": 954
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Speed",
+      "slug": "speed",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Speed",
+      "startLine": 955,
+      "endLine": 965
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Spell",
+      "slug": "spell",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Spell",
+      "startLine": 966,
+      "endLine": 969
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Spell Attack",
+      "slug": "spell-attack",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Spell Attack",
+      "startLine": 970,
+      "endLine": 973
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Spellcasting Focus",
+      "slug": "spellcasting-focus",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Spellcasting Focus",
+      "startLine": 974,
+      "endLine": 977
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Sphere [Area of Effect]",
+      "slug": "sphere",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Sphere [Area of Effect]",
+      "startLine": 978,
+      "endLine": 984
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Stable",
+      "slug": "stable",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Stable",
+      "startLine": 985,
+      "endLine": 989
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Stat Block",
+      "slug": "stat-block",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Stat Block",
+      "startLine": 990,
+      "endLine": 1036
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Study [Action]",
+      "slug": "study",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Study [Action]",
+      "startLine": 1037,
+      "endLine": 1042
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Areas of Knowledge",
+      "slug": "areas-of-knowledge",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Areas of Knowledge",
+      "startLine": 1043,
+      "endLine": 1055
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Stunned [Condition]",
+      "slug": "stunned",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Stunned [Condition]",
+      "startLine": 1056,
+      "endLine": 1066
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Suffocation [Hazard]",
+      "slug": "suffocation",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Suffocation [Hazard]",
+      "startLine": 1067,
+      "endLine": 1071
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Surprise",
+      "slug": "surprise",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Surprise",
+      "startLine": 1072,
+      "endLine": 1075
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Swimming",
+      "slug": "swimming",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Swimming",
+      "startLine": 1076,
+      "endLine": 1080
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Swim Speed",
+      "slug": "swim-speed",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Swim Speed",
+      "startLine": 1081,
+      "endLine": 1084
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Target",
+      "slug": "target",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Target",
+      "startLine": 1085,
+      "endLine": 1088
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Telepathy",
+      "slug": "telepathy",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Telepathy",
+      "startLine": 1089,
+      "endLine": 1096
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Teleportation",
+      "slug": "teleportation",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Teleportation",
+      "startLine": 1097,
+      "endLine": 1107
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Temporary Hit Points",
+      "slug": "temporary-hit-points",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Temporary Hit Points",
+      "startLine": 1108,
+      "endLine": 1111
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Tremorsense",
+      "slug": "tremorsense",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Tremorsense",
+      "startLine": 1112,
+      "endLine": 1117
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Truesight",
+      "slug": "truesight",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Truesight",
+      "startLine": 1118,
+      "endLine": 1127
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Unarmed Strike",
+      "slug": "unarmed-strike",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Unarmed Strike",
+      "startLine": 1128,
+      "endLine": 1139
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Unconscious [Condition]",
+      "slug": "unconscious",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Unconscious [Condition]",
+      "startLine": 1140,
+      "endLine": 1157
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Unoccupied Space",
+      "slug": "unoccupied-space",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Unoccupied Space",
+      "startLine": 1158,
+      "endLine": 1161
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Utilize [Action]",
+      "slug": "utilize",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Utilize [Action]",
+      "startLine": 1162,
+      "endLine": 1165
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Vulnerability",
+      "slug": "vulnerability",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Vulnerability",
+      "startLine": 1166,
+      "endLine": 1169
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Weapon",
+      "slug": "weapon",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Weapon",
+      "startLine": 1170,
+      "endLine": 1175
+    },
+    {
+      "chapter": "Rules Glossary",
+      "file": "rules-glossary.md",
+      "heading": "Weapon Attack",
+      "slug": "weapon-attack",
+      "level": 3,
+      "path": "Rules Glossary > Rules Definitions > Weapon Attack",
+      "startLine": 1176,
+      "endLine": 1179
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Travel Pace",
+      "slug": "travel-pace",
+      "level": 2,
+      "path": "Gameplay Toolbox > Travel Pace",
+      "startLine": 3,
+      "endLine": 32
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Good Roads",
+      "slug": "good-roads",
+      "level": 3,
+      "path": "Gameplay Toolbox > Travel Pace > Good Roads",
+      "startLine": 7,
+      "endLine": 10
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Slower Travelers",
+      "slug": "slower-travelers",
+      "level": 3,
+      "path": "Gameplay Toolbox > Travel Pace > Slower Travelers",
+      "startLine": 11,
+      "endLine": 14
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Extended Travel",
+      "slug": "extended-travel",
+      "level": 3,
+      "path": "Gameplay Toolbox > Travel Pace > Extended Travel",
+      "startLine": 15,
+      "endLine": 18
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Special Movement",
+      "slug": "special-movement",
+      "level": 3,
+      "path": "Gameplay Toolbox > Travel Pace > Special Movement",
+      "startLine": 19,
+      "endLine": 28
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Vehicles",
+      "slug": "vehicles",
+      "level": 3,
+      "path": "Gameplay Toolbox > Travel Pace > Vehicles",
+      "startLine": 29,
+      "endLine": 32
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Creating a Background",
+      "slug": "creating-a-background",
+      "level": 2,
+      "path": "Gameplay Toolbox > Creating a Background",
+      "startLine": 33,
+      "endLine": 69
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Travel Terrain",
+      "slug": "travel-terrain",
+      "level": 3,
+      "path": "Gameplay Toolbox > Creating a Background > Travel Terrain",
+      "startLine": 43,
+      "endLine": 69
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Curses and Magical Contagions",
+      "slug": "curses-and-magical-contagions",
+      "level": 2,
+      "path": "Gameplay Toolbox > Curses and Magical Contagions",
+      "startLine": 70,
+      "endLine": 161
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Curses",
+      "slug": "curses",
+      "level": 3,
+      "path": "Gameplay Toolbox > Curses and Magical Contagions > Curses",
+      "startLine": 76,
+      "endLine": 79
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Bestow Curse",
+      "slug": "bestow-curse",
+      "level": 3,
+      "path": "Gameplay Toolbox > Curses and Magical Contagions > Bestow Curse",
+      "startLine": 80,
+      "endLine": 85
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Cursed Creatures",
+      "slug": "cursed-creatures",
+      "level": 3,
+      "path": "Gameplay Toolbox > Curses and Magical Contagions > Cursed Creatures",
+      "startLine": 86,
+      "endLine": 91
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Cursed Magic Items",
+      "slug": "cursed-magic-items",
+      "level": 3,
+      "path": "Gameplay Toolbox > Curses and Magical Contagions > Cursed Magic Items",
+      "startLine": 92,
+      "endLine": 95
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Narrative Curses",
+      "slug": "narrative-curses",
+      "level": 3,
+      "path": "Gameplay Toolbox > Curses and Magical Contagions > Narrative Curses",
+      "startLine": 96,
+      "endLine": 101
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Environmental Curses",
+      "slug": "environmental-curses",
+      "level": 3,
+      "path": "Gameplay Toolbox > Curses and Magical Contagions > Environmental Curses",
+      "startLine": 102,
+      "endLine": 113
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Magical Contagions",
+      "slug": "magical-contagions",
+      "level": 3,
+      "path": "Gameplay Toolbox > Curses and Magical Contagions > Magical Contagions",
+      "startLine": 114,
+      "endLine": 117
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Rest and Recuperation",
+      "slug": "rest-and-recuperation",
+      "level": 3,
+      "path": "Gameplay Toolbox > Curses and Magical Contagions > Rest and Recuperation",
+      "startLine": 118,
+      "endLine": 121
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Example Contagions",
+      "slug": "example-contagions",
+      "level": 3,
+      "path": "Gameplay Toolbox > Curses and Magical Contagions > Example Contagions",
+      "startLine": 122,
+      "endLine": 125
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Cackle Fever",
+      "slug": "cackle-fever",
+      "level": 3,
+      "path": "Gameplay Toolbox > Curses and Magical Contagions > Cackle Fever",
+      "startLine": 126,
+      "endLine": 138
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Sewer Plague",
+      "slug": "sewer-plague",
+      "level": 3,
+      "path": "Gameplay Toolbox > Curses and Magical Contagions > Sewer Plague",
+      "startLine": 139,
+      "endLine": 150
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Sight Rot",
+      "slug": "sight-rot",
+      "level": 3,
+      "path": "Gameplay Toolbox > Curses and Magical Contagions > Sight Rot",
+      "startLine": 151,
+      "endLine": 161
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Environmental Effects",
+      "slug": "environmental-effects",
+      "level": 2,
+      "path": "Gameplay Toolbox > Environmental Effects",
+      "startLine": 162,
+      "endLine": 207
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Deep Water",
+      "slug": "deep-water",
+      "level": 3,
+      "path": "Gameplay Toolbox > Environmental Effects > Deep Water",
+      "startLine": 164,
+      "endLine": 167
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Extreme Cold",
+      "slug": "extreme-cold",
+      "level": 3,
+      "path": "Gameplay Toolbox > Environmental Effects > Extreme Cold",
+      "startLine": 168,
+      "endLine": 172
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Extreme Heat",
+      "slug": "extreme-heat",
+      "level": 3,
+      "path": "Gameplay Toolbox > Environmental Effects > Extreme Heat",
+      "startLine": 173,
+      "endLine": 178
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Frigid Water",
+      "slug": "frigid-water",
+      "level": 3,
+      "path": "Gameplay Toolbox > Environmental Effects > Frigid Water",
+      "startLine": 179,
+      "endLine": 182
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Heavy Precipitation",
+      "slug": "heavy-precipitation",
+      "level": 3,
+      "path": "Gameplay Toolbox > Environmental Effects > Heavy Precipitation",
+      "startLine": 183,
+      "endLine": 186
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "High Altitude",
+      "slug": "high-altitude",
+      "level": 3,
+      "path": "Gameplay Toolbox > Environmental Effects > High Altitude",
+      "startLine": 187,
+      "endLine": 193
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Slippery Ice",
+      "slug": "slippery-ice",
+      "level": 3,
+      "path": "Gameplay Toolbox > Environmental Effects > Slippery Ice",
+      "startLine": 194,
+      "endLine": 197
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Strong Wind",
+      "slug": "strong-wind",
+      "level": 3,
+      "path": "Gameplay Toolbox > Environmental Effects > Strong Wind",
+      "startLine": 198,
+      "endLine": 203
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Thin Ice",
+      "slug": "thin-ice",
+      "level": 3,
+      "path": "Gameplay Toolbox > Environmental Effects > Thin Ice",
+      "startLine": 204,
+      "endLine": 207
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Fear and Mental Stress",
+      "slug": "fear-and-mental-stress",
+      "level": 2,
+      "path": "Gameplay Toolbox > Fear and Mental Stress",
+      "startLine": 208,
+      "endLine": 268
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Fear Effects",
+      "slug": "fear-effects",
+      "level": 3,
+      "path": "Gameplay Toolbox > Fear and Mental Stress > Fear Effects",
+      "startLine": 214,
+      "endLine": 217
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Sample Fear DCs",
+      "slug": "sample-fear-dcs",
+      "level": 3,
+      "path": "Gameplay Toolbox > Fear and Mental Stress > Sample Fear DCs",
+      "startLine": 218,
+      "endLine": 234
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Mental Stress Effects",
+      "slug": "mental-stress-effects",
+      "level": 3,
+      "path": "Gameplay Toolbox > Fear and Mental Stress > Mental Stress Effects",
+      "startLine": 235,
+      "endLine": 244
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Psychic",
+      "slug": "psychic",
+      "level": 3,
+      "path": "Gameplay Toolbox > Fear and Mental Stress > Psychic",
+      "startLine": 245,
+      "endLine": 255
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Prolonged Effects",
+      "slug": "prolonged-effects",
+      "level": 3,
+      "path": "Gameplay Toolbox > Fear and Mental Stress > Prolonged Effects",
+      "startLine": 256,
+      "endLine": 268
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Poison",
+      "slug": "poison",
+      "level": 2,
+      "path": "Gameplay Toolbox > Poison",
+      "startLine": 269,
+      "endLine": 382
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Purchasing Poison",
+      "slug": "purchasing-poison",
+      "level": 3,
+      "path": "Gameplay Toolbox > Poison > Purchasing Poison",
+      "startLine": 280,
+      "endLine": 283
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Harvesting Poison",
+      "slug": "harvesting-poison",
+      "level": 3,
+      "path": "Gameplay Toolbox > Poison > Harvesting Poison",
+      "startLine": 284,
+      "endLine": 288
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Sample Poisons",
+      "slug": "sample-poisons",
+      "level": 3,
+      "path": "Gameplay Toolbox > Poison > Sample Poisons",
+      "startLine": 289,
+      "endLine": 292
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Assassin’s Blood (150 GP)",
+      "slug": "assassins-blood",
+      "level": 3,
+      "path": "Gameplay Toolbox > Poison > Assassin’s Blood (150 GP)",
+      "startLine": 293,
+      "endLine": 298
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Burnt Othur Fumes (500 GP)",
+      "slug": "burnt-othur-fumes",
+      "level": 3,
+      "path": "Gameplay Toolbox > Poison > Burnt Othur Fumes (500 GP)",
+      "startLine": 299,
+      "endLine": 304
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Crawler Mucus (200 GP)",
+      "slug": "crawler-mucus",
+      "level": 3,
+      "path": "Gameplay Toolbox > Poison > Crawler Mucus (200 GP)",
+      "startLine": 305,
+      "endLine": 310
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Essence of Ether (300 GP)",
+      "slug": "essence-of-ether",
+      "level": 3,
+      "path": "Gameplay Toolbox > Poison > Essence of Ether (300 GP)",
+      "startLine": 311,
+      "endLine": 316
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Malice (250 GP)",
+      "slug": "malice",
+      "level": 3,
+      "path": "Gameplay Toolbox > Poison > Malice (250 GP)",
+      "startLine": 317,
+      "endLine": 322
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Midnight Tears (1,500 GP)",
+      "slug": "midnight-tears",
+      "level": 3,
+      "path": "Gameplay Toolbox > Poison > Midnight Tears (1,500 GP)",
+      "startLine": 323,
+      "endLine": 328
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Oil of Taggit (400 GP)",
+      "slug": "oil-of-taggit",
+      "level": 3,
+      "path": "Gameplay Toolbox > Poison > Oil of Taggit (400 GP)",
+      "startLine": 329,
+      "endLine": 334
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Pale Tincture (250 GP)",
+      "slug": "pale-tincture",
+      "level": 3,
+      "path": "Gameplay Toolbox > Poison > Pale Tincture (250 GP)",
+      "startLine": 335,
+      "endLine": 343
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Purple Worm Poison (2,000 GP)",
+      "slug": "purple-worm-poison",
+      "level": 3,
+      "path": "Gameplay Toolbox > Poison > Purple Worm Poison (2,000 GP)",
+      "startLine": 344,
+      "endLine": 350
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Serpent Venom (200 GP)",
+      "slug": "serpent-venom",
+      "level": 3,
+      "path": "Gameplay Toolbox > Poison > Serpent Venom (200 GP)",
+      "startLine": 351,
+      "endLine": 357
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Spider’s Sting (200 GP)",
+      "slug": "spiders-sting",
+      "level": 3,
+      "path": "Gameplay Toolbox > Poison > Spider’s Sting (200 GP)",
+      "startLine": 358,
+      "endLine": 363
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Torpor (600 GP)",
+      "slug": "torpor",
+      "level": 3,
+      "path": "Gameplay Toolbox > Poison > Torpor (600 GP)",
+      "startLine": 364,
+      "endLine": 369
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Truth Serum (150 GP)",
+      "slug": "truth-serum",
+      "level": 3,
+      "path": "Gameplay Toolbox > Poison > Truth Serum (150 GP)",
+      "startLine": 370,
+      "endLine": 375
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Wyvern Poison (1,200 GP)",
+      "slug": "wyvern-poison",
+      "level": 3,
+      "path": "Gameplay Toolbox > Poison > Wyvern Poison (1,200 GP)",
+      "startLine": 376,
+      "endLine": 382
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Traps",
+      "slug": "traps",
+      "level": 2,
+      "path": "Gameplay Toolbox > Traps",
+      "startLine": 383,
+      "endLine": 568
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Parts of a Trap",
+      "slug": "parts-of-a-trap",
+      "level": 3,
+      "path": "Gameplay Toolbox > Traps > Parts of a Trap",
+      "startLine": 389,
+      "endLine": 397
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Example Traps",
+      "slug": "example-traps",
+      "level": 3,
+      "path": "Gameplay Toolbox > Traps > Example Traps",
+      "startLine": 398,
+      "endLine": 401
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Collapsing Roof",
+      "slug": "collapsing-roof",
+      "level": 3,
+      "path": "Gameplay Toolbox > Traps > Collapsing Roof",
+      "startLine": 402,
+      "endLine": 422
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Falling Net",
+      "slug": "falling-net",
+      "level": 3,
+      "path": "Gameplay Toolbox > Traps > Falling Net",
+      "startLine": 423,
+      "endLine": 444
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Fire-Casting Statue",
+      "slug": "fire-casting-statue",
+      "level": 3,
+      "path": "Gameplay Toolbox > Traps > Fire-Casting Statue",
+      "startLine": 445,
+      "endLine": 461
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Hidden Pit",
+      "slug": "hidden-pit",
+      "level": 3,
+      "path": "Gameplay Toolbox > Traps > Hidden Pit",
+      "startLine": 462,
+      "endLine": 486
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Poisoned Darts",
+      "slug": "poisoned-darts",
+      "level": 3,
+      "path": "Gameplay Toolbox > Traps > Poisoned Darts",
+      "startLine": 487,
+      "endLine": 503
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Poisoned Needle",
+      "slug": "poisoned-needle",
+      "level": 3,
+      "path": "Gameplay Toolbox > Traps > Poisoned Needle",
+      "startLine": 504,
+      "endLine": 523
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Rolling Stone",
+      "slug": "rolling-stone",
+      "level": 3,
+      "path": "Gameplay Toolbox > Traps > Rolling Stone",
+      "startLine": 524,
+      "endLine": 543
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Spiked Pit",
+      "slug": "spiked-pit",
+      "level": 3,
+      "path": "Gameplay Toolbox > Traps > Spiked Pit",
+      "startLine": 544,
+      "endLine": 568
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Combat Encounters",
+      "slug": "combat-encounters",
+      "level": 2,
+      "path": "Gameplay Toolbox > Combat Encounters",
+      "startLine": 569,
+      "endLine": 658
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Combat Encounter Difficulty",
+      "slug": "combat-encounter-difficulty",
+      "level": 3,
+      "path": "Gameplay Toolbox > Combat Encounters > Combat Encounter Difficulty",
+      "startLine": 577,
+      "endLine": 580
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Step 1: Choose a Difficulty",
+      "slug": "step-1-choose-a-difficulty",
+      "level": 3,
+      "path": "Gameplay Toolbox > Combat Encounters > Step 1: Choose a Difficulty",
+      "startLine": 581,
+      "endLine": 588
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Step 2: Determine Your XP Budget",
+      "slug": "step-2-determine-your-xp-budget",
+      "level": 3,
+      "path": "Gameplay Toolbox > Combat Encounters > Step 2: Determine Your XP Budget",
+      "startLine": 589,
+      "endLine": 617
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Step 3: Spend Your Budget",
+      "slug": "step-3-spend-your-budget",
+      "level": 3,
+      "path": "Gameplay Toolbox > Combat Encounters > Step 3: Spend Your Budget",
+      "startLine": 618,
+      "endLine": 634
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Many Creatures",
+      "slug": "many-creatures",
+      "level": 3,
+      "path": "Gameplay Toolbox > Combat Encounters > Many Creatures",
+      "startLine": 635,
+      "endLine": 638
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Adjustments",
+      "slug": "adjustments",
+      "level": 3,
+      "path": "Gameplay Toolbox > Combat Encounters > Adjustments",
+      "startLine": 639,
+      "endLine": 642
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "CR 0 Creatures",
+      "slug": "cr-0-creatures",
+      "level": 3,
+      "path": "Gameplay Toolbox > Combat Encounters > CR 0 Creatures",
+      "startLine": 643,
+      "endLine": 646
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Number of Stat Blocks",
+      "slug": "number-of-stat-blocks",
+      "level": 3,
+      "path": "Gameplay Toolbox > Combat Encounters > Number of Stat Blocks",
+      "startLine": 647,
+      "endLine": 650
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Powerful Creatures",
+      "slug": "powerful-creatures",
+      "level": 3,
+      "path": "Gameplay Toolbox > Combat Encounters > Powerful Creatures",
+      "startLine": 651,
+      "endLine": 654
+    },
+    {
+      "chapter": "Gameplay Toolbox",
+      "file": "gameplay-toolbox.md",
+      "heading": "Unusual Features",
+      "slug": "unusual-features",
+      "level": 3,
+      "path": "Gameplay Toolbox > Combat Encounters > Unusual Features",
+      "startLine": 655,
+      "endLine": 658
+    }
+  ]
+}

@@ -5,3 +5,4 @@ campaigns/*/
 .env
 *.log
 .DS_Store
+data/srd/2024/SRD_CC_v5.2.1.txt

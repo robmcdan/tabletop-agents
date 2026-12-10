@@ -1,0 +1,159 @@
+{
+  "source": "https://github.com/5e-bits/5e-srd-api",
+  "commit": "ef9cf6bd5b07dfe92691ea8ee32e1aa07f26e4ef",
+  "release": "5e-database-v7.10.2",
+  "license": "MIT (5e-bits); content CC-BY-4.0 (SRD 5.2.1, Wizards of the Coast LLC)",
+  "totalBytes": 3284133,
+  "files": [
+    {
+      "file": "ability-scores.json",
+      "url": "https://raw.githubusercontent.com/5e-bits/5e-srd-api/ef9cf6bd5b07dfe92691ea8ee32e1aa07f26e4ef/packages/5e-database/src/2024/en/5e-SRD-Ability-Scores.json",
+      "bytes": 3322,
+      "records": 6
+    },
+    {
+      "file": "alignments.json",
+      "url": "https://raw.githubusercontent.com/5e-bits/5e-srd-api/ef9cf6bd5b07dfe92691ea8ee32e1aa07f26e4ef/packages/5e-database/src/2024/en/5e-SRD-Alignments.json",
+      "bytes": 3517,
+      "records": 10
+    },
+    {
+      "file": "backgrounds.json",
+      "url": "https://raw.githubusercontent.com/5e-bits/5e-srd-api/ef9cf6bd5b07dfe92691ea8ee32e1aa07f26e4ef/packages/5e-database/src/2024/en/5e-SRD-Backgrounds.json",
+      "bytes": 15611,
+      "records": 4
+    },
+    {
+      "file": "classes.json",
+      "url": "https://raw.githubusercontent.com/5e-bits/5e-srd-api/ef9cf6bd5b07dfe92691ea8ee32e1aa07f26e4ef/packages/5e-database/src/2024/en/5e-SRD-Classes.json",
+      "bytes": 137317,
+      "records": 12
+    },
+    {
+      "file": "conditions.json",
+      "url": "https://raw.githubusercontent.com/5e-bits/5e-srd-api/ef9cf6bd5b07dfe92691ea8ee32e1aa07f26e4ef/packages/5e-database/src/2024/en/5e-SRD-Conditions.json",
+      "bytes": 8050,
+      "records": 15
+    },
+    {
+      "file": "damage-types.json",
+      "url": "https://raw.githubusercontent.com/5e-bits/5e-srd-api/ef9cf6bd5b07dfe92691ea8ee32e1aa07f26e4ef/packages/5e-database/src/2024/en/5e-SRD-Damage-Types.json",
+      "bytes": 1892,
+      "records": 13
+    },
+    {
+      "file": "equipment-categories.json",
+      "url": "https://raw.githubusercontent.com/5e-bits/5e-srd-api/ef9cf6bd5b07dfe92691ea8ee32e1aa07f26e4ef/packages/5e-database/src/2024/en/5e-SRD-Equipment-Categories.json",
+      "bytes": 81118,
+      "records": 30
+    },
+    {
+      "file": "equipment.json",
+      "url": "https://raw.githubusercontent.com/5e-bits/5e-srd-api/ef9cf6bd5b07dfe92691ea8ee32e1aa07f26e4ef/packages/5e-database/src/2024/en/5e-SRD-Equipment.json",
+      "bytes": 192866,
+      "records": 182
+    },
+    {
+      "file": "feats.json",
+      "url": "https://raw.githubusercontent.com/5e-bits/5e-srd-api/ef9cf6bd5b07dfe92691ea8ee32e1aa07f26e4ef/packages/5e-database/src/2024/en/5e-SRD-Feats.json",
+      "bytes": 9785,
+      "records": 17
+    },
+    {
+      "file": "features.json",
+      "url": "https://raw.githubusercontent.com/5e-bits/5e-srd-api/ef9cf6bd5b07dfe92691ea8ee32e1aa07f26e4ef/packages/5e-database/src/2024/en/5e-SRD-Features.json",
+      "bytes": 194028,
+      "records": 232
+    },
+    {
+      "file": "languages.json",
+      "url": "https://raw.githubusercontent.com/5e-bits/5e-srd-api/ef9cf6bd5b07dfe92691ea8ee32e1aa07f26e4ef/packages/5e-database/src/2024/en/5e-SRD-Languages.json",
+      "bytes": 2797,
+      "records": 19
+    },
+    {
+      "file": "levels.json",
+      "url": "https://raw.githubusercontent.com/5e-bits/5e-srd-api/ef9cf6bd5b07dfe92691ea8ee32e1aa07f26e4ef/packages/5e-database/src/2024/en/5e-SRD-Levels.json",
+      "bytes": 212183,
+      "records": 287
+    },
+    {
+      "file": "magic-items.json",
+      "url": "https://raw.githubusercontent.com/5e-bits/5e-srd-api/ef9cf6bd5b07dfe92691ea8ee32e1aa07f26e4ef/packages/5e-database/src/2024/en/5e-SRD-Magic-Items.json",
+      "bytes": 339891,
+      "records": 277
+    },
+    {
+      "file": "magic-schools.json",
+      "url": "https://raw.githubusercontent.com/5e-bits/5e-srd-api/ef9cf6bd5b07dfe92691ea8ee32e1aa07f26e4ef/packages/5e-database/src/2024/en/5e-SRD-Magic-Schools.json",
+      "bytes": 1319,
+      "records": 8
+    },
+    {
+      "file": "monsters.json",
+      "url": "https://raw.githubusercontent.com/5e-bits/5e-srd-api/ef9cf6bd5b07dfe92691ea8ee32e1aa07f26e4ef/packages/5e-database/src/2024/en/5e-SRD-Monsters.json",
+      "bytes": 1343340,
+      "records": 341
+    },
+    {
+      "file": "poisons.json",
+      "url": "https://raw.githubusercontent.com/5e-bits/5e-srd-api/ef9cf6bd5b07dfe92691ea8ee32e1aa07f26e4ef/packages/5e-database/src/2024/en/5e-SRD-Poisons.json",
+      "bytes": 6138,
+      "records": 14
+    },
+    {
+      "file": "proficiencies.json",
+      "url": "https://raw.githubusercontent.com/5e-bits/5e-srd-api/ef9cf6bd5b07dfe92691ea8ee32e1aa07f26e4ef/packages/5e-database/src/2024/en/5e-SRD-Proficiencies.json",
+      "bytes": 33896,
+      "records": 74
+    },
+    {
+      "file": "skills.json",
+      "url": "https://raw.githubusercontent.com/5e-bits/5e-srd-api/ef9cf6bd5b07dfe92691ea8ee32e1aa07f26e4ef/packages/5e-database/src/2024/en/5e-SRD-Skills.json",
+      "bytes": 5439,
+      "records": 18
+    },
+    {
+      "file": "species.json",
+      "url": "https://raw.githubusercontent.com/5e-bits/5e-srd-api/ef9cf6bd5b07dfe92691ea8ee32e1aa07f26e4ef/packages/5e-database/src/2024/en/5e-SRD-Species.json",
+      "bytes": 10779,
+      "records": 9
+    },
+    {
+      "file": "spells.json",
+      "url": "https://raw.githubusercontent.com/5e-bits/5e-srd-api/ef9cf6bd5b07dfe92691ea8ee32e1aa07f26e4ef/packages/5e-database/src/2024/en/5e-SRD-Spells.json",
+      "bytes": 567170,
+      "records": 339
+    },
+    {
+      "file": "subclasses.json",
+      "url": "https://raw.githubusercontent.com/5e-bits/5e-srd-api/ef9cf6bd5b07dfe92691ea8ee32e1aa07f26e4ef/packages/5e-database/src/2024/en/5e-SRD-Subclasses.json",
+      "bytes": 34331,
+      "records": 12
+    },
+    {
+      "file": "subspecies.json",
+      "url": "https://raw.githubusercontent.com/5e-bits/5e-srd-api/ef9cf6bd5b07dfe92691ea8ee32e1aa07f26e4ef/packages/5e-database/src/2024/en/5e-SRD-Subspecies.json",
+      "bytes": 18142,
+      "records": 24
+    },
+    {
+      "file": "traits.json",
+      "url": "https://raw.githubusercontent.com/5e-bits/5e-srd-api/ef9cf6bd5b07dfe92691ea8ee32e1aa07f26e4ef/packages/5e-database/src/2024/en/5e-SRD-Traits.json",
+      "bytes": 54517,
+      "records": 68
+    },
+    {
+      "file": "weapon-mastery-properties.json",
+      "url": "https://raw.githubusercontent.com/5e-bits/5e-srd-api/ef9cf6bd5b07dfe92691ea8ee32e1aa07f26e4ef/packages/5e-database/src/2024/en/5e-SRD-Weapon-Mastery-Properties.json",
+      "bytes": 2811,
+      "records": 8
+    },
+    {
+      "file": "weapon-properties.json",
+      "url": "https://raw.githubusercontent.com/5e-bits/5e-srd-api/ef9cf6bd5b07dfe92691ea8ee32e1aa07f26e4ef/packages/5e-database/src/2024/en/5e-SRD-Weapon-Properties.json",
+      "bytes": 3874,
+      "records": 10
+    }
+  ]
+}
