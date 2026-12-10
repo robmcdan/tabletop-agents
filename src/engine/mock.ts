@@ -1,0 +1,474 @@
+/**
+ * A fake GameEngine for developing the web UI without spending tokens.
+ * Emits a plausible sequence of status / stream / message / sheet / turn_end
+ * events on every `send`, with short delays so streaming is visible.
+ */
+import type { CharacterSheet, CharacterSheetInput } from "../rules/schema.js";
+import { parseCharacterSheet } from "../rules/schema.js";
+import type { Campaign, CampaignState } from "../campaign/types.js";
+import type { ClientCommand, GameEngine, GameEvent, LogLine, RosterEntry, Snapshot } from "./types.js";
+
+export const MOCK_SEAT_IDS = {
+  coordinator: "coordinator",
+  dm: "dm",
+  human: "human",
+  players: ["steve", "mara", "thorn"],
+} as const;
+
+function sheet(input: CharacterSheetInput): CharacterSheet {
+  return parseCharacterSheet(input);
+}
+
+export function mockSheets(): CharacterSheet[] {
+  return [
+    sheet({
+      id: "steve",
+      name: "Steve",
+      controller: "agent",
+      model: "sonnet",
+      species: "halfling",
+      lineage: "lightfoot",
+      size: "small",
+      speed: 25,
+      background: "criminal",
+      alignment: "chaotic good",
+      classes: [{ class: "rogue", level: 3, subclass: "thief" }],
+      xp: 900,
+      abilities: { str: 8, dex: 17, con: 14, int: 12, wis: 13, cha: 14 },
+      proficiencies: {
+        saves: ["dex", "int"],
+        skills: ["stealth", "sleight_of_hand", "acrobatics", "deception", "perception", "investigation"],
+        expertise: ["stealth", "sleight_of_hand"],
+        armor: ["light"],
+        weapons: ["simple", "martial-finesse", "martial-light"],
+        tools: ["thieves-tools", "playing-cards"],
+        languages: ["common", "halfling", "thieves-cant"],
+      },
+      weaponMasteries: ["dagger", "shortsword"],
+      hp: { max: 24, current: 24, temp: 0 },
+      hitDice: [{ die: 8, total: 3, used: 0 }],
+      features: [
+        { name: "Sneak Attack", source: "class", description: "Once per turn, deal an extra 2d6 damage to one creature you hit with a Finesse or Ranged weapon if you have Advantage or an ally is within 5 feet of the target." },
+        { name: "Cunning Action", source: "class", description: "Bonus Action: Dash, Disengage, or Hide." },
+        { name: "Fast Hands", source: "subclass", description: "Use Cunning Action to make a Sleight of Hand check, use Thieves' Tools, or take the Utilize action." },
+        { name: "Lucky", source: "species", description: "When you roll a 1 on a d20 Test, reroll the die; you must use the new roll." },
+        { name: "Brave", source: "species", description: "Advantage on saving throws you make to avoid or end the Frightened condition." },
+      ],
+      feats: ["alert"],
+      equipment: [
+        { name: "Shortsword", srdIndex: "shortsword", equipped: true },
+        { name: "Dagger", srdIndex: "dagger", quantity: 2, equipped: true },
+        { name: "Leather Armor", srdIndex: "leather-armor", equipped: true },
+        { name: "Thieves' Tools", srdIndex: "thieves-tools" },
+        { name: "Crowbar", srdIndex: "crowbar" },
+        { name: "Burglar's Pack", srdIndex: "burglars-pack" },
+      ],
+      coins: { cp: 12, sp: 30, ep: 0, gp: 18, pp: 0 },
+      personality: {
+        traits: ["Always has a plan for when things go wrong.", "Picks locks when nervous."],
+        ideals: ["Freedom: chains are meant to be broken."],
+        bonds: ["Owes a debt to the Shadowfoot crew in Waterdeep."],
+        flaws: ["Can't resist a shiny thing."],
+        appearance: "Three feet of curly hair and quick fingers, with a grin that says he already pocketed something.",
+        backstory: "Grew up on the docks lifting purses, until a job went sideways and he fled inland with the loot and a grudge.",
+        secrets: ["Still carries the signet ring from the job that went wrong."],
+        goals: ["Score big enough to buy out his debt."],
+        voice: "Quick, cheerful, deflects with jokes. Calls everyone 'friend'.",
+      },
+    }),
+    sheet({
+      id: "mara",
+      name: "Mara",
+      controller: "agent",
+      model: "sonnet",
+      species: "human",
+      background: "acolyte",
+      alignment: "lawful good",
+      classes: [{ class: "cleric", level: 3, subclass: "life-domain" }],
+      xp: 900,
+      abilities: { str: 14, dex: 10, con: 14, int: 11, wis: 17, cha: 13 },
+      proficiencies: {
+        saves: ["wis", "cha"],
+        skills: ["medicine", "religion", "insight", "persuasion"],
+        armor: ["light", "medium", "heavy", "shields"],
+        weapons: ["simple"],
+        tools: ["calligraphers-supplies"],
+        languages: ["common", "celestial"],
+      },
+      hp: { max: 27, current: 27, temp: 0 },
+      hitDice: [{ die: 8, total: 3, used: 0 }],
+      features: [
+        { name: "Channel Divinity", source: "class", description: "Divine Spark or Turn Undead.", uses: { max: 2, used: 0, recharge: "short_rest" } },
+        { name: "Disciple of Life", source: "subclass", description: "Healing spells restore extra HP equal to 2 + the spell's level." },
+        { name: "Preserve Life", source: "subclass", description: "Channel Divinity: restore 15 HP divided among creatures within 30 feet." },
+        { name: "Resourceful", source: "species", description: "Gain Heroic Inspiration after each Long Rest." },
+      ],
+      feats: ["magic-initiate-cleric"],
+      equipment: [
+        { name: "Mace", srdIndex: "mace", equipped: true },
+        { name: "Chain Mail", srdIndex: "chain-mail", equipped: true },
+        { name: "Shield", srdIndex: "shield", equipped: true },
+        { name: "Holy Symbol", srdIndex: "holy-symbol" },
+        { name: "Priest's Pack", srdIndex: "priests-pack" },
+      ],
+      coins: { cp: 0, sp: 5, ep: 0, gp: 11, pp: 0 },
+      spellcasting: {
+        ability: "wis",
+        cantrips: ["sacred-flame", "guidance", "thaumaturgy"],
+        prepared: ["healing-word", "bless", "guiding-bolt", "spiritual-weapon", "aid"],
+        alwaysPrepared: ["cure-wounds", "lesser-restoration"],
+        slots: { "1": { max: 4, used: 1 }, "2": { max: 2, used: 0 } },
+      },
+      heroicInspiration: true,
+      personality: {
+        traits: ["Quotes scripture at the worst moments.", "Sleeps lightly, wakes early."],
+        ideals: ["Charity: no one is beyond saving."],
+        bonds: ["The temple orphanage that raised her."],
+        flaws: ["Trusts a sincere face too easily."],
+        appearance: "Broad-shouldered, close-cropped grey hair despite her thirty years, a dented shield painted with a sunrise.",
+        backstory: "Raised by the Sun Mother's order; left when the temple's coffers started mattering more than its beds.",
+        goals: ["Found a hospice that turns no one away."],
+        voice: "Warm, steady, speaks plainly. Occasionally dry.",
+      },
+    }),
+    sheet({
+      id: "thorn",
+      name: "Thorn",
+      controller: "agent",
+      model: "sonnet",
+      species: "elf",
+      lineage: "wood",
+      speed: 35,
+      background: "soldier",
+      alignment: "neutral",
+      classes: [{ class: "ranger", level: 3, subclass: "hunter" }],
+      xp: 900,
+      abilities: { str: 12, dex: 16, con: 13, int: 10, wis: 15, cha: 9 },
+      proficiencies: {
+        saves: ["str", "dex"],
+        skills: ["survival", "perception", "athletics", "intimidation", "stealth"],
+        armor: ["light", "medium", "shields"],
+        weapons: ["simple", "martial"],
+        tools: ["gaming-set"],
+        languages: ["common", "elvish", "sylvan"],
+      },
+      weaponMasteries: ["longbow", "scimitar"],
+      hp: { max: 28, current: 21, temp: 0 },
+      hitDice: [{ die: 10, total: 3, used: 1 }],
+      features: [
+        { name: "Favored Enemy", source: "class", description: "Hunter's Mark always prepared; cast it 2 times per Long Rest without a slot.", uses: { max: 2, used: 1, recharge: "long_rest" } },
+        { name: "Deft Explorer", source: "class", description: "Expertise in one skill; two extra languages." },
+        { name: "Hunter's Prey: Colossus Slayer", source: "subclass", description: "Once per turn, deal an extra 1d8 to a creature below its HP max." },
+        { name: "Darkvision", source: "species", description: "See in dim light within 60 feet as if bright light." },
+        { name: "Fey Ancestry", source: "species", description: "Advantage on saves to avoid or end the Charmed condition." },
+      ],
+      feats: ["savage-attacker"],
+      equipment: [
+        { name: "Longbow", srdIndex: "longbow", equipped: true },
+        { name: "Arrows", srdIndex: "arrow", quantity: 38 },
+        { name: "Scimitar", srdIndex: "scimitar", equipped: true },
+        { name: "Studded Leather Armor", srdIndex: "studded-leather-armor", equipped: true },
+        { name: "Explorer's Pack", srdIndex: "explorers-pack" },
+      ],
+      coins: { cp: 4, sp: 12, ep: 0, gp: 7, pp: 0 },
+      spellcasting: {
+        ability: "wis",
+        cantrips: [],
+        prepared: ["cure-wounds", "ensnaring-strike", "goodberry"],
+        alwaysPrepared: ["hunters-mark"],
+        slots: { "1": { max: 3, used: 2 } },
+      },
+      personality: {
+        traits: ["Speaks only when there is something to say.", "Counts exits on entering a room."],
+        ideals: ["Responsibility: the squad comes first."],
+        bonds: ["The ranger company that was wiped out at Ashford."],
+        flaws: ["Assumes civilians will get in the way."],
+        appearance: "Lean, weathered, hair tied back with a leather cord; a bow that has seen more weather than most roofs.",
+        backstory: "Twenty years scouting for the border companies; the only survivor of a bad night at Ashford.",
+        goals: ["Find out who sold out the Ashford company."],
+        voice: "Terse. Clipped sentences. Dry humor when it lands.",
+      },
+    }),
+    sheet({
+      id: "human",
+      name: "You",
+      controller: "human",
+      species: "dwarf",
+      background: "sage",
+      alignment: "neutral good",
+      classes: [{ class: "wizard", level: 3, subclass: "evoker" }],
+      xp: 900,
+      abilities: { str: 10, dex: 12, con: 15, int: 17, wis: 12, cha: 10 },
+      proficiencies: {
+        saves: ["int", "wis"],
+        skills: ["arcana", "history", "investigation", "insight"],
+        armor: [],
+        weapons: ["simple"],
+        tools: ["masons-tools"],
+        languages: ["common", "dwarvish", "draconic"],
+      },
+      hp: { max: 20, current: 20, temp: 0 },
+      hitDice: [{ die: 6, total: 3, used: 0 }],
+      features: [
+        { name: "Arcane Recovery", source: "class", description: "Once per day on a Short Rest, recover spell slots totalling up to half your Wizard level (rounded up).", uses: { max: 1, used: 0, recharge: "long_rest" } },
+        { name: "Sculpt Spells", source: "subclass", description: "Protect allies from your Evocation spells." },
+        { name: "Dwarven Resilience", source: "species", description: "Resistance to Poison damage; Advantage on saves to avoid or end the Poisoned condition." },
+        { name: "Stonecunning", source: "species", description: "Tremorsense 60 ft. while on stone, 10 min per Long Rest." },
+      ],
+      feats: ["magic-initiate-wizard"],
+      equipment: [
+        { name: "Quarterstaff", srdIndex: "quarterstaff", equipped: true },
+        { name: "Spellbook", srdIndex: "spellbook" },
+        { name: "Arcane Focus (orb)", srdIndex: "orb" },
+        { name: "Scholar's Pack", srdIndex: "scholars-pack" },
+      ],
+      coins: { cp: 0, sp: 0, ep: 0, gp: 15, pp: 0 },
+      spellcasting: {
+        ability: "int",
+        cantrips: ["fire-bolt", "mage-hand", "light"],
+        prepared: ["magic-missile", "shield", "burning-hands", "misty-step", "scorching-ray"],
+        alwaysPrepared: [],
+        slots: { "1": { max: 4, used: 0 }, "2": { max: 2, used: 0 } },
+      },
+      personality: {
+        traits: ["Takes notes on everything."],
+        ideals: ["Knowledge should be shared."],
+        bonds: ["A half-burned library in the hills."],
+        flaws: ["Overthinks when speed matters."],
+        appearance: "Short, ink-stained fingers, a beard full of chalk dust.",
+        backstory: "Apprenticed to a hedge wizard; wants to see the world the books describe.",
+        goals: ["Restore the library."],
+        voice: "",
+      },
+    }),
+  ];
+}
+
+export function mockCampaign(slug: string): Campaign {
+  return {
+    slug,
+    name: slug === "mock" ? "The Mock of the Thornwood" : slug.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()),
+    mode: "agent-dm",
+    humanCharacterId: "human",
+    premise: "A sleepy market town on the edge of the Thornwood has lost three caravans this month. The mayor is offering a reward; the forest is offering nothing but silence.",
+    worldReady: true,
+    models: { coordinator: "opus", dm: "opus", player: "sonnet", scribe: "sonnet" },
+    createdAt: "2026-12-01T18:00:00.000Z",
+  };
+}
+
+const DM_NARRATIONS = [
+  "The rain has not let up since you left Bramblewick. Ahead, the road dips under a stone bridge, and on the far side a lantern swings from a post that nobody is holding.\n\n**Thorn**, you notice fresh wagon ruts leading *off* the road and into the trees. **Mara**, something about the lantern's light feels wrong: it is a little too green.\n\nWhat do you do?",
+  "Steve slips forward, boots silent on the wet stones. The lantern hangs from a hook, and beneath it a bundle of oilcloth is tied to the post. Inside: a merchant's ledger, pages torn out, and a single goblin ear.\n\n- The ledger belongs to **Hadley & Sons**, the second caravan to vanish.\n- The ruts Thorn spotted are no more than a day old.\n\nThe rain picks up. Somewhere in the trees, a branch snaps.",
+  "Rolling for the ambush... *Three goblins* burst from the undergrowth, shortbows drawn, while a fourth, larger shape hangs back under the trees.\n\n**Roll initiative.** Thorn takes an arrow in the shoulder before anyone can react: **7 piercing damage**.",
+];
+
+const PLAYER_LINES: Record<string, string[]> = {
+  steve: [
+    "I'll go first, friend. *Sneaks ahead along the bridge rail*, keeping low. Rolling Stealth... **23**. Nobody's seeing me unless they've got eyes in their boots.",
+    "A goblin ear? Lovely. I'm pocketing the ledger. If there's a reward, we'll want the paperwork.",
+    "Cunning Action: I'm *hiding* behind the bridge post and lining up a Sneak Attack on the nearest archer.",
+  ],
+  mara: [
+    "I hold up a hand. \"Wait. That light is not a lantern flame.\" I cast **Guidance** on Steve before he goes. *Watches the tree line with my shield up.*",
+    "That is somebody's son's ear. I say a short prayer and then suggest, firmly, that we follow the ruts before the rain washes them out.",
+    "**Bless** on Steve, Thorn, and myself. \"Sun Mother, give them steady hands.\" Then I move to put my shield between Thorn and the archers.",
+  ],
+  thorn: [
+    "I crouch by the ruts. Two wagons, heavy, one wheel wobbling. Hauled by something that doesn't shoe its feet. \"Not horses,\" I say. I nock an arrow and cover Steve.",
+    "The branch snap came from the north-east, forty feet. I draw and hold. \"Company.\"",
+    "I mark the big one in the trees with **Hunter's Mark** and loose at the nearest goblin. Rolling... **17** to hit, **11 damage** with Colossus Slayer.",
+  ],
+};
+
+function delay(ms: number): Promise<void> {
+  return new Promise((r) => setTimeout(r, ms));
+}
+
+/** Split text into chunks of a few words each for streaming. */
+function chunks(text: string, size = 4): string[] {
+  const words = text.split(/(\s+)/);
+  const out: string[] = [];
+  let buf = "";
+  let n = 0;
+  for (const w of words) {
+    buf += w;
+    if (/\S/.test(w)) n++;
+    if (n >= size) {
+      out.push(buf);
+      buf = "";
+      n = 0;
+    }
+  }
+  if (buf) out.push(buf);
+  return out;
+}
+
+export function createMockEngine(slug: string): GameEngine {
+  const campaign = mockCampaign(slug);
+  const sheets = mockSheets();
+  const state: CampaignState = {
+    sessionNumber: 1,
+    scene: "The bridge on the Thornwood road",
+    location: "Thornwood road, two miles east of Bramblewick",
+    inGameTime: "Day 1, late afternoon, raining",
+    inCombat: false,
+    round: 0,
+    initiative: [],
+    activeIndex: 0,
+    agentIds: {},
+    updatedAt: new Date().toISOString(),
+  };
+  const roster: RosterEntry[] = [
+    { id: "coordinator", name: "Table", role: "coordinator", controller: "agent" },
+    { id: "dm", name: "Dungeon Master", role: "dm", controller: "agent" },
+    { id: "worldbuilder", name: "Worldbuilder", role: "helper", controller: "agent" },
+    { id: "scribe", name: "Scribe", role: "helper", controller: "agent" },
+    ...sheets.map<RosterEntry>((s) => ({ id: s.id, name: s.name, role: "player", controller: s.controller })),
+  ];
+  const log: LogLine[] = [
+    { from: "coordinator", text: "Session 1 begins. The party is on the road east of Bramblewick.", ts: Date.now() - 60_000 },
+  ];
+  const listeners = new Set<(e: GameEvent) => void>();
+  let turn = 0;
+  let running = false;
+  let aborted = false;
+  let started = false;
+
+  const emit = (e: GameEvent): void => {
+    if (e.type === "message") log.push({ from: e.from, text: e.text, ts: e.ts });
+    for (const l of listeners) {
+      try {
+        l(e);
+      } catch (err) {
+        console.error("[mock] listener threw", err);
+      }
+    }
+  };
+
+  const say = async (from: string, text: string): Promise<void> => {
+    emit({ type: "status", from, state: "thinking" });
+    await delay(150 + Math.floor(Math.random() * 150));
+    if (aborted) return;
+    for (const c of chunks(text)) {
+      if (aborted) return;
+      emit({ type: "stream", from, delta: c });
+      await delay(40 + Math.floor(Math.random() * 40));
+    }
+    emit({ type: "message", from, text, ts: Date.now(), kind: "text" });
+    emit({ type: "status", from, state: "idle" });
+  };
+
+  const runTurn = async (cmd: Extract<ClientCommand, { type: "say" }>): Promise<void> => {
+    running = true;
+    aborted = false;
+    const i = turn % DM_NARRATIONS.length;
+    turn++;
+    try {
+      const to = Array.isArray(cmd.to) ? cmd.to : cmd.to ? [cmd.to] : [];
+      const privateTo = to.filter((t) => t !== "coordinator" && t !== "table");
+
+      // Coordinator relays.
+      emit({ type: "status", from: "coordinator", state: "thinking", detail: "relaying" });
+      await delay(200);
+      if (aborted) return;
+      emit({
+        type: "message",
+        from: "coordinator",
+        text: privateTo.length ? `(you, privately to ${privateTo.join(", ")}) ${cmd.text}` : `You: ${cmd.text}`,
+        ts: Date.now(),
+        kind: "system",
+      });
+
+      // DM uses a tool, then narrates.
+      emit({ type: "status", from: "dm", state: "thinking" });
+      await delay(250);
+      if (aborted) return;
+      emit({ type: "status", from: "dm", state: "tool", detail: "roll_dice 1d20" });
+      await delay(300);
+      if (aborted) return;
+      emit({ type: "message", from: "dm", text: `roll_dice(1d20) = ${7 + ((turn * 5) % 13)}`, ts: Date.now(), kind: "tool" });
+      await say("dm", DM_NARRATIONS[i]!);
+      if (aborted) return;
+      emit({ type: "message", from: "coordinator", text: `DM: ${DM_NARRATIONS[i]!.split("\n")[0]}`, ts: Date.now(), kind: "text" });
+
+      // Players respond in parallel with staggered starts.
+      const players = privateTo.length
+        ? MOCK_SEAT_IDS.players.filter((p) => privateTo.includes(p))
+        : [...MOCK_SEAT_IDS.players];
+      await Promise.all(
+        players.map(async (p, idx) => {
+          await delay(idx * 120);
+          const line = PLAYER_LINES[p]![i]!;
+          await say(p, line);
+          if (!aborted) {
+            emit({ type: "message", from: "coordinator", text: `${sheets.find((s) => s.id === p)?.name ?? p}: ${line.split("\n")[0]}`, ts: Date.now(), kind: "text" });
+          }
+        }),
+      );
+      if (aborted) return;
+
+      // A sheet change: HP moves on someone.
+      const victim = sheets.find((s) => s.id === (i === 2 ? "thorn" : "steve"))!;
+      const dmg = i === 2 ? 7 : 2 + (turn % 3);
+      victim.hp.current = Math.max(0, victim.hp.current - dmg);
+      if (victim.hp.current < victim.hp.max / 3 && i !== 2) victim.hp.current = victim.hp.max; // keep the demo alive
+      emit({ type: "sheet", sheet: structuredClone(victim) });
+      if (i === 2) {
+        state.inCombat = true;
+        state.round = 1;
+        state.initiative = [
+          { id: "thorn", name: "Thorn", initiative: 18, kind: "pc", hp: victim.hp.current, maxHp: victim.hp.max },
+          { id: "goblin-1", name: "Goblin archer", initiative: 15, kind: "npc", hp: 7, maxHp: 7 },
+          { id: "steve", name: "Steve", initiative: 14, kind: "pc" },
+          { id: "mara", name: "Mara", initiative: 9, kind: "pc" },
+          { id: "human", name: "You", initiative: 8, kind: "pc" },
+        ];
+      } else {
+        state.inCombat = false;
+        state.round = 0;
+        state.initiative = [];
+      }
+      state.updatedAt = new Date().toISOString();
+      emit({ type: "state", state: structuredClone(state) });
+    } finally {
+      for (const s of ["coordinator", "dm", ...MOCK_SEAT_IDS.players]) emit({ type: "status", from: s, state: "idle" });
+      emit({ type: "turn_end", costUsd: aborted ? 0.004 : 0.0123 + turn * 0.0017 });
+      running = false;
+    }
+  };
+
+  return {
+    async start() {
+      started = true;
+    },
+    async stop() {
+      aborted = true;
+      started = false;
+      listeners.clear();
+    },
+    send(cmd) {
+      if (!started) void this.start();
+      if (running) {
+        emit({ type: "error", message: "The table is still resolving the last turn; wait or press Stop." });
+        return;
+      }
+      void runTurn(cmd).catch((err) => emit({ type: "error", message: String(err) }));
+    },
+    async interrupt() {
+      if (running) {
+        aborted = true;
+        emit({ type: "message", from: "coordinator", text: "Interrupted.", ts: Date.now(), kind: "system" });
+      }
+    },
+    snapshot(): Snapshot {
+      return structuredClone({ campaign, state, roster, sheets, log });
+    },
+    subscribe(listener) {
+      listeners.add(listener);
+      return () => {
+        listeners.delete(listener);
+      };
+    },
+  };
+}

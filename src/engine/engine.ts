@@ -21,7 +21,7 @@ import { derive, renderSheet, renderSheetPublic } from "../rules/derive.js";
 import { gameTools, OWNER_TOOLS, DM_TOOLS } from "../tools/game.js";
 import { srdTools } from "../tools/srd.js";
 import { chargenTools } from "../tools/chargen.js";
-import { buildCoordinatorPrompt, buildDmPrompt, buildPlayerPrompt, buildScribePrompt } from "../agents/prompts/index.js";
+import { buildCoordinatorPrompt, buildDmPrompt, buildPlayerPrompt, buildScribePrompt, buildWorldbuilderPrompt } from "../agents/prompts/index.js";
 import type { CharacterSheet } from "../rules/schema.js";
 import type { CampaignState } from "../campaign/types.js";
 import type { GameEngine, GameEvent, RosterEntry, Seat, Snapshot, ClientCommand, LogLine } from "./types.js";
@@ -36,12 +36,17 @@ const DM_AGENT_TOOLS = [
   "mcp__dnd__roll_dice", "mcp__dnd__get_character", "mcp__dnd__update_character", "mcp__dnd__adjust_hp",
   "mcp__dnd__spend_resource", "mcp__dnd__set_conditions", "mcp__dnd__rest", "mcp__dnd__read_log",
   "mcp__dnd__get_state", "mcp__dnd__update_state", "mcp__dnd__roll_initiative", "mcp__dnd__read_dm_notes",
-  "mcp__dnd__write_dm_notes", "mcp__dnd__level_up", "mcp__dnd__generate_character", ...SRD_TOOLS,
+  "mcp__dnd__write_dm_notes", "mcp__dnd__level_up", "mcp__dnd__generate_character", "mcp__dnd__generate_npc",
+  "mcp__dnd__read_world", "mcp__dnd__write_world", ...SRD_TOOLS,
 ];
-const SCRIBE_TOOLS = ["mcp__dnd__get_character", "mcp__dnd__update_character", "mcp__dnd__generate_character", ...SRD_TOOLS];
+const WORLDBUILDER_TOOLS = [
+  "mcp__dnd__read_world", "mcp__dnd__write_world", "mcp__dnd__read_dm_notes", "mcp__dnd__write_dm_notes",
+  "mcp__dnd__generate_npc", "mcp__dnd__get_character", ...SRD_TOOLS,
+];
+const SCRIBE_TOOLS = ["mcp__dnd__get_character", "mcp__dnd__update_character", "mcp__dnd__generate_character", "mcp__dnd__read_world", ...SRD_TOOLS];
 const COORDINATOR_TOOLS = [
   "mcp__dnd__get_state", "mcp__dnd__update_state", "mcp__dnd__read_log", "mcp__dnd__get_character",
-  "mcp__dnd__generate_character", ...SRD_TOOLS,
+  "mcp__dnd__generate_character", "mcp__dnd__read_world", ...SRD_TOOLS,
 ];
 
 export interface EngineOptions {
@@ -95,6 +100,8 @@ export async function createEngine(slug: string, opts: EngineOptions = {}): Prom
     const r: RosterEntry[] = [{ id: "coordinator", name: "Table", role: "coordinator", controller: "agent" }];
     r.push({ id: "dm", name: "Dungeon Master", role: "dm", controller: campaign.mode === "human-dm" ? "human" : "agent" });
     for (const s of sheets) r.push({ id: s.id, name: s.name, role: "player", controller: s.controller });
+    r.push({ id: "worldbuilder", name: "Worldbuilder", role: "helper", controller: "agent" });
+    r.push({ id: "scribe", name: "Scribe", role: "helper", controller: "agent" });
     return r;
   }
 
@@ -158,6 +165,14 @@ export async function createEngine(slug: string, opts: EngineOptions = {}): Prom
         maxTurns: 20,
       };
     }
+    agents.worldbuilder = {
+      description: "Builds a new campaign from the human's idea: world, arc, secrets and NPC roster. Spawn once for a new campaign.",
+      prompt: buildWorldbuilderPrompt({ campaign, prompt: campaign.premise || undefined, party: sheetsPublic }),
+      tools: WORLDBUILDER_TOOLS,
+      model: campaign.models.dm,
+      omitClaudeMd: true,
+      maxTurns: 30,
+    };
     agents.scribe = {
       description: "Writes personality, backstory, secrets and voice for a freshly generated character sheet.",
       prompt: buildScribePrompt({ campaign, world }),
@@ -181,7 +196,7 @@ export async function createEngine(slug: string, opts: EngineOptions = {}): Prom
     const deny = (why: string) => ({
       hookSpecificOutput: { hookEventName: "PreToolUse" as const, permissionDecision: "deny" as const, permissionDecisionReason: why },
     });
-    if (agentType === "dm" || agentType === "coordinator" || agentType === "scribe") return {};
+    if (["dm", "coordinator", "scribe", "worldbuilder"].includes(agentType)) return {};
     if (DM_TOOLS.includes(name)) return deny(`${name} is a DM tool.`);
     if (OWNER_TOOLS.includes(name) && typeof args.character_id === "string" && args.character_id !== agentType) {
       return deny(`You may only use ${name} on your own character (${agentType}).`);
@@ -213,6 +228,16 @@ export async function createEngine(slug: string, opts: EngineOptions = {}): Prom
     return parts.length
       ? { hookSpecificOutput: { hookEventName: "SubagentStart" as const, additionalContext: parts.join("\n\n") } }
       : {};
+  };
+
+  // The worldbuilder writing the world or DM notes means the campaign is built.
+  const onWorldWritten: HookCallback = async (input) => {
+    const post = input as { agent_type?: string; tool_name: string };
+    if (post.agent_type === "worldbuilder" && !campaign.worldReady) {
+      await store.saveCampaign({ worldReady: true });
+      campaign.worldReady = true;
+    }
+    return {};
   };
 
   const onSubagentStop: HookCallback = async (input) => {
@@ -299,7 +324,7 @@ export async function createEngine(slug: string, opts: EngineOptions = {}): Prom
       agents,
       mcpServers: { dnd: server },
       tools: ["Agent", "SendMessage", "ListAgents"],
-      allowedTools: ["Agent", "SendMessage", "ListAgents", ...COORDINATOR_TOOLS, ...DM_AGENT_TOOLS, ...PLAYER_TOOLS, ...SCRIBE_TOOLS],
+      allowedTools: ["Agent", "SendMessage", "ListAgents", ...COORDINATOR_TOOLS, ...DM_AGENT_TOOLS, ...PLAYER_TOOLS, ...SCRIBE_TOOLS, ...WORLDBUILDER_TOOLS],
       permissionMode: "bypassPermissions",
       allowDangerouslySkipPermissions: true,
       settingSources: [],
@@ -308,6 +333,7 @@ export async function createEngine(slug: string, opts: EngineOptions = {}): Prom
       maxTurns: 200,
       hooks: {
         PreToolUse: [{ matcher: "^mcp__dnd__", hooks: [ownership] }],
+        PostToolUse: [{ matcher: "^mcp__dnd__(write_world|write_dm_notes)$", hooks: [onWorldWritten] }],
         SubagentStart: [{ hooks: [onSubagentStart] }],
         SubagentStop: [{ hooks: [onSubagentStop] }],
       },
@@ -336,9 +362,15 @@ export async function createEngine(slug: string, opts: EngineOptions = {}): Prom
     const fresh = recentLog.length === 0 && Object.keys(state.agentIds ?? {}).length === 0;
     if (!fresh) return null;
     const needScribe = sheets.filter((s) => !s.personality.backstory).map((s) => s.name);
+    const needWorld = !campaign.worldReady;
     return [
       "[to: table]",
       opts.kickoff ?? "This is the first session of a new campaign.",
+      needWorld
+        ? (campaign.premise
+          ? "The campaign has not been built yet. Spawn the worldbuilder first (wait for it); it has the human's campaign idea. Post its pitch to the table."
+          : "The campaign has not been built yet and the human gave no idea for it. Spawn the worldbuilder first (wait for it) and let it invent one. Post its pitch to the table.")
+        : "The world and DM notes are already written.",
       needScribe.length
         ? `These characters have mechanical sheets but no written personality yet: ${needScribe.join(", ")}. Spawn the scribe for each one (in parallel) before anything else, then post each character's introduction to the table.`
         : "",

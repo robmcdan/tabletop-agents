@@ -9,8 +9,12 @@ export const Campaign = z.object({
   mode: Mode,
   /** The human's own character when mode is agent-dm */
   humanCharacterId: z.string().optional(),
-  /** One paragraph pitch for the campaign; the DM builds from it */
+  /** The human's campaign idea, if any; the worldbuilder builds from it */
   premise: z.string().default(""),
+  /** True once world.md and the DM notes exist (library import or worldbuilder run) */
+  worldReady: z.boolean().default(false),
+  /** Library campaign this was started from, if any */
+  librarySlug: z.string().optional(),
   models: z.object({
     coordinator: z.string().default("opus"),
     dm: z.string().default("opus"),

@@ -7,7 +7,7 @@ export type Seat = string;
 export interface RosterEntry {
   id: Seat;
   name: string;
-  role: "coordinator" | "dm" | "player";
+  role: "coordinator" | "dm" | "player" | "helper";
   controller: "agent" | "human";
 }
 
