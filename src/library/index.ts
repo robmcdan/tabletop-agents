@@ -3,12 +3,14 @@
  * mechanics generated from the `pick`) and ready-made campaigns (world, DM
  * notes, secrets, NPC roster).
  */
+import { z } from "zod";
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadSrd, type Srd } from "../srd/index.js";
 import { generateCharacter } from "../chargen/index.js";
 import { CharacterSheet, Personality } from "../rules/schema.js";
+type PersonalityT = z.infer<typeof Personality>;
 import type { CampaignStore } from "../campaign/store.js";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -21,7 +23,7 @@ export interface LibraryCharacter {
     name: string; species: string; lineage?: string | null; class: string; background: string;
     alignment?: string; level?: number;
   };
-  personality: Partial<Personality>;
+  personality: Partial<PersonalityT>;
 }
 
 export interface LibraryCampaign {
