@@ -1,0 +1,393 @@
+/**
+ * The game engine: one Claude Agent SDK session per campaign. The main agent is
+ * the coordinator; the DM, each agent-controlled character, and the scribe are
+ * subagents the coordinator spawns and keeps talking to with SendMessage.
+ */
+import {
+  query,
+  createSdkMcpServer,
+  type AgentDefinition,
+  type HookCallback,
+  type Options,
+  type Query,
+  type SDKMessage,
+  type SDKUserMessage,
+  type PreToolUseHookInput,
+  type SubagentStartHookInput,
+} from "@anthropic-ai/claude-agent-sdk";
+import { loadCampaign, type CampaignStore } from "../campaign/store.js";
+import { loadSrd } from "../srd/index.js";
+import { derive, renderSheet, renderSheetPublic } from "../rules/derive.js";
+import { gameTools, OWNER_TOOLS, DM_TOOLS } from "../tools/game.js";
+import { srdTools } from "../tools/srd.js";
+import { chargenTools } from "../tools/chargen.js";
+import { buildCoordinatorPrompt, buildDmPrompt, buildPlayerPrompt, buildScribePrompt } from "../agents/prompts/index.js";
+import type { CharacterSheet } from "../rules/schema.js";
+import type { CampaignState } from "../campaign/types.js";
+import type { GameEngine, GameEvent, RosterEntry, Seat, Snapshot, ClientCommand, LogLine } from "./types.js";
+
+const SRD_TOOLS = ["mcp__dnd__srd_search", "mcp__dnd__srd_get", "mcp__dnd__srd_rule", "mcp__dnd__srd_class_spells"];
+const PLAYER_TOOLS = [
+  "mcp__dnd__roll_dice", "mcp__dnd__get_character", "mcp__dnd__update_character", "mcp__dnd__adjust_hp",
+  "mcp__dnd__spend_resource", "mcp__dnd__set_conditions", "mcp__dnd__rest", "mcp__dnd__read_journal",
+  "mcp__dnd__append_journal", "mcp__dnd__read_log", ...SRD_TOOLS,
+];
+const DM_AGENT_TOOLS = [
+  "mcp__dnd__roll_dice", "mcp__dnd__get_character", "mcp__dnd__update_character", "mcp__dnd__adjust_hp",
+  "mcp__dnd__spend_resource", "mcp__dnd__set_conditions", "mcp__dnd__rest", "mcp__dnd__read_log",
+  "mcp__dnd__get_state", "mcp__dnd__update_state", "mcp__dnd__roll_initiative", "mcp__dnd__read_dm_notes",
+  "mcp__dnd__write_dm_notes", "mcp__dnd__level_up", "mcp__dnd__generate_character", ...SRD_TOOLS,
+];
+const SCRIBE_TOOLS = ["mcp__dnd__get_character", "mcp__dnd__update_character", "mcp__dnd__generate_character", ...SRD_TOOLS];
+const COORDINATOR_TOOLS = [
+  "mcp__dnd__get_state", "mcp__dnd__update_state", "mcp__dnd__read_log", "mcp__dnd__get_character",
+  "mcp__dnd__generate_character", ...SRD_TOOLS,
+];
+
+export interface EngineOptions {
+  campaignsRoot?: string;
+  apiKey?: string;
+  /** Extra text sent as the first message of a brand new campaign */
+  kickoff?: string;
+  log?: (line: string) => void;
+}
+
+class AsyncQueue<T> {
+  private items: T[] = [];
+  private waiters: ((v: IteratorResult<T>) => void)[] = [];
+  private closed = false;
+  push(item: T) {
+    const w = this.waiters.shift();
+    if (w) w({ value: item, done: false });
+    else this.items.push(item);
+  }
+  close() {
+    this.closed = true;
+    for (const w of this.waiters.splice(0)) w({ value: undefined as never, done: true });
+  }
+  [Symbol.asyncIterator](): AsyncIterator<T> {
+    return {
+      next: () => {
+        if (this.items.length) return Promise.resolve({ value: this.items.shift() as T, done: false });
+        if (this.closed) return Promise.resolve({ value: undefined as never, done: true });
+        return new Promise((resolve) => this.waiters.push(resolve));
+      },
+    };
+  }
+}
+
+export async function createEngine(slug: string, opts: EngineOptions = {}): Promise<GameEngine> {
+  const log = opts.log ?? ((l: string) => console.log(`[engine:${slug}] ${l}`));
+  const store: CampaignStore = await loadCampaign(slug, opts.campaignsRoot);
+  const srd = loadSrd();
+  const campaign = store.campaign;
+
+  const listeners = new Set<(e: GameEvent) => void>();
+  const emit = (e: GameEvent) => { for (const l of listeners) l(e); };
+
+  let sheets: CharacterSheet[] = await store.listCharacters();
+  let state: CampaignState = await store.getState();
+  const recentLog: LogLine[] = await store.readLog(200);
+
+  const humanSeat: Seat = campaign.mode === "human-dm" ? "dm" : (campaign.humanCharacterId ?? "human");
+
+  function roster(): RosterEntry[] {
+    const r: RosterEntry[] = [{ id: "coordinator", name: "Table", role: "coordinator", controller: "agent" }];
+    r.push({ id: "dm", name: "Dungeon Master", role: "dm", controller: campaign.mode === "human-dm" ? "human" : "agent" });
+    for (const s of sheets) r.push({ id: s.id, name: s.name, role: "player", controller: s.controller });
+    return r;
+  }
+
+  function publicSheets(): Record<string, string> {
+    const out: Record<string, string> = {};
+    for (const s of sheets) out[s.id] = renderSheetPublic(s, derive(s));
+    return out;
+  }
+
+  // ---- tool server -------------------------------------------------------
+  const onSheetChange = (sheet: CharacterSheet) => {
+    sheets = sheets.map((s) => (s.id === sheet.id ? sheet : s));
+    if (!sheets.some((s) => s.id === sheet.id)) sheets.push(sheet);
+    emit({ type: "sheet", sheet });
+  };
+  const onStateChange = (s: CampaignState) => { state = s; emit({ type: "state", state: s }); };
+  const server = createSdkMcpServer({
+    name: "dnd",
+    version: "0.1.0",
+    tools: [
+      ...gameTools(store, { onSheetChange, onStateChange }),
+      ...srdTools(srd),
+      ...chargenTools(srd, store, { onSheetChange }),
+    ],
+  });
+
+  // ---- agent roster ------------------------------------------------------
+  async function buildAgents(): Promise<Record<string, AgentDefinition>> {
+    const agents: Record<string, AgentDefinition> = {};
+    const r = roster();
+    const sheetsPublic = publicSheets();
+    const world = await store.readWorld();
+    if (campaign.mode === "agent-dm") {
+      agents.dm = {
+        description: "The Dungeon Master. Narrates the world, runs NPCs and monsters, adjudicates rules.",
+        prompt: buildDmPrompt({
+          campaign, roster: r, world,
+          notes: await store.readDmNotes("notes"),
+          secrets: await store.readDmNotes("secrets"),
+          npcs: await store.readDmNotes("npcs"),
+          sheetsPublic, humanCharacterId: campaign.humanCharacterId,
+        }),
+        tools: DM_AGENT_TOOLS,
+        model: campaign.models.dm,
+        omitClaudeMd: true,
+        maxTurns: 40,
+      };
+    }
+    for (const sheet of sheets) {
+      if (sheet.controller !== "agent") continue;
+      const d = derive(sheet);
+      agents[sheet.id] = {
+        description: `${sheet.name}, a player character (${sheet.species} ${sheet.classes.map((c) => c.class).join("/")}). Played in character.`,
+        prompt: buildPlayerPrompt({
+          campaign, sheet, sheetMarkdown: renderSheet(sheet, d), roster: r, partyPublic: sheetsPublic,
+          journal: await store.readJournal(sheet.id), humanCharacterId: campaign.humanCharacterId, mode: campaign.mode,
+        }),
+        tools: PLAYER_TOOLS,
+        model: sheet.model ?? campaign.models.player,
+        omitClaudeMd: true,
+        maxTurns: 20,
+      };
+    }
+    agents.scribe = {
+      description: "Writes personality, backstory, secrets and voice for a freshly generated character sheet.",
+      prompt: buildScribePrompt({ campaign, world }),
+      tools: SCRIBE_TOOLS,
+      model: campaign.models.scribe,
+      omitClaudeMd: true,
+      maxTurns: 12,
+    };
+    return agents;
+  }
+
+  // ---- hooks ------------------------------------------------------------
+  const seatByAgentId = new Map<string, Seat>();
+  for (const [seat, id] of Object.entries(state.agentIds ?? {})) seatByAgentId.set(id, seat);
+
+  const ownership: HookCallback = async (input) => {
+    const pre = input as PreToolUseHookInput;
+    const name = pre.tool_name.replace(/^mcp__dnd__/, "");
+    const agentType = pre.agent_type ?? "coordinator";
+    const args = (pre.tool_input ?? {}) as Record<string, unknown>;
+    const deny = (why: string) => ({
+      hookSpecificOutput: { hookEventName: "PreToolUse" as const, permissionDecision: "deny" as const, permissionDecisionReason: why },
+    });
+    if (agentType === "dm" || agentType === "coordinator" || agentType === "scribe") return {};
+    if (DM_TOOLS.includes(name)) return deny(`${name} is a DM tool.`);
+    if (OWNER_TOOLS.includes(name) && typeof args.character_id === "string" && args.character_id !== agentType) {
+      return deny(`You may only use ${name} on your own character (${agentType}).`);
+    }
+    return {};
+  };
+
+  const onSubagentStart: HookCallback = async (input) => {
+    const s = input as SubagentStartHookInput;
+    seatByAgentId.set(s.agent_id, s.agent_type);
+    if (s.agent_type === "dm" || sheets.some((c) => c.id === s.agent_type)) {
+      const ids = { ...(state.agentIds ?? {}), [s.agent_type]: s.agent_id };
+      state = await store.saveState({ agentIds: ids });
+      emit({ type: "state", state });
+    }
+    emit({ type: "status", from: s.agent_type, state: "thinking" });
+    // Fresh context for a seat that was just (re)spawned: current sheet, journal and transcript tail.
+    const sheet = sheets.find((c) => c.id === s.agent_type);
+    const tail = (await store.readLog(60)).map((l) => `${l.from}: ${l.text}`).join("\n");
+    const parts: string[] = [];
+    if (sheet) {
+      parts.push(`## Your current sheet\n${renderSheet(sheet, derive(sheet))}`);
+      parts.push(`## Your journal\n${await store.readJournal(sheet.id)}`);
+    }
+    if (s.agent_type === "dm") {
+      parts.push(`## Campaign state\n${JSON.stringify(state, null, 2)}`);
+    }
+    if (tail) parts.push(`## Recent transcript\n${tail}`);
+    return parts.length
+      ? { hookSpecificOutput: { hookEventName: "SubagentStart" as const, additionalContext: parts.join("\n\n") } }
+      : {};
+  };
+
+  const onSubagentStop: HookCallback = async (input) => {
+    const s = input as { agent_type: string };
+    emit({ type: "status", from: s.agent_type, state: "idle" });
+    return {};
+  };
+
+  // ---- session -----------------------------------------------------------
+  const inbox = new AsyncQueue<SDKUserMessage>();
+  let q: Query | null = null;
+  let running: Promise<void> | null = null;
+  let sessionId: string | undefined = state.coordinatorSessionId;
+  const streamBuf = new Map<Seat, string>();
+
+  const seatOf = (m: { parent_tool_use_id: string | null; agent_id?: string }): Seat => {
+    if (!m.parent_tool_use_id) return "coordinator";
+    if (m.agent_id && seatByAgentId.has(m.agent_id)) return seatByAgentId.get(m.agent_id)!;
+    return m.agent_id ?? "unknown";
+  };
+
+  async function handle(m: SDKMessage) {
+    switch (m.type) {
+      case "system":
+        if (m.subtype === "init") {
+          if (m.session_id !== sessionId) {
+            sessionId = m.session_id;
+            state = await store.saveState({ coordinatorSessionId: sessionId });
+          }
+        }
+        return;
+      case "stream_event": {
+        const ev = m.event as { type: string; delta?: { type: string; text?: string } };
+        if (ev.type === "content_block_delta" && ev.delta?.type === "text_delta" && ev.delta.text) {
+          emit({ type: "stream", from: "coordinator", delta: ev.delta.text });
+          emit({ type: "status", from: "coordinator", state: "thinking" });
+        }
+        return;
+      }
+      case "assistant": {
+        const from = seatOf(m as { parent_tool_use_id: string | null; agent_id?: string });
+        for (const block of m.message.content) {
+          if (block.type === "text" && block.text.trim()) {
+            const ts = Date.now();
+            emit({ type: "message", from, text: block.text, ts, kind: "text" });
+            if (from === "coordinator") {
+              await store.appendLog({ from, text: block.text, ts });
+              recentLog.push({ from, text: block.text, ts });
+            }
+          } else if (block.type === "tool_use") {
+            const name = block.name.replace(/^mcp__dnd__/, "");
+            emit({ type: "status", from, state: "tool", detail: name });
+            if (from === "coordinator" && (block.name === "Agent" || block.name === "SendMessage")) {
+              const input = block.input as { subagent_type?: string; to?: string; recipient?: string };
+              const target = input.subagent_type ?? seatByAgentId.get(input.to ?? input.recipient ?? "") ?? input.to ?? "?";
+              emit({ type: "status", from: target, state: "thinking" });
+            }
+          }
+        }
+        return;
+      }
+      case "result": {
+        for (const r of roster()) emit({ type: "status", from: r.id, state: "idle" });
+        if (m.subtype === "success") {
+          emit({ type: "turn_end", costUsd: m.total_cost_usd });
+        } else {
+          emit({ type: "error", message: `${m.subtype}: ${(m as { errors?: string[] }).errors?.join("; ") ?? ""}` });
+          emit({ type: "turn_end", costUsd: m.total_cost_usd });
+        }
+        return;
+      }
+      default:
+        return;
+    }
+  }
+
+  async function run() {
+    const agents = await buildAgents();
+    const r = roster();
+    const options: Options = {
+      cwd: store.dir,
+      systemPrompt: { type: "custom", prompt: buildCoordinatorPrompt({ campaign, roster: r, humanSeat, sheetsPublic: publicSheets() }) },
+      model: campaign.models.coordinator,
+      agents,
+      mcpServers: { dnd: server },
+      tools: ["Agent", "SendMessage", "ListAgents"],
+      allowedTools: ["Agent", "SendMessage", "ListAgents", ...COORDINATOR_TOOLS, ...DM_AGENT_TOOLS, ...PLAYER_TOOLS, ...SCRIBE_TOOLS],
+      permissionMode: "bypassPermissions",
+      allowDangerouslySkipPermissions: true,
+      settingSources: [],
+      includePartialMessages: true,
+      forwardSubagentText: true,
+      maxTurns: 200,
+      hooks: {
+        PreToolUse: [{ matcher: "^mcp__dnd__", hooks: [ownership] }],
+        SubagentStart: [{ hooks: [onSubagentStart] }],
+        SubagentStop: [{ hooks: [onSubagentStop] }],
+      },
+      env: { ...process.env, ...(opts.apiKey ? { ANTHROPIC_API_KEY: opts.apiKey } : {}) },
+      stderr: (d) => log(`stderr: ${d.trimEnd()}`),
+    };
+    if (sessionId) options.resume = sessionId;
+    q = query({ prompt: inbox, options });
+    try {
+      for await (const m of q) await handle(m);
+    } catch (err) {
+      const message = err instanceof Error ? err.message : String(err);
+      log(`session error: ${message}`);
+      emit({ type: "error", message });
+      // A resume of a missing session is the common failure; start fresh next time.
+      if (sessionId && /session|resume/i.test(message)) {
+        sessionId = undefined;
+        state = await store.saveState({ coordinatorSessionId: undefined });
+      }
+    } finally {
+      q = null;
+    }
+  }
+
+  function kickoffText(): string | null {
+    const fresh = recentLog.length === 0 && Object.keys(state.agentIds ?? {}).length === 0;
+    if (!fresh) return null;
+    const needScribe = sheets.filter((s) => !s.personality.backstory).map((s) => s.name);
+    return [
+      "[to: table]",
+      opts.kickoff ?? "This is the first session of a new campaign.",
+      needScribe.length
+        ? `These characters have mechanical sheets but no written personality yet: ${needScribe.join(", ")}. Spawn the scribe for each one (in parallel) before anything else, then post each character's introduction to the table.`
+        : "",
+      campaign.mode === "agent-dm"
+        ? "Then spawn the DM and have it open the first scene. Stop after the DM's opening when the human player should act."
+        : "Then spawn every player seat and have each introduce their character in one short paragraph. Return the script and wait for the DM (the human).",
+    ].filter(Boolean).join("\n");
+  }
+
+  const engine: GameEngine = {
+    async start() {
+      if (running) return;
+      running = run();
+      const kick = kickoffText();
+      if (kick) {
+        const ts = Date.now();
+        emit({ type: "message", from: "human", text: "(new campaign setup)", ts, kind: "system" });
+        inbox.push({ type: "user", message: { role: "user", content: kick }, parent_tool_use_id: null });
+      }
+    },
+    async stop() {
+      inbox.close();
+      q?.close();
+      await running?.catch(() => undefined);
+      running = null;
+    },
+    send(cmd: Extract<ClientCommand, { type: "say" }>) {
+      const to = Array.isArray(cmd.to) ? cmd.to : cmd.to ? [cmd.to] : [];
+      const header = to.length && !(to.length === 1 && to[0] === "table") ? `[to: ${to.join(", ")}]` : "[to: table]";
+      const ts = Date.now();
+      const label = humanSeat === "dm" ? "DM (human)" : (sheets.find((s) => s.id === humanSeat)?.name ?? "Human");
+      const text = `${header}\n${cmd.text}`;
+      emit({ type: "message", from: "human", text: cmd.text, ts, kind: "text" });
+      void store.appendLog({ from: label, text: to.length ? `${header} ${cmd.text}` : cmd.text, ts });
+      recentLog.push({ from: "human", text: cmd.text, ts });
+      inbox.push({ type: "user", message: { role: "user", content: text }, parent_tool_use_id: null });
+      emit({ type: "status", from: "coordinator", state: "thinking" });
+    },
+    async interrupt() {
+      await q?.interrupt();
+    },
+    snapshot(): Snapshot {
+      return { campaign, state, roster: roster(), sheets, log: recentLog.slice(-200) };
+    },
+    subscribe(listener) {
+      listeners.add(listener);
+      return () => listeners.delete(listener);
+    },
+  };
+  void streamBuf;
+  return engine;
+}
