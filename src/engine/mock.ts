@@ -372,13 +372,11 @@ export function createMockEngine(slug: string): GameEngine {
       emit({ type: "status", from: "coordinator", state: "thinking", detail: "relaying" });
       await delay(200);
       if (aborted) return;
-      emit({
-        type: "message",
-        from: "coordinator",
-        text: privateTo.length ? `(you, privately to ${privateTo.join(", ")}) ${cmd.text}` : `You: ${cmd.text}`,
-        ts: Date.now(),
-        kind: "system",
-      });
+      // Echo the human's line into the log from their own seat (the UI dedupes its local echo).
+      emit({ type: "message", from: "human", text: cmd.text, ts: Date.now(), kind: "text" });
+      if (privateTo.length) {
+        emit({ type: "message", from: "coordinator", text: `(passed privately to ${privateTo.join(", ")})`, ts: Date.now(), kind: "system" });
+      }
 
       // DM uses a tool, then narrates.
       emit({ type: "status", from: "dm", state: "thinking" });
@@ -408,6 +406,13 @@ export function createMockEngine(slug: string): GameEngine {
       );
       if (aborted) return;
 
+      // The scribe files a journal note in the background.
+      emit({ type: "status", from: "scribe", state: "tool", detail: "append_journal steve" });
+      await delay(200);
+      if (aborted) return;
+      emit({ type: "message", from: "scribe", text: `Journal updated for Steve: ${PLAYER_LINES.steve![i]!.slice(0, 40)}...`, ts: Date.now(), kind: "tool" });
+      emit({ type: "status", from: "scribe", state: "idle" });
+
       // A sheet change: HP moves on someone.
       const victim = sheets.find((s) => s.id === (i === 2 ? "thorn" : "steve"))!;
       const dmg = i === 2 ? 7 : 2 + (turn % 3);
@@ -432,7 +437,7 @@ export function createMockEngine(slug: string): GameEngine {
       state.updatedAt = new Date().toISOString();
       emit({ type: "state", state: structuredClone(state) });
     } finally {
-      for (const s of ["coordinator", "dm", ...MOCK_SEAT_IDS.players]) emit({ type: "status", from: s, state: "idle" });
+      for (const s of ["coordinator", "dm", "scribe", ...MOCK_SEAT_IDS.players]) emit({ type: "status", from: s, state: "idle" });
       emit({ type: "turn_end", costUsd: aborted ? 0.004 : 0.0123 + turn * 0.0017 });
       running = false;
     }

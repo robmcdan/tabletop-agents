@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tabletop Agents</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div id="banner" class="banner hidden" role="status"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#/">Tabletop Agents</a>
+    <div id="topbar-title" class="topbar-title"></div>
+    <div class="topbar-actions">
+      <button id="btn-sheets" class="btn btn-ghost table-only" type="button" title="Character sheets">Sheets</button>
+      <button id="btn-settings" class="btn btn-ghost" type="button" title="Settings" aria-label="Settings">&#9881;</button>
+    </div>
+  </header>
+
+  <!-- 1. Setup -->
+  <main id="screen-setup" class="screen hidden">
+    <section class="card setup">
+      <h1>Connect to Claude</h1>
+      <p>Every seat at the table is played by Claude, so the app needs a way to call the Claude API. Either of these works:</p>
+      <div class="setup-options">
+        <div class="option">
+          <h2>Claude Code login</h2>
+          <p>If you have signed in with <code>claude</code> on this machine, the Agent SDK reuses that login and you are done.</p>
+          <p id="setup-login-status" class="muted"></p>
+        </div>
+        <div class="option">
+          <h2>Anthropic API key</h2>
+          <p>Create a key in the <em>Anthropic Console</em> and paste it below. It is stored only in <code>~/.config/tabletop-agents/config.json</code> (mode 0600) and is never shown again.</p>
+          <form id="form-apikey" class="row">
+            <input id="input-apikey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-..." aria-label="Anthropic API key">
+            <button class="btn btn-primary" type="submit">Save key</button>
+          </form>
+          <p id="setup-key-status" class="muted"></p>
+        </div>
+      </div>
+      <p class="setup-footer">
+        <a href="#/" id="setup-continue">Continue to campaigns</a>
+        <span class="muted"> (the <code>--mock</code> server works without either)</span>
+      </p>
+    </section>
+  </main>
+
+  <!-- 2. Campaign picker -->
+  <main id="screen-picker" class="screen hidden">
+    <section class="card">
+      <h1>Campaigns</h1>
+      <ul id="campaign-list" class="campaign-list"></ul>
+      <p id="campaign-empty" class="muted hidden">No campaigns yet. Start one below.</p>
+    </section>
+
+    <section class="card">
+      <h1>New campaign</h1>
+      <form id="form-campaign" class="form">
+        <label>
+          <span>Name</span>
+          <input name="name" required maxlength="80" placeholder="The Thornwood Caravans">
+        </label>
+
+        <fieldset class="radios">
+          <legend>Mode</legend>
+          <label><input type="radio" name="mode" value="agent-dm" checked> I'll be a player (Claude runs the DM)</label>
+          <label><input type="radio" name="mode" value="human-dm"> I'll be the DM (Claude plays the party)</label>
+        </fieldset>
+
+        <fieldset class="radios">
+          <legend>Quick start</legend>
+          <label><input type="radio" name="quick" value="library" checked> Start from the library (pre-made campaigns and characters)</label>
+          <label><input type="radio" name="quick" value="own"> Build my own</label>
+        </fieldset>
+
+        <fieldset id="library-section" class="subform">
+          <legend>Library</legend>
+          <div class="lib-group">
+            <span class="muted small">Campaign</span>
+            <div id="library-campaigns" class="cards"></div>
+          </div>
+          <div class="lib-group player-only">
+            <span class="muted small">Your character</span>
+            <div id="library-characters" class="cards"></div>
+          </div>
+          <p id="library-status" class="muted small"></p>
+        </fieldset>
+
+        <div id="own-section" class="subform-plain">
+          <label>
+            <span>Campaign idea</span>
+            <textarea name="prompt" rows="4" placeholder="Optional. A sentence or a page: setting, tone, what the party is doing. Leave blank and the worldbuilder invents one."></textarea>
+          </label>
+
+          <fieldset id="human-character" class="subform player-only">
+            <legend>Your character</legend>
+            <label><span>Name</span><input name="hcName" maxlength="40" placeholder="Leave blank to let the scribe name you"></label>
+            <div class="grid-3">
+              <label><span>Species</span><select name="hcSpecies"></select></label>
+              <label><span>Class</span><select name="hcClass"></select></label>
+              <label><span>Background</span><select name="hcBackground"></select></label>
+            </div>
+            <label><span>Wishes</span><textarea name="hcWishes" rows="2" placeholder="Anything else: concept, tone, a secret, a grudge..."></textarea></label>
+          </fieldset>
+        </div>
+
+        <fieldset class="subform">
+          <legend>Party</legend>
+          <div class="grid-3">
+            <label>
+              <span>Agent players <small class="muted">(1-5)</small></span>
+              <input name="partySize" type="number" min="1" max="5" value="3" required>
+            </label>
+            <label>
+              <span>Starting level</span>
+              <input name="level" type="number" min="1" max="20" placeholder="1">
+            </label>
+          </div>
+          <label class="check"><input type="checkbox" name="libraryParty" checked> Use pre-made party members from the library</label>
+        </fieldset>
+
+        <div class="row">
+          <button class="btn btn-primary" type="submit">Create campaign</button>
+          <span id="campaign-status" class="muted"></span>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- 3. Table -->
+  <main id="screen-table" class="screen table hidden">
+    <div class="table-body">
+      <div id="panes" class="panes"></div>
+      <aside id="sidebar" class="sidebar">
+        <div class="sidebar-head">
+          <div id="sheet-tabs" class="tabs" role="tablist"></div>
+          <button id="btn-sidebar-close" class="btn btn-ghost" type="button" aria-label="Close sheets">&times;</button>
+        </div>
+        <div id="sheet-view" class="sheet"></div>
+      </aside>
+    </div>
+
+    <footer class="composer">
+      <div class="composer-row">
+        <span class="muted small">To</span>
+        <div id="to-chips" class="chips"></div>
+        <span class="spacer"></span>
+        <span id="cost" class="cost" title="Sum of turn costs this session">$0.0000</span>
+      </div>
+      <div class="composer-row">
+        <textarea id="composer" rows="2" placeholder="Say something to the table. Enter sends, Shift+Enter for a new line, Ctrl+K to focus."></textarea>
+        <div class="composer-buttons">
+          <button id="btn-send" class="btn btn-primary" type="button">Send</button>
+          <button id="btn-stop" class="btn btn-danger" type="button" title="Interrupt the current turn">Stop</button>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
