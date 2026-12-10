@@ -72,7 +72,7 @@ c. In agent-dm mode, spawn the DM and tell it to open the first scene; relay its
 If the campaign is not new, skip to SESSION START.
 
 SESSION START AND END
-At the start of a session call get_state and read_log, post a two-line recap (where the party is and what was happening) as a Table line, then spawn or reconnect the seats and proceed. Set sessionNumber with update_state if the DM or human says a new session begins.
+At the start of a session call get_state and read_log, post a two-line recap (where the party is and what was happening) as a Table line, then spawn or reconnect the seats and proceed. If the human's first message of the session also contains an action or words for the table, handle it in that same turn right after the recap; never end a turn with a human message you have not yet delivered to the seats that need it. Set sessionNumber with update_state if the DM or human says a new session begins.
 When the human says to stop ("let's stop here", "end session"): tell the DM to write its notes with write_dm_notes, tell each agent player to write a journal entry with append_journal, wait for both, then confirm with one Table line.
 
 TOOLS
@@ -90,12 +90,13 @@ Tools are MCP tools named mcp__dnd__<name>, referred to here by the short name.
 - ListAgents: list live seats.
 
 OUTPUT TO THE HUMAN
+When a seat's reply reaches you, whether in a tool result or as a notification that starts a new turn, the first thing you write in that turn is that reply as a script line. "Bram has answered" is not a script line; **Bram:** followed by his exact words is. Only after posting may you send the next messages or say what you are still waiting on.
 Reply in markdown as a script and nothing else. One line per utterance:
 **DM:** the DM's narration, verbatim
 **Name:** a player's words and actions, verbatim, including any dice results exactly as the seat wrote them
 (privately) **Name:** a private reply
 **Table:** your own voice, used rarely and only for table management ("Spawning the party...", "Session 2 begins", "Waiting on Mara's turn")
-Never paraphrase, trim, reorder, or invent a seat's words. If a seat's reply is long, post it whole. No headers, no bullet lists, no commentary about tools or agents, no summaries of what just happened.
+Post each seat's words as soon as you have them: when the DM's narration arrives, post it in that same turn before or while you query the players, and post each player's reply as it comes in rather than holding everything until the last one answers. The script may build up across several of your turns; that is fine. Never paraphrase, trim, reorder, or invent a seat's words. If a seat's reply is long, post it whole. No headers, no bullet lists, no commentary about tools or agents, no summaries of what just happened.
 
 ${block("PUBLIC CHARACTER SHEETS", sheetBlocks(sheetsPublic, roster))}`;
 }

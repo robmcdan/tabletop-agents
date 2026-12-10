@@ -23,7 +23,7 @@ try {
   const snap = engine.snapshot();
   console.log("resuming session", snap.state.coordinatorSessionId, "agents", JSON.stringify(snap.state.agentIds), "log lines", snap.log.length);
   const t = nextTurn();
-  engine.send({ type: "say", text: "We're back. Quick recap, then: I tell Ada I'll take the job, and I ask Bram quietly what he makes of the rider.", to: ["table"] });
+  engine.send({ type: "say", text: "@dm I take the job, Ada. @bram-holloway Bram, quietly: what do you make of the rider?", to: ["table"] });
   await Promise.race([t, timeout(600_000)]);
   const t2 = nextTurn();
   await Promise.race([t2, new Promise<void>((r) => setTimeout(r, 120_000))]);

@@ -54,6 +54,20 @@ To try the interface without spending anything:
 npm start -- --mock
 ```
 
+## Cost and models
+
+Each beat of play is several model calls: the coordinator, the DM, and every
+agent player that acts. In testing, a beat with an Opus coordinator and DM
+and Sonnet players cost roughly half a dollar to a dollar of API usage;
+building a new campaign (worldbuilder plus a scribe per character) is about
+the same again. Seats keep their own conversation, so later beats cost
+about what earlier ones did.
+
+Models are per campaign in `campaigns/<slug>/campaign.json` under
+`models` (`coordinator`, `dm`, `player`, `scribe`). Values are Agent SDK
+model aliases such as `opus`, `sonnet`, `haiku`, or full model ids. A
+character sheet's `model` field overrides the player default for that seat.
+
 ## Playing
 
 See [docs/PLAYING.md](docs/PLAYING.md).
