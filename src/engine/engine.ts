@@ -88,7 +88,15 @@ export async function createEngine(slug: string, opts: EngineOptions = {}): Prom
   const campaign = store.campaign;
 
   const listeners = new Set<(e: GameEvent) => void>();
-  const emit = (e: GameEvent) => { for (const l of listeners) l(e); };
+  const lastStatus = new Map<Seat, string>();
+  const emit = (e: GameEvent) => {
+    if (e.type === "status") {
+      const key = `${e.state}:${e.detail ?? ""}`;
+      if (lastStatus.get(e.from) === key) return;
+      lastStatus.set(e.from, key);
+    }
+    for (const l of listeners) l(e);
+  };
 
   let sheets: CharacterSheet[] = await store.listCharacters();
   let state: CampaignState = await store.getState();
@@ -112,10 +120,14 @@ export async function createEngine(slug: string, opts: EngineOptions = {}): Prom
   }
 
   // ---- tool server -------------------------------------------------------
+  /** Sheets sent to the browser carry a `derived` block so the viewer can show AC, initiative and the like. */
+  const withDerived = (sheet: CharacterSheet): CharacterSheet => {
+    try { return { ...sheet, derived: derive(sheet) } as CharacterSheet; } catch { return sheet; }
+  };
   const onSheetChange = (sheet: CharacterSheet) => {
     sheets = sheets.map((s) => (s.id === sheet.id ? sheet : s));
     if (!sheets.some((s) => s.id === sheet.id)) sheets.push(sheet);
-    emit({ type: "sheet", sheet });
+    emit({ type: "sheet", sheet: withDerived(sheet) });
   };
   const onStateChange = (s: CampaignState) => { state = s; emit({ type: "state", state: s }); };
   const server = createSdkMcpServer({
@@ -413,7 +425,7 @@ export async function createEngine(slug: string, opts: EngineOptions = {}): Prom
       await q?.interrupt();
     },
     snapshot(): Snapshot {
-      return { campaign, state, roster: roster(), sheets, log: recentLog.slice(-200) };
+      return { campaign, state, roster: roster(), sheets: sheets.map(withDerived), log: recentLog.slice(-200) };
     },
     subscribe(listener) {
       listeners.add(listener);

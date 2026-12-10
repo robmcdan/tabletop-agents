@@ -53,9 +53,11 @@ export function campaignApi(root?: string): CampaignApi {
       const party: CharacterSheet[] = [];
 
       if (input.libraryParty) {
-        const pool = (await listLibraryCharacters()).filter((c) => c.id !== input.libraryCharacter);
+        const all = await listLibraryCharacters();
+        const chosen = all.find((c) => c.id === input.libraryCharacter);
+        const pool = all.filter((c) => c.id !== input.libraryCharacter);
         // Prefer distinct classes so the party covers more roles.
-        const seen = new Set<string>();
+        const seen = new Set<string>(chosen ? [chosen.pick.class] : []);
         for (const entry of pool) {
           if (party.length >= size) break;
           if (seen.has(entry.pick.class)) continue;
