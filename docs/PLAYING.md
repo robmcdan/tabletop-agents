@@ -41,7 +41,18 @@ There are three kinds of message:
 * **A player's private chat**, also in the Chats tab, is a private word with
   that character, in character.
 
-Each private chat is a collapsible panel with its own box.
+Each private chat is a collapsible panel with its own box. Panels start
+collapsed and show an unread count; clicking a speaker's name in the
+transcript opens their panel. Each panel can also show the seat's raw agent
+output, off by default. Ctrl/Cmd+K focuses the table box.
+
+The transcript never scrolls on its own while you read. New lines below
+show as a caret pill with a count; click it to jump down.
+
+Each seat's words appear in the transcript as soon as that seat finishes;
+the coordinator's script is the record on disk, and its copies of lines
+already shown are dropped. If a line seems to be missing, the coordinator's
+copy follows; identical long lines repeated within a beat are collapsed.
 
 * As a player: say what you do and what you say, the way you would at a
   table. Actions in first person, speech in quotes: `I shake my head.
@@ -49,9 +60,11 @@ Each private chat is a collapsible panel with its own box.
   for rolls; you roll by saying so ("Stealth check: 17") or ask the DM to
   roll for you.
 * As the DM: narrate. The coordinator sends your narration to the players
-  who would hear it and returns their actions as a script. A note to one
-  player (`@mara you notice the guard is drunk`) is private, and her reply
-  comes back privately.
+  who would hear it and returns their actions as a script. Put a creature's
+  speech after its bold name, `**Old Harl (innkeeper):** "Not for sale."`,
+  and it shows as its own speaker. A note to one player ("you notice the
+  guard is drunk") goes through that player's panel in Chats, and her reply
+  comes back there.
 
 **Stop** interrupts the current turn.
 
