@@ -122,6 +122,8 @@ interface TableLine {
   text: string;         // markdown
   ts: number;
   private: boolean;     // a note between the human and one seat
+  npc?: boolean;        // the DM voicing a creature; speakerName is its name
+  kind?: string;        // what it is ("widow", "monster"), from the DM's label
   to?: Seat;
 }
 

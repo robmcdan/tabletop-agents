@@ -44,6 +44,8 @@ export interface TableLine {
   to?: Seat;
   /** True when the DM is speaking as a non-player character; speakerName is the NPC's name */
   npc?: boolean;
+  /** What kind of thing is speaking, as the DM labelled it: "NPC", "monster", "widow", "goblin"... */
+  kind?: string;
 }
 
 export type GameEvent =

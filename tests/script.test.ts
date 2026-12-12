@@ -32,9 +32,9 @@ A woman in grey comes to meet you.
     const text = `Spawning the party.
 **DM:** Ada turns to look up the hill road.
 
-**Ada Marsh:** "Thank you for coming." She counts the coins.
+**Ada Marsh (widow):** "Thank you for coming." She counts the coins.
 
-Then she walks away.
+Then she walks away. **Goblin Boss (monster):** "Boots off."
 
 **Bram:** "Fine by me."`;
     const lines = parseScript(text, roster, 2, "kestrel-vane");
@@ -43,9 +43,13 @@ Then she walks away.
       ["dm", "DM", false],
       ["dm", "Ada Marsh", true],
       ["dm", "DM", false],
+      ["dm", "Goblin Boss", true],
       ["bram-holloway", "Bram Holloway", false],
     ]);
     expect(lines[2].text).toBe(`"Thank you for coming." She counts the coins.`);
+    expect(lines[2].kind).toBe("widow");
+    expect(lines[3].text).toBe("Then she walks away.");
+    expect(lines[4].kind).toBe("monster");
   });
 
   it("resolves names loosely", () => {

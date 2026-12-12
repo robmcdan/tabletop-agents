@@ -347,7 +347,7 @@ const SEED_LINES: Array<Omit<TableLine, "ts">> = [
     text: "You left Bramblewick at first light with **Mayor Hadley**'s bounty notice folded in Mara's pack and the rain already starting. The east road runs straight for two miles, then dips toward the Thornwood. Nobody has passed you going the other way.\n\nWhat do you do?",
     private: false,
   },
-  { speaker: "dm", speakerName: "Orla Hadley", npc: true, text: "\"Three caravans, and not so much as a wheel found. Bring me a reason, and the two hundred gold is yours.\" *She does not sound hopeful.*", private: false },
+  { speaker: "dm", speakerName: "Orla Hadley", npc: true, kind: "reeve", text: "\"Three caravans, and not so much as a wheel found. Bring me a reason, and the two hundred gold is yours.\" *She does not sound hopeful.*", private: false },
   { speaker: "steve", speakerName: "Steve", text: "I walk point, friend. Anything shiny on the road is *evidence* and therefore mine.", private: false },
   { speaker: "mara", speakerName: "Mara", text: "I keep my shield on my arm and my eyes on the ditches. \"Three caravans do not just vanish.\"", private: false },
   { speaker: "thorn", speakerName: "Thorn", text: "I take the rear and watch the tree line. \"Spread out. Ten paces.\"", private: false },
@@ -428,7 +428,7 @@ export function createMockEngine(slug: string): GameEngine {
     emit({ type: "line", line: { speaker, speakerName: name, text, ts: Date.now(), private: priv, to } });
   };
   const npcLine = (name: string, text: string): void => {
-    emit({ type: "line", line: { speaker: "dm", speakerName: name, npc: true, text, ts: Date.now(), private: false } });
+    emit({ type: "line", line: { speaker: "dm", speakerName: name, npc: true, kind: "NPC", text, ts: Date.now(), private: false } });
   };
 
   /** A seat answers the coordinator: status, a short pause, then its raw output as a `message`. */

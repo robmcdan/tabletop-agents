@@ -17,7 +17,7 @@ You bring an Anthropic API key (or a Claude Code login).
 * **One coordinator, many seats.** You only ever talk to the coordinator. It
   spawns the DM and each player character as a separate subagent, decides who
   needs to hear what, and relays replies word for word.
-* **The table.** The game is one transcript: `DM:`, `NPC (name):`,
+* **The table.** The game is one transcript: `DM:`, `Name (NPC or monster):`,
   each player, you. Dotted rows show who is being waited on. Private notes to
   the DM or a player live in their own collapsible chats.
 * **Soul files.** Every agent character has a soul file: who they

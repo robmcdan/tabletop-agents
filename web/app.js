@@ -399,9 +399,9 @@
     return seatName(id);
   }
 
-  /** Transcript label for one line: "DM", "NPC (Ada Marsh)", "Bram Holloway", or the human's own name. */
+  /** Transcript label for one line: "DM", "Ada Marsh (widow)", "Bram Holloway", or the human's own name. */
   function lineLabel(line) {
-    if (line.npc) return "NPC (" + line.speakerName + ")";
+    if (line.npc) return line.speakerName + " (" + (line.kind || "NPC") + ")";
     if (line.speaker === "dm") return "DM";
     return line.speakerName || seatLabel(line.speaker);
   }

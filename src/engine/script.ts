@@ -65,10 +65,15 @@ export function parseScript(text: string, roster: RosterEntry[], ts: number, hum
 }
 
 const NPC_PREFIX = /^\s*\*\*([^*\n]{1,60}?):?\*\*:?\s*/;
+/** A bold speaker label that starts mid-paragraph, after a sentence or a closing quote. */
+const INLINE_SPEAKER = /(?<=[.!?"'\u201d)]\s+)(?=\*\*[^*\n]{1,60}?:?\*\*:?)/g;
+/** "Ada Marsh (widow)" -> name "Ada Marsh", kind "widow" */
+const NAME_KIND = /^(.*?)\s*\(([^()]{1,30})\)\s*$/;
 
 /**
- * Inside a DM line, a paragraph that starts with a bold name is that NPC
- * speaking. Split it into its own line so the table shows "NPC (Ada Marsh):".
+ * Inside a DM line, a bold name at the start of a paragraph (or starting a new
+ * sentence inside one) is that NPC or monster speaking. Split it into its own
+ * line so the table shows it as a separate speaker, labelled with its kind.
  * Bold names that belong to roster seats are left alone (the DM quoting a PC).
  */
 export function splitNpcSpeech(line: TableLine, roster: RosterEntry[]): TableLine[] {
@@ -79,11 +84,16 @@ export function splitNpcSpeech(line: TableLine, roster: RosterEntry[]): TableLin
     if (text) out.push({ ...line, text });
     buf = [];
   };
-  for (const para of line.text.split(/\n{2,}/)) {
+  const paragraphs = line.text.split(/\n{2,}/).flatMap((p) => p.split(INLINE_SPEAKER));
+  for (const para of paragraphs) {
     const m = NPC_PREFIX.exec(para);
     if (m && !isRosterName(m[1], roster)) {
       flushDm();
-      out.push({ ...line, speakerName: m[1].trim(), npc: true, text: para.slice(m[0].length).trim() });
+      const label = m[1].trim();
+      const nk = NAME_KIND.exec(label);
+      const speakerName = nk ? nk[1].trim() : label;
+      const kind = nk ? nk[2].trim() : "NPC";
+      out.push({ ...line, speakerName, npc: true, kind, text: para.slice(m[0].length).trim() });
     } else {
       buf.push(para);
     }

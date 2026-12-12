@@ -23,7 +23,7 @@ transcript.
 ## The table
 
 The Table is the game: one transcript with a line per utterance (`DM:`,
-`NPC (name):`, each player, you). Dotted rows at the bottom show who is being
+`Ada Marsh (widow):`, each player, you). Dotted rows at the bottom show who is being
 waited on. The sidebar has three tabs: private chats with the DM and each
 agent player, character sheets, and the world.
 
