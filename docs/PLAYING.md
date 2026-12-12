@@ -21,12 +21,14 @@ and scribe work. You can watch them in their panes.
 
 ## The table
 
-Each seat has a pane: the Table (what the coordinator relays, in script form),
-the DM, and each player. The sidebar shows character sheets and the world.
+The Table is the game: one transcript with a line per utterance (`DM:`,
+`NPC (name):`, each player, you). Dotted rows at the bottom show who is being
+waited on. The sidebar has three tabs: private chats with the DM and each
+agent player, character sheets, and the world.
 
-The composer at the bottom sends your words. By default the whole table hears
-you. Pick seats to speak to one or several. You can also type `@dm` or
-`@steve` at the start of a line.
+The composer at the bottom has a To selector. Table means everyone hears you;
+pick the DM or a player for a private note. Typing `@dm` or `@steve` at the
+start of a line does the same thing.
 
 * As a player: declare what your character does. The DM asks for rolls; you
   roll by saying so ("Stealth check: 17") or ask the DM to roll for you.
@@ -46,6 +48,7 @@ campaign.json      settings
 state.json         scene, location, time, initiative, agent ids
 world.md           what everyone knows about the setting
 characters/*.json  character sheets
+characters/*.soul.md who each character is, in their own words
 journals/*.md      each character's private memory
 dm/notes.md        DM prep and running notes
 dm/secrets.md      hidden plot facts

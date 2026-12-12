@@ -1,8 +1,9 @@
 # Tabletop Agents
 
-Play Dungeons & Dragons (2024 rules) in your browser with AI agents at the
-table. Be a player in a party of agents with an agent Dungeon Master, or run
-the game yourself as DM for a party of agent players.
+Play 5E (2024 rules) in your browser with Claude agents at the table. Be a
+player in a party of agents with an agent Dungeon Master, or run the game
+yourself as DM for a party of agent players. Every seat has a character sheet,
+a soul file, a journal, and a memory of the campaign.
 
 Everything runs locally. The game talks to Claude through the
 [Claude Agent SDK](https://code.claude.com/docs/en/agent-sdk); you bring an
@@ -15,23 +16,35 @@ Anthropic API key (or a Claude Code login).
   and the whole party is agents; their actions come back to you as a script.
 * **One coordinator, many seats.** You only ever talk to the coordinator. It
   spawns the DM and each player character as a separate subagent, decides who
-  needs to hear what, and relays replies word for word as `**Name:** ...`.
-* **Talk to anyone.** Address the table, the DM, or one player (`@steve`, or
-  pick seats in the composer). Private notes get private answers.
+  needs to hear what, and relays replies word for word.
+* **A table you can read.** The game is one transcript: `DM:`, `NPC (name):`,
+  each player, you. Dotted rows show who is being waited on. Private notes to
+  the DM or a player live in their own collapsible chats.
+* **Characters with a soul.** Every agent character has a soul file: who they
+  are, what they want, what gets in their way, a dozen lines in their own
+  voice, how they act. The agent plays from it and adds to it as the campaign
+  changes them. A scribe agent writes one for every generated character.
+* **Turns that make sense.** Players hear the DM together and answer in
+  order, each knowing what the others said. Order comes from the moment:
+  initiative in combat, the right ability for social, danger, exploration,
+  or puzzle beats, rotation otherwise. Whoever is addressed by name goes
+  first.
 * **Real rules.** A deterministic rules engine handles dice, derived stats,
   AC, hit points, conditions, rests, spell slots, leveling, and initiative.
-  Agents look up spells, monsters, items, feats and rules text from SRD 5.2.1.
-* **Real characters.** A character generator builds mechanically correct
-  2024 characters (species, background, origin feat, class, equipment, weapon
-  mastery, spells). A scribe agent writes personality, backstory, secrets and
-  voice. Player agents are told plainly that they are playing a character.
+  Agents look up spells, monsters, items, feats and rules text from SRD 5.2.1
+  instead of guessing.
+* **Real characters.** A generator builds mechanically correct 2024
+  characters (species, background, origin feat, class, equipment, weapon
+  mastery, spells), plus NPCs mapped to real stat blocks.
 * **Campaign generation.** Give the worldbuilder a sentence or a page and it
   writes the world, a three-act arc, a session 1 plan, secrets and an NPC
   roster. Give it nothing and it invents one.
-* **Quick start.** A library of ready-made characters and campaigns.
-* **Memory.** Campaigns are directories of plain files: sheets, journals, DM
-  notes, secrets, transcript. Seats keep their own conversation across turns;
-  sessions resume where they left off.
+* **Quick start.** A library of sixteen ready-made characters and four
+  campaigns.
+* **Memory that survives.** Campaigns are directories of plain files: sheets,
+  soul files, journals, DM notes, secrets, transcript. Seats keep their own
+  conversation across turns and sessions; if the server dies, the next open
+  resumes where it stopped.
 
 ## Setup
 

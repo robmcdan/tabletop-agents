@@ -1,7 +1,7 @@
 {
   "name": "tabletop-agents",
   "version": "0.1.0",
-  "description": "Play D&D (2024 rules) with AI agents as players or as Dungeon Master, from your terminal.",
+  "description": "Play 5E (2024 rules) in your browser with Claude agents as the party or the Dungeon Master.",
   "type": "module",
   "private": true,
   "engines": {
