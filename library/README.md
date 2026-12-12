@@ -7,7 +7,8 @@ library/
   README.md                  this file
   characters/
     README.md                table of all pregens
-    <id>.json                one file per character
+    <id>.json                pick + personality, one file per character
+    <id>.soul.md             character bible the player agent reads first
   campaigns/
     README.md                table of all campaigns
     <slug>/
@@ -72,13 +73,36 @@ These map one-to-one onto the `Personality` object in `src/rules/schema.ts`. All
 - `goals`: two short goals.
 - `voice`: how the character talks: rhythm, vocabulary, habits. This is what a player agent uses to stay in character, so make it specific.
 
+### Soul files
+
+Every `<id>.json` has a matching `<id>.soul.md`: a 400-600 word character bible written in the character's own voice. It is the first thing the agent playing the character reads, and it is meant to make the agent indistinguishable from the character. It must agree with the `personality` in the JSON, but it is written for imitation rather than reference: sample lines matter more than adjectives.
+
+The structure is fixed so that agents and tools can rely on it:
+
+```
+# <Name>
+## Who I am           one or two short first-person paragraphs: origin, belief, fear
+## What I want        two or three one-sentence wants: one near, one far, one unadmitted
+## What gets in my way  two or three flaws as repeated behaviour, with what they cost
+## In my own words    10-12 sample lines, each "- [moment] \"line\"", covering at least:
+                      meeting a stranger, asked for help, lying, afraid, angry, grieving,
+                      joking, tired, refusing, giving in, to a friend, thinking aloud
+## How I act          short prose: fight, bargain, scared, someone hurt, never-dos, tells
+## The others         one sentence each: soldiers, priests, scholars, thieves, nobles,
+                      children, the old, people who outrank me
+## Since then         left empty; the agent appends dated entries as the character changes
+```
+
+Everything above `## Since then` is stable for the life of the character. Only `## Since then` is appended to, so the file can be re-read at every session start without drifting. No catchphrases, no accents by spelling, no one-note mood: the character should be able to sit through a quiet scene without doing a bit.
+
 ### Adding a character
 
 1. Copy any file in `characters/` to `characters/<new-id>.json`. The `id` must match the filename and be lowercase kebab-case.
 2. Fill in `pick` with values from the tables above. Anything outside the SRD will fail generation.
 3. Write the `personality`. Keep it original: no published settings, deities, or names.
 4. Check it parses: `node -e 'JSON.parse(require("fs").readFileSync("library/characters/<new-id>.json","utf8"))'`.
-5. Add a row to `characters/README.md`.
+5. Write `characters/<new-id>.soul.md` using the structure above, 400-600 words, consistent with the JSON.
+6. Add a row to `characters/README.md`.
 
 ## Campaigns
 

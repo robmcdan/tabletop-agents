@@ -1,6 +1,6 @@
 # Pregenerated characters
 
-Sixteen level 1 characters covering all twelve SRD classes, all four SRD backgrounds, and a spread of species and lineages. Each file holds a `pick` (the mechanical choices the character generator needs) and a `personality` (the flavor the player agent or human reads). The mechanical sheet itself is built by code from `pick`; nothing here is hand-rolled.
+Sixteen level 1 characters covering all twelve SRD classes, all four SRD backgrounds, and a spread of species and lineages. Each `<id>.json` holds a `pick` (the mechanical choices the character generator needs) and a `personality` (the flavor the player agent or human reads). Each has a matching `<id>.soul.md`, a first-person character bible the player agent reads before anything else; see `library/README.md` for its structure. The mechanical sheet itself is built by code from `pick`; nothing here is hand-rolled.
 
 All names, places, and gods are original. The characters share a loose, unnamed region (the Marches, Greywater, Ashford, Saltquay, Harrowford) so that several of them can plausibly have crossed paths, but nothing depends on it.
 
