@@ -463,6 +463,15 @@
     settleFeed(feed, stick);
   }
 
+  /** A standing reminder at the top of the transcript of how to type at the table. */
+  function addHowToPlay(feed, human) {
+    const asDm = human && human.id === "dm";
+    const text = asDm
+      ? 'You are the DM. Narrate to the table in plain prose; put a creature\'s speech in quotes after its bold name: **Old Harl (innkeeper):** "Not for sale." Pick a player on the left for a private note.'
+      : 'How to play: type what you do and what you say, like at a table. Actions plain, speech in quotes: I shake my head. "Not a chance." Table is always your character in the scene; pick DM for out-of-character questions (rules, the world), or a player for a private word.';
+    addNotice(feed, text, "howto");
+  }
+
   function addNotice(feed, text, cls, ts) {
     const n = el("div", "notice" + (cls ? " " + cls : ""));
     n.innerHTML = renderMd(text);
@@ -849,6 +858,7 @@
     resetFeed(S.feed);
     buildChats();
     clearStatuses();
+    addHowToPlay(S.feed, human);
     for (const line of snap.lines || []) onLine(line, true);
     settleFeed(S.feed, true);
     for (const p of S.panels.values()) settleFeed(p.feed, true);

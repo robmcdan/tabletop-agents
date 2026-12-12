@@ -481,3 +481,6 @@ body.sidebar-rail .rail { display: flex; }
   .stage-head, .composer { padding-left: 12px; padding-right: 12px; }
   .topbar-title { display: none; }
 }
+
+/* standing how-to-play reminder at the top of the transcript */
+.notice.howto { opacity: 0.75; font-size: 0.92em; text-align: left; border: 1px dashed var(--border, #3a3f4a); border-radius: 8px; padding: 8px 12px; margin: 4px 0 10px; }
