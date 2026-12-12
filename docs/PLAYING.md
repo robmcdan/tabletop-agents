@@ -27,9 +27,18 @@ The Table is the game: one transcript with a line per utterance (`DM:`,
 waited on. The sidebar has three tabs: private chats with the DM and each
 agent player, character sheets, and the world.
 
-The composer at the bottom has a To selector. Table means everyone hears you;
-pick the DM or a player for a private note. Typing `@dm` or `@steve` at the
-start of a line does the same thing.
+The composer at the bottom has a To selector with three kinds of message:
+
+* **Table** is always your character at the table, in the scene. Everyone
+  present hears it, the DM and NPCs respond to it, and it goes in the
+  transcript.
+* **DM** is a private, out-of-character channel: how does this weapon work,
+  what can I see from here, remind me who that was, a rules question. The DM
+  answers privately and nothing from it happens in the scene.
+* **A player** is a private word with that character, in character.
+
+Typing `@dm` or `@steve` at the start of a line does the same as picking
+them.
 
 * As a player: declare what your character does. The DM asks for rolls; you
   roll by saying so ("Stealth check: 17") or ask the DM to roll for you.
