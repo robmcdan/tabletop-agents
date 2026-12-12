@@ -27,18 +27,19 @@ The Table is the game: one transcript with a line per utterance (`DM:`,
 waited on. The sidebar has three tabs: private chats with the DM and each
 agent player, character sheets, and the world.
 
-The composer at the bottom has a To selector with three kinds of message:
+There are three kinds of message:
 
-* **Table** is always your character at the table, in the scene. Everyone
-  present hears it, the DM and NPCs respond to it, and it goes in the
-  transcript.
-* **DM** is a private, out-of-character channel: how does this weapon work,
-  what can I see from here, remind me who that was, a rules question. The DM
-  answers privately and nothing from it happens in the scene.
-* **A player** is a private word with that character, in character.
+* **The Table**, from the box under the transcript, is always your character
+  at the table, in the scene. Everyone present hears it, the DM and NPCs
+  respond to it, and it goes in the transcript.
+* **The DM's private chat**, in the Chats tab on the right, is out of
+  character: how does this weapon work, what can I see from here, remind me
+  who that was, a rules question. The DM answers there and nothing from it
+  happens in the scene.
+* **A player's private chat**, also in the Chats tab, is a private word with
+  that character, in character.
 
-Typing `@dm` or `@steve` at the start of a line does the same as picking
-them.
+Each private chat is a collapsible panel with its own box.
 
 * As a player: say what you do and what you say, the way you would at a
   table. Actions in first person, speech in quotes: `I shake my head.

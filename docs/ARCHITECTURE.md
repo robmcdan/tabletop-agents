@@ -44,13 +44,19 @@ browser  <-- WebSocket -->  src/server  <-->  src/engine (Claude Agent SDK query
 
 ## Addressing
 
-The human can talk to the table, to one seat, or to several. The UI sends a
-`to` field; the coordinator also honors inline prefixes in free text:
+The box under the transcript always speaks at the table: it is the human's
+character acting and talking in the scene, heard by everyone present. The UI
+sends it with no `to`.
 
-* `@dm ...` only the DM hears it
-* `@steve ...` only Steve hears it (private, like passing a note)
-* `@steve @mara ...` both hear it
-* no prefix: everyone at the table hears it
+Private messages come only from a seat's panel in the Chats tab, which sends
+`to: <seat>`:
+
+* to the DM: out of character (rules, the world, a recap); the DM answers
+  privately and nothing from it enters the scene
+* to a player: a private word with that character, in character
+
+There are no inline `@` prefixes; a table message that starts with `@dm` is
+just the character talking.
 
 ## Campaign directory
 

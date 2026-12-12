@@ -123,6 +123,10 @@ export async function createEngine(slug: string, opts: EngineOptions = {}): Prom
       private: targets.length > 0, to: targets[0],
     };
   }
+  /** A human DM's narration can voice NPCs with a bold label, like the agent DM's. */
+  function humanLines(line: TableLine): TableLine[] {
+    return humanSeat === "dm" && !line.private ? splitNpcSpeech(line, roster()) : [line];
+  }
   function resolveSeat(name: string): Seat | undefined {
     const n = name.toLowerCase();
     if (n === "dm" || n === "gm") return "dm";
@@ -178,7 +182,7 @@ export async function createEngine(slug: string, opts: EngineOptions = {}): Prom
   // Rebuild the gameplay feed from the transcript so a reload shows history.
   for (const l of recentLog) {
     if (l.from === "coordinator") lines.push(...parseScript(l.text, roster(), l.ts, humanSeat));
-    else lines.push(humanLineFromLog(l));
+    else lines.push(...humanLines(humanLineFromLog(l)));
   }
 
   function publicSheets(): Record<string, string> {
@@ -510,23 +514,8 @@ export async function createEngine(slug: string, opts: EngineOptions = {}): Prom
         inbox.push({ type: "user", message: { role: "user", content: `[to: table]\n[system] These seats were reset by the human: ${list}. Their old agent ids are gone from state. Spawn each again with the Agent tool the next time it needs to act, and do not reply to this message.` }, parent_tool_use_id: null });
         return;
       }
-      let to = Array.isArray(cmd.to) ? cmd.to : cmd.to ? [cmd.to] : [];
-      let body = cmd.text;
-      // A leading "@dm" or "@name" in the text addresses that seat privately.
-      if (to.length === 0) {
-        const mentioned: Seat[] = [];
-        let rest = body;
-        for (;;) {
-          const m = /^\s*@([a-z0-9][a-z0-9-]*)\b[:,]?\s*/i.exec(rest);
-          if (!m) break;
-          const id = resolveSeat(m[1]);
-          if (!id) break;
-          mentioned.push(id);
-          rest = rest.slice(m[0].length);
-        }
-        if (mentioned.length) { to = mentioned; body = rest.trim() || body; }
-      }
-      cmd = { ...cmd, text: body };
+      // Table is always the table. Private messages arrive with an explicit `to` from a seat's panel.
+      const to = Array.isArray(cmd.to) ? cmd.to : cmd.to ? [cmd.to] : [];
       const header = to.length && !(to.length === 1 && to[0] === "table") ? `[to: ${to.join(", ")}]` : "[to: table]";
       const ts = Date.now();
       const label = humanSeat === "dm" ? "DM (human)" : (sheets.find((s) => s.id === humanSeat)?.name ?? "Human");
@@ -536,7 +525,7 @@ export async function createEngine(slug: string, opts: EngineOptions = {}): Prom
       recentLog.push({ from: "human", text: cmd.text, ts });
       const targets = to.filter((t) => t !== "table");
       for (const t of targets) if (isSeat(t)) expectPrivate.add(t);
-      pushLines([{ speaker: humanSeat, speakerName: humanName(), text: cmd.text, ts, private: targets.length > 0, to: targets[0] }]);
+      pushLines(humanLines({ speaker: humanSeat, speakerName: humanName(), text: cmd.text, ts, private: targets.length > 0, to: targets[0] }));
       inbox.push({ type: "user", message: { role: "user", content: text }, parent_tool_use_id: null });
       emit({ type: "status", from: "coordinator", state: "thinking" });
     },

@@ -57,9 +57,6 @@
     panels: new Map(),
     /** seat id -> { state, detail } for seats that are not idle; rendered as waiting rows */
     status: new Map(),
-    /** Composer target: "table" or an agent seat id */
-    to: "table",
-    toFromMention: false,
     cost: 0,
     side: readSide(),
     activeSheet: null,
@@ -467,8 +464,8 @@
   function addHowToPlay(feed, human) {
     const asDm = human && human.id === "dm";
     const text = asDm
-      ? 'You are the DM. Narrate to the table in plain prose; put a creature\'s speech in quotes after its bold name: **Old Harl (innkeeper):** "Not for sale." Pick a player on the left for a private note.'
-      : 'How to play: type what you do and what you say, like at a table. Actions plain, speech in quotes: I shake my head. "Not a chance." Table is always your character in the scene; pick DM for out-of-character questions (rules, the world), or a player for a private word.';
+      ? 'You are the DM. Narrate to the table in plain prose; put a creature\'s speech in quotes after its bold name: **Old Harl (innkeeper):** "Not for sale." For a private word with a player, open Chats on the right.'
+      : 'How to play: type what you do and what you say, like at a table. Actions plain, speech in quotes: I shake my head. "Not a chance." Everything here is your character in the scene and everyone hears it. For a private word with the DM (rules, the world, a recap) or with a player, open Chats on the right.';
     addNotice(feed, text, "howto");
   }
 
@@ -731,7 +728,7 @@
     const row = el("div", "pcomposer");
     panel.composer = el("textarea");
     panel.composer.rows = 1;
-    panel.composer.placeholder = "Note to " + spec.name + "…";
+    panel.composer.placeholder = spec.role === "dm" ? "Private note to the DM (out of character)…" : "Private word with " + spec.name + "…";
     panel.composer.addEventListener("keydown", (e) => {
       if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); sendPanel(panel); }
     });
@@ -862,7 +859,6 @@
     for (const line of snap.lines || []) onLine(line, true);
     settleFeed(S.feed, true);
     for (const p of S.panels.values()) settleFeed(p.feed, true);
-    buildToSelector();
     buildTabs();
     loadWorld();
     markVisibleRead();
@@ -976,7 +972,6 @@
       $("#cost").textContent = "$0.00";
       S.activeSheet = null;
       S.world = "";
-      S.to = "table";
       updateUnreadTotals();
     }
     $("#topbar-title").textContent = slug;
@@ -998,71 +993,14 @@
     ta.style.height = Math.min(ta.scrollHeight, max) + "px";
   }
 
-  /** Resolve a leading "@dm" / "@name" to an addressable seat id, the way the engine does. */
-  function mentionedSeat(text) {
-    const m = /^\s*@([a-z0-9][a-z0-9-]*)\b/i.exec(text);
-    if (!m) return null;
-    const n = m[1].toLowerCase();
-    if (n === "dm" || n === "gm") return S.roster.some((r) => r.id === "dm" && r.controller === "agent") ? "dm" : null;
-    for (const r of agentSeats()) {
-      if (r.id.toLowerCase() === n || r.name.toLowerCase() === n || r.name.toLowerCase().split(/\s+/)[0] === n) return r.id;
-    }
-    return null;
-  }
-
-  function toOptions() {
-    return [{ id: "table", name: "Table" }].concat(agentSeats().map((r) => ({ id: r.id, name: r.role === "dm" ? "DM" : r.name })));
-  }
-
-  function setTo(id, fromMention) {
-    const opts = toOptions();
-    if (!opts.some((o) => o.id === id)) id = "table";
-    S.to = id;
-    S.toFromMention = Boolean(fromMention);
-    for (const c of document.querySelectorAll("#to-select .tochip")) c.classList.toggle("on", c.dataset.id === id);
-    const sel = $("#to-select select");
-    if (sel) sel.value = id;
-    const name = (opts.find((o) => o.id === id) || opts[0]).name;
-    composer.placeholder = id === "table" ? "Say something to the table…" : "Private note to " + name + "…";
-    composer.style.setProperty("--seat", id === "table" ? "var(--accent)" : seatColor(id));
-  }
-
-  /** The "To" selector: segmented chips when there are few seats, a dropdown otherwise. */
-  function buildToSelector() {
-    const root = $("#to-select");
-    root.innerHTML = "";
-    const opts = toOptions();
-    if (opts.length <= 5) {
-      for (const o of opts) {
-        const chip = el("button", "tochip", o.name);
-        chip.type = "button";
-        chip.dataset.id = o.id;
-        chip.style.setProperty("--seat", o.id === "table" ? "var(--accent)" : seatColor(o.id));
-        chip.addEventListener("click", () => { setTo(o.id); composer.focus(); });
-        root.appendChild(chip);
-      }
-    } else {
-      const sel = el("select");
-      sel.setAttribute("aria-label", "Who hears this");
-      for (const o of opts) sel.appendChild(new Option(o.id === "table" ? "To: Table" : "To: " + o.name, o.id));
-      sel.addEventListener("change", () => { setTo(sel.value); composer.focus(); });
-      root.appendChild(sel);
-    }
-    setTo(S.to || "table");
-  }
-
+  /** The main composer always speaks to the whole table; private notes go through a seat's panel in Chats. */
   function send() {
     const text = composer.value.trim();
     if (!text) return;
-    // A leading @mention is the engine's job (it only parses it when `to` is absent); otherwise the selector decides.
-    const mention = mentionedSeat(text);
-    const cmd = { type: "say", text };
-    if (!mention && S.to && S.to !== "table") cmd.to = S.to;
     // The engine echoes the human's line back as a `line` event, so nothing is rendered locally.
-    if (!sendCommand(cmd)) return;
+    if (!sendCommand({ type: "say", text })) return;
     composer.value = "";
     autoGrow(composer, 200);
-    if (S.toFromMention) setTo("table");
   }
   $("#btn-send").addEventListener("click", send);
   $("#btn-stop").addEventListener("click", () => {
@@ -1071,12 +1009,7 @@
   composer.addEventListener("keydown", (e) => {
     if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); send(); }
   });
-  composer.addEventListener("input", () => {
-    autoGrow(composer, 200);
-    const mention = mentionedSeat(composer.value);
-    if (mention && mention !== S.to) setTo(mention, true);
-    else if (!mention && S.toFromMention) setTo("table");
-  });
+  composer.addEventListener("input", () => autoGrow(composer, 200));
   document.addEventListener("keydown", (e) => {
     if (!document.body.classList.contains("on-table")) return;
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {

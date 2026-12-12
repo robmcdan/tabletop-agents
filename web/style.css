@@ -282,16 +282,7 @@ button.rlabel:hover { text-decoration: underline; }
   display: flex; flex-direction: column; gap: 5px;
 }
 .composer-row { display: flex; gap: 8px; align-items: flex-end; }
-.to-select { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; align-self: center; max-width: 38%; }
-.tochip {
-  font: inherit; font-size: 12px; cursor: pointer;
-  padding: 3px 10px; border-radius: 12px;
-  border: 1px solid var(--border-strong); background: transparent; color: var(--text-muted);
-}
-.tochip:hover { color: var(--text); }
-.tochip.on { background: color-mix(in srgb, var(--seat, var(--accent)) 16%, transparent); border-color: var(--seat, var(--accent)); color: var(--seat, var(--accent)); }
-.to-select select { font-size: 12.5px; padding: 6px 8px; border-radius: 8px; max-width: 200px; }
-.composer-row textarea:focus { border-color: var(--seat, var(--accent)); }
+
 .composer-row textarea { flex: 1; min-height: 38px; max-height: 200px; resize: none; border-radius: 10px; padding: 9px 12px; line-height: 1.4; }
 .composer-hint { font-size: 11.5px; color: var(--text-dim); }
 .composer-hint code { font-size: 11px; }
@@ -474,10 +465,6 @@ body.sidebar-rail .rail { display: flex; }
   #btn-sidebar-close { display: inline-flex; }
   .chat { padding: 8px 12px 16px; }
   .row { grid-template-columns: 7.5rem minmax(0, 1fr); gap: 0 10px; }
-  .to-select { max-width: 100%; }
-  .composer-row { flex-wrap: wrap; }
-  .composer-row textarea { flex-basis: 100%; order: 1; }
-  .composer-row .btn { order: 2; }
   .stage-head, .composer { padding-left: 12px; padding-right: 12px; }
   .topbar-title { display: none; }
 }
