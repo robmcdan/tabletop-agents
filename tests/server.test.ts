@@ -97,7 +97,7 @@ describe("http", () => {
 });
 
 describe("websocket", () => {
-  it("sends ready, then message and turn_end after a say", async () => {
+  it("sends ready, then lines and turn_end after a say", async () => {
     const ws = new WebSocket(server.url.replace(/^http/, "ws") + "ws?campaign=mock");
     const events: GameEvent[] = [];
     const waitFor = (pred: (e: GameEvent) => boolean, timeoutMs = 10_000): Promise<GameEvent> =>
@@ -127,23 +127,89 @@ describe("websocket", () => {
     const ids = ready.snapshot.roster.map((r) => r.id);
     expect(ids).toEqual(expect.arrayContaining(["coordinator", "dm", "steve", "mara", "thorn", "human"]));
     expect(ready.snapshot.sheets.length).toBeGreaterThan(0);
+    // Seeded history so a reload shows a conversation.
+    expect(ready.snapshot.lines.length).toBeGreaterThanOrEqual(8);
+    expect(ready.snapshot.lines[0]).toMatchObject({ speaker: "table", private: false });
+    expect(ready.snapshot.lines.some((l) => l.speaker === "dm")).toBe(true);
+    expect(ready.snapshot.lines.some((l) => l.speaker === "human")).toBe(true);
+    // An NPC the DM voices: still the DM's seat, flagged so the table labels it "NPC (name)".
+    expect(ready.snapshot.lines.some((l) => l.speaker === "dm" && l.npc === true && l.speakerName !== "Dungeon Master")).toBe(true);
+    expect(ready.snapshot.lines.every((l) => typeof l.speakerName === "string" && typeof l.ts === "number")).toBe(true);
 
     ws.send("this is not json");
     const err = await waitFor((e) => e.type === "error");
     expect(err.type).toBe("error");
 
+    // A public say: the human's own line comes back from the engine, then the coordinator streams and the script is split into lines.
     ws.send(JSON.stringify({ type: "say", text: "I look around the bridge." }));
-    const msg = await waitFor((e) => e.type === "message" && e.from === "dm" && e.kind === "text");
-    expect(msg.type).toBe("message");
+    const mine = await waitFor((e) => e.type === "line" && e.line.speaker === "human");
+    if (mine.type === "line") expect(mine.line).toMatchObject({ text: "I look around the bridge.", private: false });
+    const dmLine = await waitFor((e) => e.type === "line" && e.line.speaker === "dm" && !e.line.private);
+    expect(dmLine.type).toBe("line");
     const end = await waitFor((e) => e.type === "turn_end");
     expect(end.type).toBe("turn_end");
     if (end.type === "turn_end") expect(end.costUsd).toBeGreaterThan(0);
-    expect(events.some((e) => e.type === "stream")).toBe(true);
+    const turnLines = events.filter((e): e is Extract<GameEvent, { type: "line" }> => e.type === "line").map((e) => e.line);
+    const order = turnLines.map((l) => l.speaker);
+    expect(order).toEqual(["human", "table", "dm", "steve", "mara", "thorn"]);
+    expect(turnLines.every((l) => !l.private)).toBe(true);
+    expect(events.some((e) => e.type === "stream" && e.from === "coordinator")).toBe(true);
+    expect(events.some((e) => e.type === "message" && e.from === "dm")).toBe(true);
+    expect(events.some((e) => e.type === "status" && e.from === "dm" && e.state === "tool")).toBe(true);
     expect(events.some((e) => e.type === "sheet")).toBe(true);
+    expect(events.some((e) => e.type === "state")).toBe(true);
 
+    // A reload replays the turn's lines in the snapshot.
+    const readyCount = events.filter((e) => e.type === "ready").length;
     ws.send(JSON.stringify({ type: "refresh" }));
-    const again = await waitFor((e) => e.type === "ready" && e !== ready);
+    const again = await waitFor((e) => e.type === "ready" && events.filter((x) => x.type === "ready").length > readyCount);
     expect(again.type).toBe("ready");
+    const latest = events.filter((e): e is Extract<GameEvent, { type: "ready" }> => e.type === "ready").pop()!;
+    expect(latest.snapshot.lines.length).toBe(ready.snapshot.lines.length + 6);
+    ws.close();
+  }, 20_000);
+
+  it("a say with `to` yields a private line each way and nothing on the table", async () => {
+    const ws = new WebSocket(server.url.replace(/^http/, "ws") + "ws?campaign=mock-private");
+    const events: GameEvent[] = [];
+    ws.addEventListener("message", (e) => events.push(JSON.parse(String(e.data)) as GameEvent));
+    const waitFor = (pred: (e: GameEvent) => boolean, timeoutMs = 10_000): Promise<GameEvent> =>
+      new Promise((resolve, reject) => {
+        const existing = events.find(pred);
+        if (existing) return resolve(existing);
+        const timer = setTimeout(() => reject(new Error("timeout waiting for event")), timeoutMs);
+        const onMsg = (e: MessageEvent) => {
+          const ev = JSON.parse(String(e.data)) as GameEvent;
+          if (pred(ev)) {
+            clearTimeout(timer);
+            ws.removeEventListener("message", onMsg);
+            resolve(ev);
+          }
+        };
+        ws.addEventListener("message", onMsg);
+      });
+    await new Promise<void>((resolve, reject) => {
+      ws.addEventListener("open", () => resolve());
+      ws.addEventListener("error", () => reject(new Error("ws error")));
+    });
+    await waitFor((e) => e.type === "ready");
+
+    ws.send(JSON.stringify({ type: "say", text: "Do you trust Steve?", to: "mara" }));
+    await waitFor((e) => e.type === "turn_end");
+    const lines = events.filter((e): e is Extract<GameEvent, { type: "line" }> => e.type === "line").map((e) => e.line);
+    expect(lines.length).toBe(2);
+    expect(lines[0]).toMatchObject({ speaker: "human", private: true, to: "mara", text: "Do you trust Steve?" });
+    expect(lines[1]).toMatchObject({ speaker: "mara", speakerName: "Mara", private: true, to: "human" });
+    expect(events.some((e) => e.type === "status" && e.from === "mara" && e.state === "thinking")).toBe(true);
+
+    // An inline @dm prefix is a private note too, with the prefix stripped.
+    events.length = 0;
+    ws.send(JSON.stringify({ type: "say", text: "@dm what do I know about the lantern?" }));
+    await waitFor((e) => e.type === "turn_end");
+    const noteLines = events.filter((e): e is Extract<GameEvent, { type: "line" }> => e.type === "line").map((e) => e.line);
+    expect(noteLines.map((l) => l.speaker)).toEqual(["human", "dm"]);
+    expect(noteLines[0]).toMatchObject({ private: true, to: "dm", text: "what do I know about the lantern?" });
+    expect(noteLines[1]).toMatchObject({ private: true, to: "human" });
     ws.close();
   }, 20_000);
 });

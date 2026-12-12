@@ -61,6 +61,8 @@ campaigns/<slug>/
                        agentIds (dm and per character), coordinatorSessionId
   world.md             shared setting knowledge every seat may read
   characters/<id>.json CharacterSheet (src/rules/schema.ts)
+  characters/<id>.soul.md the character bible: who they are, how they talk and act,
+                       what they think of the others; the player agent's primary identity
   journals/<id>.md     the character's own private memory, appended by its agent
   dm/notes.md          DM prep and running notes (DM only)
   dm/secrets.md        hidden plot facts (DM only)
@@ -84,6 +86,7 @@ Tool names as seen by agents are `mcp__dnd__<name>`.
 | `set_conditions` | owner, dm | add/remove conditions, exhaustion |
 | `rest` | owner, dm | short or long rest for one or all characters |
 | `read_journal` / `append_journal` | owner | private character memory |
+| `read_soul` / `write_soul` / `append_soul` | owner (read, append), dm, scribe (write) | the character bible (soul.md); the core is written once and stays stable, change is appended under "Since then" |
 | `read_log` | all | last N lines of the session transcript |
 | `get_state` / `update_state` | dm, coordinator | scene, location, time, initiative, round |
 | `roll_initiative` | dm | rolls for listed combatants, sorts, stores in state |
@@ -111,8 +114,20 @@ tail as additional context so a freshly spawned seat never starts blank.
 ```ts
 type Seat = "coordinator" | "dm" | "human" | string; // string = character id
 
+// One utterance of gameplay, split out of the coordinator's script by
+// src/engine/script.ts. The browser renders these as the table chat.
+interface TableLine {
+  speaker: Seat;        // "dm" | "table" | "human" | <character id>
+  speakerName: string;
+  text: string;         // markdown
+  ts: number;
+  private: boolean;     // a note between the human and one seat
+  to?: Seat;
+}
+
 type GameEvent =
   | { type: "ready"; snapshot: Snapshot }
+  | { type: "line"; line: TableLine }
   | { type: "message"; from: Seat; text: string; ts: number; kind: "text" | "tool" | "system" }
   | { type: "stream"; from: Seat; delta: string }
   | { type: "status"; from: Seat; state: "idle" | "thinking" | "tool"; detail?: string }
@@ -127,7 +142,12 @@ interface Snapshot {
   roster: { id: Seat; name: string; role: "coordinator" | "dm" | "player"; controller: "agent" | "human" }[];
   sheets: CharacterSheet[];
   log: { from: Seat; text: string; ts: number }[];
+  lines: TableLine[];   // gameplay feed rebuilt from the transcript
 }
+
+`message` events carry a seat's raw output (what a subagent said to the
+coordinator). They are for watching an agent work, not for gameplay; the
+`line` events are the game.
 ```
 
 Browser -> server:

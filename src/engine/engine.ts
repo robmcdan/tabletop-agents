@@ -24,26 +24,27 @@ import { chargenTools } from "../tools/chargen.js";
 import { buildCoordinatorPrompt, buildDmPrompt, buildPlayerPrompt, buildScribePrompt, buildWorldbuilderPrompt } from "../agents/prompts/index.js";
 import type { CharacterSheet } from "../rules/schema.js";
 import type { CampaignState } from "../campaign/types.js";
-import type { GameEngine, GameEvent, RosterEntry, Seat, Snapshot, ClientCommand, LogLine } from "./types.js";
+import type { GameEngine, GameEvent, RosterEntry, Seat, Snapshot, ClientCommand, LogLine, TableLine } from "./types.js";
+import { parseScript } from "./script.js";
 
 const SRD_TOOLS = ["mcp__dnd__srd_search", "mcp__dnd__srd_get", "mcp__dnd__srd_rule", "mcp__dnd__srd_class_spells"];
 const PLAYER_TOOLS = [
   "mcp__dnd__roll_dice", "mcp__dnd__get_character", "mcp__dnd__update_character", "mcp__dnd__adjust_hp",
   "mcp__dnd__spend_resource", "mcp__dnd__set_conditions", "mcp__dnd__rest", "mcp__dnd__read_journal",
-  "mcp__dnd__append_journal", "mcp__dnd__read_log", ...SRD_TOOLS,
+  "mcp__dnd__append_journal", "mcp__dnd__read_log", "mcp__dnd__read_soul", "mcp__dnd__append_soul", ...SRD_TOOLS,
 ];
 const DM_AGENT_TOOLS = [
   "mcp__dnd__roll_dice", "mcp__dnd__get_character", "mcp__dnd__update_character", "mcp__dnd__adjust_hp",
   "mcp__dnd__spend_resource", "mcp__dnd__set_conditions", "mcp__dnd__rest", "mcp__dnd__read_log",
   "mcp__dnd__get_state", "mcp__dnd__update_state", "mcp__dnd__roll_initiative", "mcp__dnd__read_dm_notes",
   "mcp__dnd__write_dm_notes", "mcp__dnd__level_up", "mcp__dnd__generate_character", "mcp__dnd__generate_npc",
-  "mcp__dnd__read_world", "mcp__dnd__write_world", ...SRD_TOOLS,
+  "mcp__dnd__read_world", "mcp__dnd__write_world", "mcp__dnd__read_soul", ...SRD_TOOLS,
 ];
 const WORLDBUILDER_TOOLS = [
   "mcp__dnd__read_world", "mcp__dnd__write_world", "mcp__dnd__read_dm_notes", "mcp__dnd__write_dm_notes",
   "mcp__dnd__generate_npc", "mcp__dnd__get_character", ...SRD_TOOLS,
 ];
-const SCRIBE_TOOLS = ["mcp__dnd__get_character", "mcp__dnd__update_character", "mcp__dnd__generate_character", "mcp__dnd__read_world", ...SRD_TOOLS];
+const SCRIBE_TOOLS = ["mcp__dnd__get_character", "mcp__dnd__update_character", "mcp__dnd__generate_character", "mcp__dnd__read_world", "mcp__dnd__read_soul", "mcp__dnd__write_soul", ...SRD_TOOLS];
 const COORDINATOR_TOOLS = [
   "mcp__dnd__get_state", "mcp__dnd__update_state", "mcp__dnd__read_log", "mcp__dnd__get_character",
   "mcp__dnd__generate_character", "mcp__dnd__read_world", ...SRD_TOOLS,
@@ -101,6 +102,7 @@ export async function createEngine(slug: string, opts: EngineOptions = {}): Prom
   let sheets: CharacterSheet[] = await store.listCharacters();
   let state: CampaignState = await store.getState();
   const recentLog: LogLine[] = await store.readLog(200);
+  const lines: TableLine[] = [];
 
   const humanSeat: Seat = campaign.mode === "human-dm" ? "dm" : (campaign.humanCharacterId ?? "human");
 
@@ -111,6 +113,38 @@ export async function createEngine(slug: string, opts: EngineOptions = {}): Prom
     r.push({ id: "worldbuilder", name: "Worldbuilder", role: "helper", controller: "agent" });
     r.push({ id: "scribe", name: "Scribe", role: "helper", controller: "agent" });
     return r;
+  }
+
+  function humanLineFromLog(l: LogLine): TableLine {
+    const m = /^\[to: ([^\]]+)\]\s*/.exec(l.text);
+    const targets = m ? m[1].split(",").map((t) => t.trim()).filter((t) => t && t !== "table") : [];
+    return {
+      speaker: humanSeat, speakerName: humanName(), text: m ? l.text.slice(m[0].length) : l.text, ts: l.ts,
+      private: targets.length > 0, to: targets[0],
+    };
+  }
+  function resolveSeat(name: string): Seat | undefined {
+    const n = name.toLowerCase();
+    if (n === "dm" || n === "gm") return "dm";
+    if (n === "table" || n === "all") return "table";
+    for (const r of roster()) {
+      if (r.role !== "player" || r.id === humanSeat) continue;
+      const first = r.name.toLowerCase().split(/\s+/)[0];
+      if (r.id === n || r.name.toLowerCase() === n || first === n) return r.id;
+    }
+    return undefined;
+  }
+  function humanName(): string {
+    return humanSeat === "dm" ? "DM" : (sheets.find((s) => s.id === humanSeat)?.name ?? "You");
+  }
+  function pushLines(ls: TableLine[]) {
+    for (const l of ls) { lines.push(l); emit({ type: "line", line: l }); }
+    if (lines.length > 500) lines.splice(0, lines.length - 500);
+  }
+  // Rebuild the gameplay feed from the transcript so a reload shows history.
+  for (const l of recentLog) {
+    if (l.from === "coordinator") lines.push(...parseScript(l.text, roster(), l.ts, humanSeat));
+    else lines.push(humanLineFromLog(l));
   }
 
   function publicSheets(): Record<string, string> {
@@ -169,7 +203,8 @@ export async function createEngine(slug: string, opts: EngineOptions = {}): Prom
         description: `${sheet.name}, a player character (${sheet.species} ${sheet.classes.map((c) => c.class).join("/")}). Played in character.`,
         prompt: buildPlayerPrompt({
           campaign, sheet, sheetMarkdown: renderSheet(sheet, d), roster: r, partyPublic: sheetsPublic,
-          journal: await store.readJournal(sheet.id), humanCharacterId: campaign.humanCharacterId, mode: campaign.mode,
+          journal: await store.readJournal(sheet.id), soul: await store.readSoul(sheet.id),
+          humanCharacterId: campaign.humanCharacterId, mode: campaign.mode,
         }),
         tools: PLAYER_TOOLS,
         model: sheet.model ?? campaign.models.player,
@@ -230,6 +265,8 @@ export async function createEngine(slug: string, opts: EngineOptions = {}): Prom
     const tail = (await store.readLog(60)).map((l) => `${l.from}: ${l.text}`).join("\n");
     const parts: string[] = [];
     if (sheet) {
+      const soul = await store.readSoul(sheet.id);
+      if (soul.trim()) parts.push(`## Your soul file (who you are)\n${soul}`);
       parts.push(`## Your current sheet\n${renderSheet(sheet, derive(sheet))}`);
       parts.push(`## Your journal\n${await store.readJournal(sheet.id)}`);
     }
@@ -298,6 +335,7 @@ export async function createEngine(slug: string, opts: EngineOptions = {}): Prom
             if (from === "coordinator") {
               await store.appendLog({ from, text: block.text, ts });
               recentLog.push({ from, text: block.text, ts });
+              pushLines(parseScript(block.text, roster(), ts, humanSeat));
             }
           } else if (block.type === "tool_use") {
             const name = block.name.replace(/^mcp__dnd__/, "");
@@ -370,10 +408,13 @@ export async function createEngine(slug: string, opts: EngineOptions = {}): Prom
     }
   }
 
+  const soulPresent = new Set<string>();
+  for (const s of sheets) if ((await store.readSoul(s.id)).trim()) soulPresent.add(s.id);
+
   function kickoffText(): string | null {
     const fresh = recentLog.length === 0 && Object.keys(state.agentIds ?? {}).length === 0;
     if (!fresh) return null;
-    const needScribe = sheets.filter((s) => !s.personality.backstory).map((s) => s.name);
+    const needScribe = sheets.filter((s) => !s.personality.backstory || !soulPresent.has(s.id)).map((s) => s.name);
     const needWorld = !campaign.worldReady;
     return [
       "[to: table]",
@@ -384,7 +425,7 @@ export async function createEngine(slug: string, opts: EngineOptions = {}): Prom
           : "The campaign has not been built yet and the human gave no idea for it. Spawn the worldbuilder first (wait for it) and let it invent one. Post its pitch to the table.")
         : "The world and DM notes are already written.",
       needScribe.length
-        ? `These characters have mechanical sheets but no written personality yet: ${needScribe.join(", ")}. Spawn the scribe for each one (in parallel) before anything else, then post each character's introduction to the table.`
+        ? `These characters have mechanical sheets but no written personality or soul file yet: ${needScribe.join(", ")}. Spawn the scribe for each one (in parallel), giving it the character id, the sheet, the names of the other party members, and any wishes the human gave; then post each character's introduction to the table.`
         : "",
       campaign.mode === "agent-dm"
         ? "Then spawn the DM and have it open the first scene. Stop after the DM's opening when the human player should act."
@@ -410,7 +451,23 @@ export async function createEngine(slug: string, opts: EngineOptions = {}): Prom
       running = null;
     },
     send(cmd: Extract<ClientCommand, { type: "say" }>) {
-      const to = Array.isArray(cmd.to) ? cmd.to : cmd.to ? [cmd.to] : [];
+      let to = Array.isArray(cmd.to) ? cmd.to : cmd.to ? [cmd.to] : [];
+      let body = cmd.text;
+      // A leading "@dm" or "@name" in the text addresses that seat privately.
+      if (to.length === 0) {
+        const mentioned: Seat[] = [];
+        let rest = body;
+        for (;;) {
+          const m = /^\s*@([a-z0-9][a-z0-9-]*)\b[:,]?\s*/i.exec(rest);
+          if (!m) break;
+          const id = resolveSeat(m[1]);
+          if (!id) break;
+          mentioned.push(id);
+          rest = rest.slice(m[0].length);
+        }
+        if (mentioned.length) { to = mentioned; body = rest.trim() || body; }
+      }
+      cmd = { ...cmd, text: body };
       const header = to.length && !(to.length === 1 && to[0] === "table") ? `[to: ${to.join(", ")}]` : "[to: table]";
       const ts = Date.now();
       const label = humanSeat === "dm" ? "DM (human)" : (sheets.find((s) => s.id === humanSeat)?.name ?? "Human");
@@ -418,6 +475,8 @@ export async function createEngine(slug: string, opts: EngineOptions = {}): Prom
       emit({ type: "message", from: "human", text: cmd.text, ts, kind: "text" });
       void store.appendLog({ from: label, text: to.length ? `${header} ${cmd.text}` : cmd.text, ts });
       recentLog.push({ from: "human", text: cmd.text, ts });
+      const targets = to.filter((t) => t !== "table");
+      pushLines([{ speaker: humanSeat, speakerName: humanName(), text: cmd.text, ts, private: targets.length > 0, to: targets[0] }]);
       inbox.push({ type: "user", message: { role: "user", content: text }, parent_tool_use_id: null });
       emit({ type: "status", from: "coordinator", state: "thinking" });
     },
@@ -425,7 +484,7 @@ export async function createEngine(slug: string, opts: EngineOptions = {}): Prom
       await q?.interrupt();
     },
     snapshot(): Snapshot {
-      return { campaign, state, roster: roster(), sheets: sheets.map(withDerived), log: recentLog.slice(-200) };
+      return { campaign, state, roster: roster(), sheets: sheets.map(withDerived), log: recentLog.slice(-200), lines: lines.slice(-500) };
     },
     subscribe(listener) {
       listeners.add(listener);

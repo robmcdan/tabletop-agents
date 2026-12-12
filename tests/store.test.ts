@@ -161,3 +161,20 @@ describe("dm notes, world, import", () => {
     expect(await store.readDmNotes("secrets")).toBe("S\n");
   });
 });
+
+import { describe as describe2, it as it2, expect as expect2 } from "vitest";
+import { createCampaign as cc2, loadCampaign as lc2 } from "../src/campaign/store.js";
+import { mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+
+describe2("soul files", () => {
+  it2("round-trips a soul file next to the sheet", async () => {
+    const root = mkdtempSync(join(tmpdir(), "dnd-soul-"));
+    const c = await cc2({ name: "Souls", mode: "human-dm" }, root);
+    const store = await lc2(c.slug, root);
+    expect2(await store.readSoul("nobody")).toBe("");
+    await store.writeSoul("nobody", "# Nobody\n\n## Who I am\nA test.\n\n\n");
+    expect2(await store.readSoul("nobody")).toBe("# Nobody\n\n## Who I am\nA test.\n");
+  });
+});

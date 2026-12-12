@@ -23,10 +23,32 @@ export interface Snapshot {
   roster: RosterEntry[];
   sheets: CharacterSheet[];
   log: LogLine[];
+  /** Gameplay feed rebuilt from the transcript, most recent last */
+  lines: TableLine[];
+}
+
+/**
+ * One utterance at the table, split out of the coordinator's script (or the
+ * human's own input). This is the gameplay feed the browser renders as a chat.
+ * `private` lines are notes between the human and one seat and belong in that
+ * seat's private chat, not the table.
+ */
+export interface TableLine {
+  /** "dm" | "table" | "human" | <character id> */
+  speaker: Seat;
+  speakerName: string;
+  text: string;
+  ts: number;
+  private: boolean;
+  /** For private lines: the seat on the other side of the note */
+  to?: Seat;
+  /** True when the DM is speaking as a non-player character; speakerName is the NPC's name */
+  npc?: boolean;
 }
 
 export type GameEvent =
   | { type: "ready"; snapshot: Snapshot }
+  | { type: "line"; line: TableLine }
   | { type: "message"; from: Seat; text: string; ts: number; kind: "text" | "tool" | "system" }
   | { type: "stream"; from: Seat; delta: string }
   | { type: "status"; from: Seat; state: "idle" | "thinking" | "tool"; detail?: string }

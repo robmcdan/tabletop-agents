@@ -1,13 +1,15 @@
 /**
  * A fake GameEngine for developing the web UI without spending tokens.
- * Emits a plausible sequence of status / stream / message / sheet / turn_end
- * events on every `send`, with short delays so streaming is visible.
+ * Speaks the same protocol as the real engine: on every `send` the seats
+ * "work" (status + raw message events), the coordinator streams its script,
+ * and the script is emitted as `line` events, one per utterance. A `say`
+ * addressed to one seat yields a private line each way instead.
  */
 import type { CharacterSheet, CharacterSheetInput } from "../rules/schema.js";
 import { parseCharacterSheet } from "../rules/schema.js";
 import { derive } from "../rules/derive.js";
 import type { Campaign, CampaignState } from "../campaign/types.js";
-import type { ClientCommand, GameEngine, GameEvent, LogLine, RosterEntry, Snapshot } from "./types.js";
+import type { ClientCommand, GameEngine, GameEvent, LogLine, RosterEntry, Seat, Snapshot, TableLine } from "./types.js";
 
 export const MOCK_SEAT_IDS = {
   coordinator: "coordinator",
@@ -305,9 +307,63 @@ function chunks(text: string, size = 4): string[] {
   return out;
 }
 
+/** An NPC the DM voices on some beats; emitted as its own `npc` line after the narration. */
+const NPC_LINES: Array<{ name: string; text: string } | null> = [
+  null,
+  { name: "Pell Hadley", text: "A thin voice from under the bridge: \"Don't touch the lantern. Please. They watch it.\"" },
+  { name: "Goblin chief", text: "\"Drop the ledger, little ones, and maybe you walk home.\"" },
+];
+
+const TABLE_NOTICES = [
+  "The party presses on.",
+  "A beat passes while the rain drums on the bridge.",
+  "Combat begins.",
+];
+
+const PRIVATE_REPLIES: Record<string, string[]> = {
+  dm: [
+    "*(privately)* Noted. The lantern is an old smuggler's signal: green glass means the road is watched. Nobody else at the table knows that yet.",
+    "*(privately)* Your Arcana tells you the glow is **faerie fire**, cast recently. Someone in those trees can cast spells.",
+  ],
+  steve: [
+    "*(whispering)* Friend, if this goes sideways, the ledger's in my left boot. Don't tell Mara.",
+    "*(whispering)* I saw you pocket that chalk. Not judging. Just saying I noticed.",
+  ],
+  mara: [
+    "*(quietly)* I will keep an eye on Steve. He means well, but he does not always think. Thank you for telling me.",
+    "*(quietly)* If you are hurt, say so. I would rather spend a slot than a friend.",
+  ],
+  thorn: [
+    "\"Understood.\" *A short nod.* \"I'll watch the north side.\"",
+    "\"Ashford was a trap too. Same green light. Keep that between us.\"",
+  ],
+};
+
+const SEED_LINES: Array<Omit<TableLine, "ts">> = [
+  { speaker: "table", speakerName: "Table", text: "Session 1 begins. The party is on the road east of Bramblewick.", private: false },
+  {
+    speaker: "dm",
+    speakerName: "Dungeon Master",
+    text: "You left Bramblewick at first light with **Mayor Hadley**'s bounty notice folded in Mara's pack and the rain already starting. The east road runs straight for two miles, then dips toward the Thornwood. Nobody has passed you going the other way.\n\nWhat do you do?",
+    private: false,
+  },
+  { speaker: "dm", speakerName: "Orla Hadley", npc: true, text: "\"Three caravans, and not so much as a wheel found. Bring me a reason, and the two hundred gold is yours.\" *She does not sound hopeful.*", private: false },
+  { speaker: "steve", speakerName: "Steve", text: "I walk point, friend. Anything shiny on the road is *evidence* and therefore mine.", private: false },
+  { speaker: "mara", speakerName: "Mara", text: "I keep my shield on my arm and my eyes on the ditches. \"Three caravans do not just vanish.\"", private: false },
+  { speaker: "thorn", speakerName: "Thorn", text: "I take the rear and watch the tree line. \"Spread out. Ten paces.\"", private: false },
+  { speaker: "human", speakerName: "You", text: "I keep my spellbook dry under my cloak and look for any sign of the caravans' tracks.", private: false },
+  {
+    speaker: "dm",
+    speakerName: "Dungeon Master",
+    text: "The tracks are there, cut deep by heavy wagons, until the road reaches a stone bridge. There they simply stop.",
+    private: false,
+  },
+];
+
 export function createMockEngine(slug: string): GameEngine {
   const campaign = mockCampaign(slug);
   const sheets = mockSheets();
+  const humanSeat: Seat = campaign.humanCharacterId ?? "human";
   const state: CampaignState = {
     sessionNumber: 1,
     scene: "The bridge on the Thornwood road",
@@ -330,11 +386,17 @@ export function createMockEngine(slug: string): GameEngine {
   const log: LogLine[] = [
     { from: "coordinator", text: "Session 1 begins. The party is on the road east of Bramblewick.", ts: Date.now() - 60_000 },
   ];
+  const seedStart = Date.now() - 60_000;
+  const lines: TableLine[] = SEED_LINES.map((l, i) => ({ ...l, ts: seedStart + i * 7_000 }));
   const listeners = new Set<(e: GameEvent) => void>();
   let turn = 0;
+  let privateTurn = 0;
   let running = false;
   let aborted = false;
   let started = false;
+
+  const seatName = (id: Seat): string => roster.find((r) => r.id === id)?.name ?? id;
+  const humanName = (): string => sheets.find((s) => s.id === humanSeat)?.name ?? "You";
 
   /** Like the real engine, sheets sent to the browser carry a `derived` block. */
   const withDerived = (s: CharacterSheet): CharacterSheet => {
@@ -348,6 +410,10 @@ export function createMockEngine(slug: string): GameEngine {
   const emit = (e: GameEvent): void => {
     // The transcript holds spoken lines only; tool and system chatter is not replayed on reconnect.
     if (e.type === "message" && e.kind === "text") log.push({ from: e.from, text: e.text, ts: e.ts });
+    if (e.type === "line") {
+      lines.push(e.line);
+      if (lines.length > 500) lines.splice(0, lines.length - 500);
+    }
     for (const l of listeners) {
       try {
         l(e);
@@ -357,72 +423,140 @@ export function createMockEngine(slug: string): GameEngine {
     }
   };
 
-  const say = async (from: string, text: string): Promise<void> => {
+  const line = (speaker: Seat, text: string, priv = false, to?: Seat): void => {
+    const name = speaker === "table" ? "Table" : speaker === humanSeat ? humanName() : seatName(speaker);
+    emit({ type: "line", line: { speaker, speakerName: name, text, ts: Date.now(), private: priv, to } });
+  };
+  const npcLine = (name: string, text: string): void => {
+    emit({ type: "line", line: { speaker: "dm", speakerName: name, npc: true, text, ts: Date.now(), private: false } });
+  };
+
+  /** A seat answers the coordinator: status, a short pause, then its raw output as a `message`. */
+  const work = async (from: Seat, text: string, kind: "text" | "tool" = "text"): Promise<void> => {
     emit({ type: "status", from, state: "thinking" });
-    await delay(150 + Math.floor(Math.random() * 150));
+    await delay(120 + Math.floor(Math.random() * 120));
     if (aborted) return;
+    emit({ type: "message", from, text, ts: Date.now(), kind });
+    emit({ type: "status", from, state: "idle" });
+  };
+
+  /** The coordinator writes its script: stream deltas, then the full text as a `message`. */
+  const writeScript = async (text: string): Promise<void> => {
+    emit({ type: "status", from: "coordinator", state: "thinking", detail: "writing the script" });
     for (const c of chunks(text)) {
       if (aborted) return;
-      emit({ type: "stream", from, delta: c });
-      await delay(40 + Math.floor(Math.random() * 40));
+      emit({ type: "stream", from: "coordinator", delta: c });
+      await delay(25 + Math.floor(Math.random() * 30));
     }
-    emit({ type: "message", from, text, ts: Date.now(), kind: "text" });
-    emit({ type: "status", from, state: "idle" });
+    emit({ type: "message", from: "coordinator", text, ts: Date.now(), kind: "text" });
+  };
+
+  /** Resolve a target the browser or an `@name` prefix named to a seat id. */
+  const resolveSeat = (name: string): Seat | undefined => {
+    const n = name.trim().toLowerCase();
+    if (!n || n === "table" || n === "coordinator" || n === "all") return undefined;
+    if (n === "dm" || n === "gm") return "dm";
+    for (const r of roster) {
+      if (r.role !== "player" || r.id === humanSeat) continue;
+      if (r.id.toLowerCase() === n || r.name.toLowerCase() === n || r.name.toLowerCase().split(/\s+/)[0] === n) return r.id;
+    }
+    return undefined;
   };
 
   const runTurn = async (cmd: Extract<ClientCommand, { type: "say" }>): Promise<void> => {
     running = true;
     aborted = false;
-    const i = turn % DM_NARRATIONS.length;
-    turn++;
     try {
-      const to = Array.isArray(cmd.to) ? cmd.to : cmd.to ? [cmd.to] : [];
-      const privateTo = to.filter((t) => t !== "coordinator" && t !== "table");
+      // Addressing: an explicit `to`, or leading `@dm` / `@name` prefixes like the real coordinator honors.
+      let body = cmd.text.trim();
+      const toRaw = Array.isArray(cmd.to) ? cmd.to : cmd.to ? [cmd.to] : [];
+      let targets = toRaw.map(resolveSeat).filter((t): t is Seat => Boolean(t));
+      if (!toRaw.length) {
+        const mentioned: Seat[] = [];
+        let rest = body;
+        for (;;) {
+          const m = /^\s*@([a-z0-9][a-z0-9-]*)\b[:,]?\s*/i.exec(rest);
+          if (!m) break;
+          const id = resolveSeat(m[1]!);
+          if (!id) break;
+          mentioned.push(id);
+          rest = rest.slice(m[0].length);
+        }
+        if (mentioned.length) {
+          targets = mentioned;
+          body = rest.trim() || body;
+        }
+      }
+      targets = [...new Set(targets)];
 
-      // Coordinator relays.
+      // The human's own words: raw echo for the log, then the line the table renders.
+      const ts = Date.now();
+      emit({ type: "message", from: "human", text: body, ts, kind: "text" });
+      emit({ type: "line", line: { speaker: humanSeat, speakerName: humanName(), text: body, ts, private: targets.length > 0, to: targets[0] } });
       emit({ type: "status", from: "coordinator", state: "thinking", detail: "relaying" });
-      await delay(200);
+      await delay(150);
       if (aborted) return;
-      // Echo the human's line into the log from their own seat (the UI dedupes its local echo).
-      emit({ type: "message", from: "human", text: cmd.text, ts: Date.now(), kind: "text" });
-      if (privateTo.length) {
-        emit({ type: "message", from: "coordinator", text: `(passed privately to ${privateTo.join(", ")})`, ts: Date.now(), kind: "system" });
+
+      if (targets.length) {
+        // A note passed to one or more seats: each answers privately.
+        const i = privateTurn % 2;
+        privateTurn++;
+        emit({ type: "message", from: "coordinator", text: `(passed privately to ${targets.map(seatName).join(", ")})`, ts: Date.now(), kind: "system" });
+        for (const t of targets) {
+          const reply = (PRIVATE_REPLIES[t] ?? PRIVATE_REPLIES.dm)![i]!;
+          await work(t, reply);
+          if (aborted) return;
+          await writeScript(`(privately) **${seatName(t)}:** ${reply}`);
+          if (aborted) return;
+          line(t, reply, true, humanSeat);
+        }
+        return;
       }
 
-      // DM uses a tool, then narrates.
+      const i = turn % DM_NARRATIONS.length;
+      turn++;
+
+      // DM uses a tool, then narrates to the coordinator.
       emit({ type: "status", from: "dm", state: "thinking" });
-      await delay(250);
+      await delay(200);
       if (aborted) return;
       emit({ type: "status", from: "dm", state: "tool", detail: "roll_dice 1d20" });
-      await delay(300);
+      await delay(250);
       if (aborted) return;
       emit({ type: "message", from: "dm", text: `roll_dice(1d20) = ${7 + ((turn * 5) % 13)}`, ts: Date.now(), kind: "tool" });
-      await say("dm", DM_NARRATIONS[i]!);
+      await work("dm", DM_NARRATIONS[i]!);
       if (aborted) return;
-      emit({ type: "message", from: "coordinator", text: `DM: ${DM_NARRATIONS[i]!.split("\n")[0]}`, ts: Date.now(), kind: "text" });
 
-      // Players respond in parallel with staggered starts.
-      const players = privateTo.length
-        ? MOCK_SEAT_IDS.players.filter((p) => privateTo.includes(p))
-        : [...MOCK_SEAT_IDS.players];
+      // Players answer in parallel with staggered starts.
       await Promise.all(
-        players.map(async (p, idx) => {
-          await delay(idx * 120);
-          const line = PLAYER_LINES[p]![i]!;
-          await say(p, line);
-          if (!aborted) {
-            emit({ type: "message", from: "coordinator", text: `${sheets.find((s) => s.id === p)?.name ?? p}: ${line.split("\n")[0]}`, ts: Date.now(), kind: "text" });
-          }
+        MOCK_SEAT_IDS.players.map(async (p, idx) => {
+          await delay(idx * 100);
+          if (aborted) return;
+          await work(p, PLAYER_LINES[p]![i]!);
         }),
       );
       if (aborted) return;
 
       // The scribe files a journal note in the background.
       emit({ type: "status", from: "scribe", state: "tool", detail: "append_journal steve" });
-      await delay(200);
+      await delay(150);
       if (aborted) return;
       emit({ type: "message", from: "scribe", text: `Journal updated for Steve: ${PLAYER_LINES.steve![i]!.slice(0, 40)}...`, ts: Date.now(), kind: "tool" });
       emit({ type: "status", from: "scribe", state: "idle" });
+
+      // The coordinator writes the script, then it is split into lines.
+      const npc = NPC_LINES[i] ?? null;
+      const script = [
+        `**Table:** ${TABLE_NOTICES[i]!}`,
+        `**DM:** ${DM_NARRATIONS[i]!}` + (npc ? `\n\n**${npc.name}:** ${npc.text}` : ""),
+        ...MOCK_SEAT_IDS.players.map((p) => `**${seatName(p)}:** ${PLAYER_LINES[p]![i]!}`),
+      ].join("\n\n");
+      await writeScript(script);
+      if (aborted) return;
+      line("table", TABLE_NOTICES[i]!);
+      line("dm", DM_NARRATIONS[i]!);
+      if (npc) npcLine(npc.name, npc.text);
+      for (const p of MOCK_SEAT_IDS.players) line(p, PLAYER_LINES[p]![i]!);
 
       // A sheet change: HP moves on someone.
       const victim = sheets.find((s) => s.id === (i === 2 ? "thorn" : "steve"))!;
@@ -449,7 +583,7 @@ export function createMockEngine(slug: string): GameEngine {
       emit({ type: "state", state: structuredClone(state) });
     } finally {
       for (const s of ["coordinator", "dm", "scribe", ...MOCK_SEAT_IDS.players]) emit({ type: "status", from: s, state: "idle" });
-      emit({ type: "turn_end", costUsd: 0.0123 * (turn + 1) + (aborted ? 0.004 : 0) });
+      emit({ type: "turn_end", costUsd: 0.0123 * (turn + privateTurn + 1) + (aborted ? 0.004 : 0) });
       running = false;
     }
   };
@@ -478,7 +612,7 @@ export function createMockEngine(slug: string): GameEngine {
       }
     },
     snapshot(): Snapshot {
-      return structuredClone({ campaign, state, roster, sheets: sheets.map(withDerived), log });
+      return structuredClone({ campaign, state, roster, sheets: sheets.map(withDerived), log, lines });
     },
     subscribe(listener) {
       listeners.add(listener);

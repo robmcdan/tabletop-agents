@@ -126,6 +126,7 @@ describe("player prompt", () => {
       sheetMarkdown: "# Steve\nSecrets: Deserted his last post",
       roster,
       partyPublic: sheetsPublic,
+      soul: "# Test Soul\n\n## How I talk\nShort sentences.",
       journal: "Day 1. Met Mara at the Kettle.",
       humanCharacterId: "mara",
       mode: "agent-dm",
@@ -149,6 +150,7 @@ describe("player prompt", () => {
       sheetMarkdown: "# Steve",
       roster: roster.filter((r) => r.id !== "dm"),
       partyPublic: sheetsPublic,
+      soul: "# Test Soul\n\n## How I talk\nShort sentences.",
       journal: "",
       mode: "human-dm",
     });

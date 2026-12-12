@@ -27,7 +27,7 @@ export interface GameToolOptions {
 /** Tools whose character_id must match the calling player agent (DM and coordinator bypass). */
 export const OWNER_TOOLS: string[] = [
   "update_character", "adjust_hp", "spend_resource", "set_conditions", "rest",
-  "read_journal", "append_journal", "death_save", "level_up",
+  "read_journal", "append_journal", "death_save", "level_up", "read_soul", "write_soul", "append_soul",
 ];
 
 /** Tools only the DM (and coordinator) may use. */
@@ -315,6 +315,46 @@ export function gameTools(store: CampaignStore, opts: GameToolOptions = {}): Ret
     { alwaysLoad: true },
   );
 
+  const readSoul = tool(
+    "read_soul",
+    "Read a character's soul file: the character bible that says who they are, how they talk, how they act, what they think of the others, and what they are carrying. A player reads their own; the DM may read any.",
+    { character_id: characterId },
+    guard(async ({ character_id }) => {
+      await store.getCharacter(character_id);
+      const t = await store.readSoul(character_id);
+      return ok(t.trim() || `(${character_id} has no soul file yet)`);
+    }),
+    { alwaysLoad: true },
+  );
+
+  const writeSoul = tool(
+    "write_soul",
+    "Write a character's soul file (full replacement, markdown). The scribe writes it when a character is created. A player may rewrite their own as the character changes, for example to update what they think of the others; keep every section and change only what play has changed.",
+    { character_id: characterId, text: z.string().min(1).describe("The whole soul file (markdown)") },
+    guard(async ({ character_id, text }) => {
+      await store.getCharacter(character_id);
+      await store.writeSoul(character_id, text);
+      return ok(`Soul file saved for ${character_id} (${text.length} characters).`);
+    }),
+    { alwaysLoad: true },
+  );
+
+  const appendSoul = tool(
+    "append_soul",
+    "Append a short dated entry to the 'Since then' section at the end of your character's soul file: how the character has changed, a new want, a changed opinion of someone. The rest of the file stays as it was. Use it when play changes who the character is, not for events (those go in the journal).",
+    { character_id: characterId, text: z.string().min(1).describe("One to three sentences in the character's own words") },
+    guard(async ({ character_id, text }) => {
+      await store.getCharacter(character_id);
+      const state = await store.getState();
+      const when = state.inGameTime ? `Session ${state.sessionNumber}, ${state.inGameTime}` : `Session ${state.sessionNumber}`;
+      const existing = (await store.readSoul(character_id)).replace(/\s+$/, "");
+      const base = existing.includes("## Since then") ? existing : `${existing}\n\n## Since then`;
+      await store.writeSoul(character_id, `${base}\n\n- ${when}: ${text.trim()}`);
+      return ok(`Added to ${character_id}'s soul file under "Since then".`);
+    }),
+    { alwaysLoad: true },
+  );
+
   const readLog = tool(
     "read_log",
     "Read the last N entries of the current session's table transcript (what everyone said and did in public). Use it to catch up after being spawned or to check what was said.",
@@ -479,7 +519,7 @@ export function gameTools(store: CampaignStore, opts: GameToolOptions = {}): Ret
 
   return [
     rollDice, getCharacter, updateCharacter, adjustHp, deathSaveTool, spendResource, setConditionsTool, restTool,
-    readJournal, appendJournal, readLog, getState, updateState, rollInitiative, readDmNotes, writeDmNotes,
+    readJournal, appendJournal, readSoul, writeSoul, appendSoul, readLog, getState, updateState, rollInitiative, readDmNotes, writeDmNotes,
     readWorld, writeWorld, levelUp,
   ] as ReturnType<typeof tool>[];
 }

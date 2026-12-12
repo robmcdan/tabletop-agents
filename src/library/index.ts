@@ -68,6 +68,12 @@ export async function getLibraryCharacter(id: string, root = LIBRARY_ROOT): Prom
   return (await exists(file)) ? readJson<LibraryCharacter>(file) : undefined;
 }
 
+/** The hand-written soul file for a library character, if there is one. */
+export async function readLibrarySoul(id: string, root = LIBRARY_ROOT): Promise<string> {
+  const file = path.join(root, "characters", `${id}.soul.md`);
+  return (await exists(file)) ? fs.readFile(file, "utf8") : "";
+}
+
 /** Generate the mechanical sheet for a library pick and lay the written personality over it. */
 export function buildLibraryCharacter(
   entry: LibraryCharacter,

@@ -8,6 +8,7 @@ import { loadSrd } from "../srd/index.js";
 import { generateCharacter, generateParty } from "../chargen/index.js";
 import {
   listLibraryCharacters, listLibraryCampaigns, getLibraryCharacter, buildLibraryCharacter, applyLibraryCampaign,
+  readLibrarySoul,
 } from "../library/index.js";
 import type { CharacterSheet } from "../rules/schema.js";
 import type { Mode } from "./types.js";
@@ -51,6 +52,12 @@ export function campaignApi(root?: string): CampaignApi {
       const size = Math.max(0, Math.min(5, input.partySize ?? 3));
       const level = input.level ?? 1;
       const party: CharacterSheet[] = [];
+      const souls = new Map<string, string>();
+      const withSoul = async (sheet: CharacterSheet, libraryId: string) => {
+        const soul = await readLibrarySoul(libraryId);
+        if (soul.trim()) souls.set(sheet.id, soul);
+        return sheet;
+      };
 
       if (input.libraryParty) {
         const all = await listLibraryCharacters();
@@ -62,7 +69,7 @@ export function campaignApi(root?: string): CampaignApi {
           if (party.length >= size) break;
           if (seen.has(entry.pick.class)) continue;
           seen.add(entry.pick.class);
-          party.push(buildLibraryCharacter(entry, { controller: "agent", level, srd, party }));
+          party.push(await withSoul(buildLibraryCharacter(entry, { controller: "agent", level, srd, party }), entry.id));
         }
       }
       if (party.length < size) {
@@ -74,7 +81,7 @@ export function campaignApi(root?: string): CampaignApi {
         const lib = input.libraryCharacter ? await getLibraryCharacter(input.libraryCharacter) : undefined;
         const h = input.humanCharacter ?? {};
         const human = lib
-          ? buildLibraryCharacter(lib, { controller: "human", level, srd, party })
+          ? await withSoul(buildLibraryCharacter(lib, { controller: "human", level, srd, party }), lib.id)
           : generateCharacter(srd, {
               name: h.name || undefined,
               species: h.species || undefined,
@@ -99,7 +106,11 @@ export function campaignApi(root?: string): CampaignApi {
         librarySlug: input.libraryCampaign,
       }, root);
       const store = await loadCampaign(campaign.slug, root);
-      for (const sheet of party) await store.saveCharacter(sheet);
+      for (const sheet of party) {
+        await store.saveCharacter(sheet);
+        const soul = souls.get(sheet.id);
+        if (soul) await store.writeSoul(sheet.id, soul);
+      }
       if (input.libraryCampaign) {
         const meta = await applyLibraryCampaign(store, input.libraryCampaign);
         await store.saveCampaign({ worldReady: true, premise: input.prompt || meta.prompt || "" });

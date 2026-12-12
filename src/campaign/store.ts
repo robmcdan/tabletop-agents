@@ -3,7 +3,7 @@
  *
  *   campaigns/<slug>/
  *     campaign.json  state.json  world.md
- *     characters/<id>.json  journals/<id>.md
+ *     characters/<id>.json  characters/<id>.soul.md  journals/<id>.md
  *     dm/notes.md  dm/secrets.md  dm/npcs.md
  *     log/session-NN.md
  *
@@ -255,6 +255,16 @@ export class CampaignStore {
     const existing = await readText(file);
     const head = existing ? existing.replace(/\s+$/, "") + "\n\n" : `# Journal of ${id}\n\n`;
     await writeAtomic(file, `${head}### ${when}\n\n${text.trim()}\n`);
+  }
+
+  // ---- souls (character bibles) ----
+  /** characters/<id>.soul.md: who the character is and how they talk and act. */
+  async readSoul(id: string): Promise<string> {
+    return readText(this.file("characters", `${id}.soul.md`));
+  }
+
+  async writeSoul(id: string, text: string): Promise<void> {
+    await writeAtomic(this.file("characters", `${id}.soul.md`), text.replace(/\s+$/, "") + "\n");
   }
 
   // ---- transcript log ----

@@ -217,3 +217,33 @@ describe("state tools", () => {
     expect(r.text).toBe("**brom**: Hi");
   });
 });
+
+import { describe as d3, it as i3, expect as e3 } from "vitest";
+import { createCampaign as cc3, loadCampaign as lc3 } from "../src/campaign/store.js";
+import { gameTools as gt3 } from "../src/tools/game.js";
+import { mkdtempSync as mk3 } from "node:fs";
+import { tmpdir as td3 } from "node:os";
+import { join as j3 } from "node:path";
+import { CharacterSheet as CS3 } from "../src/rules/schema.js";
+
+d3("append_soul", () => {
+  i3("appends a dated entry under Since then without touching the core", async () => {
+    const root = mk3(j3(td3(), "dnd-soul-tool-"));
+    const c = await cc3({ name: "Souls", mode: "human-dm" }, root);
+    const store = await lc3(c.slug, root);
+    const sheet = CS3.parse({
+      id: "tam", name: "Tam", controller: "agent", species: "human", background: "soldier",
+      classes: [{ class: "fighter", level: 1 }], abilities: { str: 16, dex: 12, con: 14, int: 10, wis: 10, cha: 8 },
+      proficiencies: {}, hp: { max: 12, current: 12 },
+    });
+    await store.saveCharacter(sheet);
+    await store.writeSoul("tam", "# Tam\n\n## Who I am\nA soldier.\n\n## Since then\n");
+    const tools = gt3(store, {});
+    const append = tools.find((t) => t.name === "append_soul")!;
+    await (append as any).handler({ character_id: "tam", text: "I trust Bram now." }, {});
+    await (append as any).handler({ character_id: "tam", text: "I do not trust Ada." }, {});
+    const soul = await store.readSoul("tam");
+    e3(soul.startsWith("# Tam\n\n## Who I am\nA soldier.\n\n## Since then")).toBe(true);
+    e3(soul).toMatch(/- Session 1: I trust Bram now\.\n\n- Session 1: I do not trust Ada\./);
+  });
+});

@@ -13,7 +13,10 @@
     <a class="brand" href="#/">Tabletop Agents</a>
     <div id="topbar-title" class="topbar-title"></div>
     <div class="topbar-actions">
-      <button id="btn-sheets" class="btn btn-ghost table-only" type="button" title="Character sheets">Sheets</button>
+      <button id="btn-drawer" class="btn btn-ghost table-only" type="button" title="Chats, sheets and world" aria-label="Open sidebar">
+        <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>
+        <span id="drawer-unread" class="unread hidden"></span>
+      </button>
       <button id="btn-settings" class="btn btn-ghost" type="button" title="Settings" aria-label="Settings">&#9881;</button>
     </div>
   </header>
@@ -131,31 +134,71 @@
   <!-- 3. Table -->
   <main id="screen-table" class="screen table hidden">
     <div class="table-body">
-      <div id="panes" class="panes"></div>
-      <aside id="sidebar" class="sidebar">
-        <div class="sidebar-head">
-          <div id="sheet-tabs" class="tabs" role="tablist"></div>
-          <button id="btn-sidebar-close" class="btn btn-ghost" type="button" aria-label="Close sheets">&times;</button>
+      <section class="stage">
+        <header class="stage-head">
+          <div class="stage-title">
+            <div class="stage-row">
+              <h1 id="stage-name"></h1>
+              <span id="stage-mode" class="stage-mode"></span>
+            </div>
+            <div id="stage-scene" class="stage-scene"></div>
+            <div id="stage-init" class="stage-init hidden"></div>
+          </div>
+          <div class="stage-meta">
+            <span id="cost" class="cost" title="Estimated session cost so far">$0.00</span>
+          </div>
+        </header>
+        <div class="chat-wrap">
+          <div id="chat" class="feed chat"><div id="waiting" class="waiting"></div></div>
+          <button id="chat-jump" class="jump hidden" type="button">&darr; New messages</button>
         </div>
-        <div id="sheet-view" class="sheet"></div>
+        <footer class="composer">
+          <div class="composer-row">
+            <div id="to-select" class="to-select" title="Who hears this"></div>
+            <textarea id="composer" rows="1" placeholder="Say something to the table&hellip;"></textarea>
+            <button id="btn-send" class="btn btn-primary" type="button">Send</button>
+            <button id="btn-stop" class="btn btn-danger" type="button" title="Interrupt the current turn">Stop</button>
+          </div>
+          <div class="composer-hint">Enter sends, Shift+Enter for a new line. Pick who hears it on the left, or start with <code>@dm</code> or <code>@Name</code> to pass a private note.</div>
+        </footer>
+      </section>
+
+      <aside id="sidebar" class="sidebar">
+        <div class="sidebar-main">
+          <div class="sidebar-head">
+            <div class="side-tabs" role="tablist">
+              <button class="side-tab" type="button" role="tab" data-tab="chats">Chats <span class="unread hidden"></span></button>
+              <button class="side-tab" type="button" role="tab" data-tab="sheets">Sheets</button>
+              <button class="side-tab" type="button" role="tab" data-tab="world">World</button>
+            </div>
+            <button id="btn-sidebar-collapse" class="btn btn-ghost btn-icon" type="button" title="Collapse sidebar" aria-label="Collapse sidebar">
+              <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+            </button>
+            <button id="btn-sidebar-close" class="btn btn-ghost btn-icon" type="button" aria-label="Close sidebar">&times;</button>
+          </div>
+          <div id="side-chats" class="side-panel chats"></div>
+          <div id="side-sheets" class="side-panel hidden">
+            <div id="sheet-tabs" class="tabs" role="tablist"></div>
+            <div id="sheet-view" class="sheet"></div>
+          </div>
+          <div id="side-world" class="side-panel hidden">
+            <div id="world-view" class="sheet"></div>
+          </div>
+        </div>
+        <div class="rail">
+          <button class="rail-btn" type="button" data-tab="chats" title="Chats">
+            <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4.5A1.5 1.5 0 0 1 4.5 3h11A1.5 1.5 0 0 1 17 4.5v8a1.5 1.5 0 0 1-1.5 1.5H8l-4 3v-3H4.5A1.5 1.5 0 0 1 3 12.5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" fill="none"/></svg>
+            <span class="unread hidden"></span>
+          </button>
+          <button class="rail-btn" type="button" data-tab="sheets" title="Character sheets">
+            <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.5h7l3 3v12H5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" fill="none"/><path d="M7.5 9h5M7.5 12h5M7.5 15h3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          </button>
+          <button class="rail-btn" type="button" data-tab="world" title="World">
+            <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M2.5 10h15M10 2.5c3 3 3 12 0 15M10 2.5c-3 3-3 12 0 15" stroke="currentColor" stroke-width="1.3" fill="none"/></svg>
+          </button>
+        </div>
       </aside>
     </div>
-
-    <footer class="composer">
-      <div class="composer-row">
-        <span class="muted small">To</span>
-        <div id="to-chips" class="chips"></div>
-        <span class="spacer"></span>
-        <span id="cost" class="cost" title="Sum of turn costs this session">$0.0000</span>
-      </div>
-      <div class="composer-row">
-        <textarea id="composer" rows="2" placeholder="Say something to the table. Enter sends, Shift+Enter for a new line, Ctrl+K to focus."></textarea>
-        <div class="composer-buttons">
-          <button id="btn-send" class="btn btn-primary" type="button">Send</button>
-          <button id="btn-stop" class="btn btn-danger" type="button" title="Interrupt the current turn">Stop</button>
-        </div>
-      </div>
-    </footer>
   </main>
 
   <script src="/app.js"></script>

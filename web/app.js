@@ -25,7 +25,19 @@
   ];
   const ABILITIES = ["str", "dex", "con", "int", "wis", "cha"];
 
+
   // ---------------------------------------------------------------- state
+
+  function readSide() {
+    let tab = "chats";
+    let rail = false;
+    try {
+      tab = localStorage.getItem("tt.sideTab") || "chats";
+      rail = localStorage.getItem("tt.sidebar") === "rail";
+    } catch { /* private mode */ }
+    if (!["chats", "sheets", "world"].includes(tab)) tab = "chats";
+    return { tab, rail };
+  }
 
   const S = {
     config: null,
@@ -38,16 +50,20 @@
     sheets: new Map(),
     campaign: null,
     gameState: null,
-    panes: new Map(),
-    live: new Map(),
-    /** Live bubbles closed by an "idle" status before their final message arrived, so that message replaces rather than duplicates. */
-    settled: new Map(),
-    cost: 0,
-    to: new Set(["coordinator"]),
     humanSeat: null,
-    activeTab: null,
+    /** The Table chat feed */
+    feed: null,
+    /** Private panels keyed by agent seat id (DM and agent-controlled characters) */
+    panels: new Map(),
+    /** seat id -> { state, detail } for seats that are not idle; rendered as waiting rows */
+    status: new Map(),
+    /** Composer target: "table" or an agent seat id */
+    to: "table",
+    toFromMention: false,
+    cost: 0,
+    side: readSide(),
+    activeSheet: null,
     world: "",
-    pendingEcho: [],
     library: null,
     libCampaign: null,
     libCharacter: null,
@@ -341,91 +357,395 @@
 
   // ---------------------------------------------------------------- table
 
-  /** Resolve a `from` value to a roster id. Transcript lines may carry a display name instead of an id. */
-  function seatId(from) {
-    if (S.panes.has(from)) return from;
-    const r = S.roster.find((x) => x.name === from);
-    return r ? r.id : from;
+  /** Eight stable seat colors; the DM is always amber, NPCs a lighter amber, `table` notices are muted. */
+  const PALETTE = ["#5b8def", "#3fb6a8", "#a97ddc", "#e0735e", "#8bc34a", "#d8679b", "#6cb8e6", "#bfa48a"];
+  const DM_COLOR = "#e0b14a";
+  const NPC_COLOR = "#f0d08a";
+  const HUMAN_COLOR = "#6aa77b";
+
+  function seatColor(id) {
+    if (id === "dm") return DM_COLOR;
+    if (id === "table" || id === "coordinator") return "#8b90a0";
+    let h = 5381;
+    for (const c of String(id)) h = ((h << 5) + h + c.charCodeAt(0)) >>> 0;
+    return PALETTE[h % PALETTE.length];
   }
 
-  /** The engine labels the human's own lines "human" even when the roster seat is the character id (or "dm"). */
-  function isHumanFrom(from) {
-    return from === "human" || (S.humanSeat !== null && seatId(from) === S.humanSeat);
+  function initials(name) {
+    const words = String(name || "?").trim().split(/\s+/).filter(Boolean);
+    if (!words.length) return "?";
+    if (words.length === 1) return words[0].slice(0, 1).toUpperCase();
+    return (words[0][0] + words[words.length - 1][0]).toUpperCase();
   }
 
   function seatName(id) {
     const r = S.roster.find((x) => x.id === id);
     if (r) return r.name;
-    if (id === "coordinator") return "Table";
+    if (id === "coordinator" || id === "table") return "Table";
     if (id === "dm") return "Dungeon Master";
     if (id === "human") return "You";
     return id;
   }
 
-  function paneFor(seat) {
-    return S.panes.get(seatId(seat)) || S.panes.get("coordinator");
+  /** The engine labels the human's own lines with the human's seat id (character id, "dm" when the human DMs, or "human"). */
+  function isMine(speaker) {
+    return speaker === "human" || (S.humanSeat !== null && speaker === S.humanSeat);
   }
+
+  /** Transcript label for a seat: "DM", "Table", the character's name. */
+  function seatLabel(id) {
+    if (id === "dm") return "DM";
+    if (id === "coordinator" || id === "table") return "Table";
+    return seatName(id);
+  }
+
+  /** Transcript label for one line: "DM", "NPC (Ada Marsh)", "Bram Holloway", or the human's own name. */
+  function lineLabel(line) {
+    if (line.npc) return "NPC (" + line.speakerName + ")";
+    if (line.speaker === "dm") return "DM";
+    return line.speakerName || seatLabel(line.speaker);
+  }
+
+  function lineColor(line) {
+    if (line.npc) return NPC_COLOR;
+    if (isMine(line.speaker)) return HUMAN_COLOR;
+    return seatColor(line.speaker);
+  }
+
+  const fmtTime = (ts) => {
+    if (!ts) return "";
+    const d = new Date(ts);
+    return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+  };
+
+  function makeAvatar(id, name) {
+    const a = el("span", "avatar", initials(name));
+    a.style.setProperty("--seat", seatColor(id));
+    a.title = name;
+    return a;
+  }
+
+  // ---- feeds: a scrolling transcript, used by the table and each private panel
 
   function nearBottom(node) {
     return node.scrollHeight - node.scrollTop - node.clientHeight < 48;
   }
 
+  function makeFeed(container, jump, waiting) {
+    const feed = { el: container, jump, waiting: waiting || null, atBottom: true };
+    container.addEventListener("scroll", () => {
+      feed.atBottom = nearBottom(container);
+      if (feed.atBottom) jump.classList.add("hidden");
+    });
+    jump.addEventListener("click", () => settleFeed(feed, true));
+    // The header or sidebar changing size shrinks the feed; keep a reader who was at the bottom there.
+    if (typeof ResizeObserver === "function") {
+      new ResizeObserver(() => { if (feed.atBottom) container.scrollTop = container.scrollHeight; }).observe(container);
+    }
+    return feed;
+  }
+
   /** Scroll to the bottom if the reader was already there; otherwise show the "new" pill instead of yanking. */
-  function settle(pane, stick) {
-    if (stick) { pane.messages.scrollTop = pane.messages.scrollHeight; pane.jump.classList.add("hidden"); }
-    else if (pane.messages.scrollHeight > pane.messages.clientHeight) pane.jump.classList.remove("hidden");
+  function settleFeed(feed, stick) {
+    if (stick) { feed.el.scrollTop = feed.el.scrollHeight; feed.atBottom = true; feed.jump.classList.add("hidden"); }
+    else if (feed.el.scrollHeight > feed.el.clientHeight) feed.jump.classList.remove("hidden");
   }
 
-  function appendToPane(pane, node) {
-    const stick = nearBottom(pane.messages);
-    pane.messages.appendChild(node);
-    settle(pane, stick);
-    if (pane.el.classList.contains("helper") && pane.el.classList.contains("collapsed")) {
-      pane.count++;
-      pane.caret.textContent = "▸ " + pane.count;
+  function resetFeed(feed) {
+    feed.el.innerHTML = "";
+    if (feed.waiting) feed.el.appendChild(feed.waiting);
+  }
+
+  /** Append above the waiting rows, which always stay last. */
+  function feedAppend(feed, node) {
+    const stick = nearBottom(feed.el);
+    feed.el.insertBefore(node, feed.waiting);
+    settleFeed(feed, stick);
+  }
+
+  function addNotice(feed, text, cls, ts) {
+    const n = el("div", "notice" + (cls ? " " + cls : ""));
+    n.innerHTML = renderMd(text);
+    if (ts) n.title = fmtTime(ts);
+    feedAppend(feed, n);
+  }
+
+  /** One transcript row: `Label: text`. The label opens the seat's private panel when it has one. */
+  function addRow(feed, line, clickable) {
+    const mine = isMine(line.speaker);
+    const row = el("div", "row" + (mine ? " mine" : "") + (line.private ? " private" : ""));
+    row.style.setProperty("--seat", lineColor(line));
+    const canOpen = clickable && !mine && panelFor(line.speaker);
+    const label = el(canOpen ? "button" : "span", "rlabel", lineLabel(line));
+    label.title = lineLabel(line) + (line.ts ? "  " + fmtTime(line.ts) : "");
+    if (canOpen) {
+      label.type = "button";
+      label.addEventListener("click", () => openPanel(line.speaker));
+    }
+    row.appendChild(label);
+    const text = el("div", "rtext");
+    text.innerHTML = renderMd(line.text);
+    row.appendChild(text);
+    feedAppend(feed, row);
+    return row;
+  }
+
+  /** Raw agent output (what a seat said to the coordinator). Dimmed; hidden unless the panel shows agent output. */
+  function addRaw(feed, from, text, kind, ts) {
+    const n = el("div", "raw" + (kind === "tool" ? " tool" : kind === "system" ? " system" : ""));
+    const head = el("div", "rhead");
+    head.appendChild(el("span", "rfrom", seatName(from)));
+    head.appendChild(el("span", "time", fmtTime(ts)));
+    n.appendChild(head);
+    const body = el("div", "rbody");
+    if (kind === "text") body.innerHTML = renderMd(text); else body.textContent = text;
+    n.appendChild(body);
+    feedAppend(feed, n);
+  }
+
+  // ---- stage header: campaign, scene, initiative, cost
+
+  function renderStageHead() {
+    const c = S.campaign;
+    $("#stage-name").textContent = c ? c.name : S.slug || "";
+    $("#stage-mode").textContent = c ? (c.mode === "human-dm" ? "you are the DM" : "you are a player") : "";
+    const st = S.gameState;
+    const scene = $("#stage-scene");
+    scene.innerHTML = "";
+    const init = $("#stage-init");
+    init.innerHTML = "";
+    init.classList.add("hidden");
+    if (!st) return;
+    const bits = [st.scene, st.location, st.inGameTime].filter(Boolean);
+    bits.forEach((b, i) => {
+      if (i) scene.appendChild(el("span", "sep", "·"));
+      scene.appendChild(el("span", "", b));
+    });
+    if (st.inCombat && st.initiative && st.initiative.length) {
+      init.classList.remove("hidden");
+      init.appendChild(el("span", "round", "Round " + st.round));
+      st.initiative.forEach((e, i) => {
+        const s = el("span", "init-entry" + (i === st.activeIndex ? " active" : "") + (e.kind === "npc" ? " npc" : ""));
+        s.appendChild(el("span", "init-n", String(e.initiative)));
+        s.appendChild(el("span", "", e.name));
+        if (e.hp !== undefined) s.appendChild(el("span", "init-hp", e.hp + (e.maxHp !== undefined ? "/" + e.maxHp : "")));
+        init.appendChild(s);
+      });
     }
   }
 
-  function makeMessage(opts) {
-    const msg = el("div", "msg" + (opts.kind === "system" ? " system" : "") + (opts.kind === "tool" ? " tool" : "") + (opts.mine ? " mine" : "") + (opts.error ? " error" : "") + (opts.live ? " live" : ""));
-    if (opts.kind !== "tool" && opts.kind !== "system" && opts.from) {
-      msg.appendChild(el("div", "from", opts.from + (opts.ts ? "  " + new Date(opts.ts).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "")));
+  // ---- waiting rows: seats still thinking or using a tool, shown below the last line
+
+  const TOOL_HINTS = {
+    roll_dice: "rolling dice",
+    roll_initiative: "rolling initiative",
+    srd_search: "looking up the rules",
+    srd_get: "looking up the rules",
+    get_character: "reading a sheet",
+    update_character: "updating a sheet",
+    adjust_hp: "adjusting hit points",
+    spend_resource: "spending a resource",
+    set_conditions: "updating conditions",
+    rest: "resting",
+    read_journal: "reading a journal",
+    append_journal: "writing a journal",
+    read_log: "reading the transcript",
+    get_state: "reading the scene",
+    update_state: "updating the scene",
+    read_dm_notes: "reading notes",
+    write_dm_notes: "writing notes",
+    generate_character: "building a character",
+    level_up: "leveling up",
+  };
+
+  function toolHint(detail) {
+    if (!detail) return "using a tool";
+    const name = String(detail).split(/\s+/)[0].replace(/^mcp__dnd__/, "");
+    return TOOL_HINTS[name] || detail;
+  }
+
+  function renderWaiting() {
+    const box = S.feed.waiting;
+    const stick = nearBottom(S.feed.el);
+    box.innerHTML = "";
+    for (const [seat, st] of S.status) {
+      if (!st || st.state === "idle" || isMine(seat)) continue;
+      const row = el("div", "row");
+      row.style.setProperty("--seat", seatColor(seat));
+      row.appendChild(el("span", "rlabel", seatLabel(seat)));
+      const text = el("div", "rtext");
+      const dots = el("span", "dots");
+      for (let i = 0; i < 3; i++) dots.appendChild(el("i"));
+      text.appendChild(dots);
+      if (st.state === "tool") text.appendChild(el("span", "hint", toolHint(st.detail)));
+      else if (st.detail && seat !== "coordinator") text.appendChild(el("span", "hint", st.detail));
+      row.appendChild(text);
+      box.appendChild(row);
     }
-    const body = el("div", "body");
-    if (opts.kind === "tool" || opts.kind === "system") body.textContent = opts.text;
-    else body.innerHTML = renderMd(opts.text);
-    msg.appendChild(body);
-    return msg;
+    settleFeed(S.feed, stick);
   }
 
-  function addMessage(seat, opts) {
-    const pane = paneFor(seat);
-    if (!pane) return null;
-    const node = makeMessage(opts);
-    appendToPane(pane, node);
-    return node;
+  function setStatus(seat, state, detail) {
+    if (state === "idle") S.status.delete(seat);
+    else S.status.set(seat, { state, detail });
+    renderWaiting();
+    const panel = panelFor(seat);
+    if (panel) renderPanelDot(panel);
   }
 
-  function addHumanMessage(text, targets, ts) {
-    const label = S.humanSeat ? seatName(S.humanSeat) : "You";
-    const seen = new Set();
-    const add = (seat, suffix) => {
-      const pane = paneFor(seat);
-      if (!pane || seen.has(pane)) return;
-      seen.add(pane);
-      appendToPane(pane, makeMessage({ from: label + (suffix || ""), text, kind: "text", mine: true, ts }));
+  function clearStatuses() {
+    S.status.clear();
+    renderWaiting();
+    for (const p of S.panels.values()) renderPanelDot(p);
+  }
+
+  // ---- private panels (sidebar > Chats)
+
+  function panelFor(seat) {
+    return S.panels.get(seat) || null;
+  }
+
+  function isNarrow() {
+    return window.matchMedia("(max-width: 999px)").matches;
+  }
+
+  /** Whether the reader can see a panel's conversation right now (for unread counting). */
+  function panelVisible(panel) {
+    if (!panel.open || S.side.tab !== "chats") return false;
+    if (isNarrow()) return document.body.classList.contains("sidebar-open");
+    return !S.side.rail;
+  }
+
+  function renderPanelDot(panel) {
+    const st = S.status.get(panel.id);
+    const state = st && st.state !== "idle" ? st.state : "idle";
+    panel.dot.className = "pdot " + state;
+    panel.dot.title = state === "idle" ? "idle" : state === "tool" ? toolHint(st.detail) : "thinking";
+  }
+
+  function renderPanelBadge(panel) {
+    panel.badge.textContent = panel.unread > 99 ? "99+" : String(panel.unread);
+    panel.badge.classList.toggle("hidden", !panel.unread);
+  }
+
+  function totalUnread() {
+    let n = 0;
+    for (const p of S.panels.values()) n += p.unread;
+    return n;
+  }
+
+  function updateUnreadTotals() {
+    const n = totalUnread();
+    for (const b of document.querySelectorAll('[data-tab="chats"] .unread')) {
+      b.textContent = n > 99 ? "99+" : String(n);
+      b.classList.toggle("hidden", !n);
+    }
+    const drawer = $("#drawer-unread");
+    drawer.textContent = n > 99 ? "99+" : String(n);
+    drawer.classList.toggle("hidden", !n);
+  }
+
+  function markRead(panel) {
+    if (!panel.unread) return;
+    panel.unread = 0;
+    renderPanelBadge(panel);
+    updateUnreadTotals();
+  }
+
+  function markVisibleRead() {
+    for (const p of S.panels.values()) if (panelVisible(p)) markRead(p);
+  }
+
+  function setPanelOpen(panel, open) {
+    panel.open = open;
+    panel.el.classList.toggle("open", open);
+    panel.caret.textContent = open ? "▾" : "▸";
+    if (open) {
+      settleFeed(panel.feed, true);
+      if (panelVisible(panel)) markRead(panel);
+    }
+  }
+
+  function setPanelRaw(panel, on) {
+    panel.showRaw = on;
+    panel.el.classList.toggle("show-raw", on);
+    panel.rawToggle.checked = on;
+    settleFeed(panel.feed, true);
+  }
+
+  function buildPanel(spec, prev) {
+    const panel = {
+      id: spec.id,
+      name: spec.name,
+      open: prev ? prev.open : false,
+      showRaw: prev ? prev.showRaw : false,
+      unread: prev ? prev.unread : 0,
     };
-    add("coordinator");
-    if (S.humanSeat) add(S.humanSeat);
-    for (const t of targets || []) add(t, " (to " + seatName(t) + ")");
+    panel.el = el("div", "panel" + (spec.role ? " " + spec.role : ""));
+    panel.el.style.setProperty("--seat", seatColor(spec.id));
+
+    const head = el("button", "phead");
+    head.type = "button";
+    head.appendChild(makeAvatar(spec.id, spec.name));
+    const names = el("span", "pnames");
+    names.appendChild(el("span", "pname", spec.name));
+    panel.sub = el("span", "psub", spec.sub || "");
+    names.appendChild(panel.sub);
+    head.appendChild(names);
+    panel.dot = el("span", "pdot idle");
+    head.appendChild(panel.dot);
+    panel.badge = el("span", "pbadge hidden");
+    head.appendChild(panel.badge);
+    panel.caret = el("span", "pcaret", "▸");
+    head.appendChild(panel.caret);
+    head.addEventListener("click", () => setPanelOpen(panel, !panel.open));
+    panel.el.appendChild(head);
+
+    const body = el("div", "pbody");
+    const wrap = el("div", "pfeed-wrap");
+    const feedEl = el("div", "feed pfeed");
+    const jump = el("button", "jump hidden", "↓ New");
+    jump.type = "button";
+    wrap.appendChild(feedEl);
+    wrap.appendChild(jump);
+    body.appendChild(wrap);
+    panel.feed = makeFeed(feedEl, jump);
+
+    const tools = el("label", "ptools");
+    panel.rawToggle = el("input");
+    panel.rawToggle.type = "checkbox";
+    panel.rawToggle.addEventListener("change", () => setPanelRaw(panel, panel.rawToggle.checked));
+    tools.appendChild(panel.rawToggle);
+    tools.appendChild(el("span", "", "Show agent output"));
+    body.appendChild(tools);
+
+    const row = el("div", "pcomposer");
+    panel.composer = el("textarea");
+    panel.composer.rows = 1;
+    panel.composer.placeholder = "Note to " + spec.name + "…";
+    panel.composer.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); sendPanel(panel); }
+    });
+    panel.composer.addEventListener("input", () => autoGrow(panel.composer, 120));
+    const btn = el("button", "btn btn-small", "Send");
+    btn.type = "button";
+    btn.addEventListener("click", () => sendPanel(panel));
+    row.appendChild(panel.composer);
+    row.appendChild(btn);
+    body.appendChild(row);
+    panel.el.appendChild(body);
+    setPanelOpen(panel, panel.open);
+    setPanelRaw(panel, panel.showRaw);
+    renderPanelBadge(panel);
+    return panel;
   }
 
-  function setStatus(seat, st, detail) {
-    const pane = S.panes.get(seat);
-    if (!pane) return;
-    pane.status.className = "status " + st;
-    pane.statusText.textContent = st === "idle" ? "" : st === "tool" ? "tool" + (detail ? ": " + detail : "") : "thinking" + (detail ? ": " + detail : "");
-    pane.status.title = detail || st;
+  function sendPanel(panel) {
+    const text = panel.composer.value.trim();
+    if (!text) return;
+    if (!sendCommand({ type: "say", text, to: panel.id })) return;
+    panel.composer.value = "";
+    autoGrow(panel.composer, 120);
   }
 
   function hpText(sheet) {
@@ -433,129 +753,87 @@
     return "HP " + sheet.hp.current + "/" + sheet.hp.max + (sheet.hp.temp ? " +" + sheet.hp.temp : "");
   }
 
-  function buildPane(entry) {
-    const isHuman = entry.controller === "human";
-    const pane = { id: entry.id, el: el("div", "pane " + entry.role + (isHuman ? " human" : "")), count: 0 };
-    const head = el("div", "pane-head");
-    head.appendChild(el("span", "name", entry.name));
-    head.appendChild(el("span", "badge " + (isHuman ? "human" : entry.role), isHuman ? "you" : entry.role === "coordinator" ? "script" : entry.role === "helper" ? "helper" : entry.role));
-    pane.hp = el("span", "hp");
-    if (entry.role === "player") head.appendChild(pane.hp);
-    pane.status = el("span", "status idle");
-    pane.status.appendChild(el("span", "dot"));
-    pane.statusText = el("span");
-    pane.status.appendChild(pane.statusText);
-    head.appendChild(pane.status);
-    if (entry.role === "helper") {
-      pane.caret = el("span", "caret", "▸");
-      head.appendChild(pane.caret);
-      pane.el.classList.add("collapsed");
-      head.addEventListener("click", () => {
-        const collapsed = pane.el.classList.toggle("collapsed");
-        pane.count = 0;
-        pane.caret.textContent = collapsed ? "▸" : "▾";
-        if (!collapsed) pane.messages.scrollTop = pane.messages.scrollHeight;
-      });
-    }
-    pane.el.appendChild(head);
-    pane.sub = el("div", "pane-sub");
-    pane.el.appendChild(pane.sub);
-    const body = el("div", "pane-body");
-    pane.messages = el("div", "messages");
-    body.appendChild(pane.messages);
-    pane.jump = el("button", "jump hidden", "↓ New messages");
-    pane.jump.type = "button";
-    pane.jump.addEventListener("click", () => settle(pane, true));
-    body.appendChild(pane.jump);
-    pane.messages.addEventListener("scroll", () => { if (nearBottom(pane.messages)) pane.jump.classList.add("hidden"); });
-    pane.el.appendChild(body);
-    return pane;
+  /** Agent seats the human can address privately: the DM when it is an agent, then each agent-controlled character. */
+  function agentSeats() {
+    const seats = S.roster.filter((r) => r.controller === "agent" && (r.role === "dm" || r.role === "player") && r.id !== S.humanSeat);
+    seats.sort((a, b) => (a.role === "dm" ? 0 : 1) - (b.role === "dm" ? 0 : 1));
+    return seats;
   }
 
-  function buildPanes() {
-    const root = $("#panes");
+  function buildChats() {
+    const root = $("#side-chats");
     root.innerHTML = "";
-    S.panes.clear();
-    S.live.clear();
-    S.settled.clear();
-    const roster = S.roster.slice();
-    if (!roster.some((r) => r.role === "coordinator")) roster.unshift({ id: "coordinator", name: "Table", role: "coordinator", controller: "agent" });
-    const order = { coordinator: 0, dm: 1, player: 2, helper: 3 };
-    roster.sort((a, b) => (order[a.role] ?? 9) - (order[b.role] ?? 9));
-    // Main seats share a grid; helper panes sit in their own row below it so a collapsed helper costs one header, not a grid row.
-    const grid = el("div", "grid");
-    root.appendChild(grid);
-    let helperRow = null;
-    for (const entry of roster) {
-      const pane = buildPane(entry);
-      S.panes.set(entry.id, pane);
-      if (entry.role === "helper") {
-        if (!helperRow) { helperRow = el("div", "helper-row"); root.appendChild(helperRow); }
-        helperRow.appendChild(pane.el);
-      } else grid.appendChild(pane.el);
-      if (entry.role === "player") pane.hp.textContent = hpText(S.sheets.get(entry.id));
+    const prev = new Map(S.panels);
+    S.panels.clear();
+    const seats = agentSeats();
+    for (const r of seats) {
+      const panel = buildPanel({ id: r.id, name: r.name, role: r.role, sub: r.role === "player" ? hpText(S.sheets.get(r.id)) : "" }, prev.get(r.id));
+      S.panels.set(r.id, panel);
+      root.appendChild(panel.el);
+    }
+    // Helpers (worldbuilder, scribe) and the coordinator never chat with the human: their progress is a
+    // waiting row under the transcript and their results arrive as table lines, so they get no panel.
+    if (!seats.length) root.appendChild(el("p", "muted small pad", "No agent seats to chat with."));
+    for (const p of S.panels.values()) renderPanelDot(p);
+    updateUnreadTotals();
+  }
+
+  /** Open a seat's private panel from anywhere (label click in the Table). */
+  function openPanel(seat) {
+    const panel = panelFor(seat);
+    if (!panel) return;
+    selectTab("chats");
+    if (isNarrow()) document.body.classList.add("sidebar-open");
+    else setRail(false);
+    setPanelOpen(panel, true);
+    panel.el.scrollIntoView({ block: "nearest" });
+    panel.composer.focus();
+  }
+
+  // ---- routing events into feeds
+
+  function onLine(line, fromHistory) {
+    if (!line || typeof line.text !== "string") return;
+    if (!fromHistory) {
+      // The seat has spoken; the coordinator's script produced it, so both stop waiting.
+      S.status.delete(line.speaker);
+      S.status.delete("coordinator");
+      renderWaiting();
+      const p = panelFor(line.speaker);
+      if (p) renderPanelDot(p);
+    }
+    if (!line.private) {
+      if (line.speaker === "table") addNotice(S.feed, line.text, "", line.ts);
+      else addRow(S.feed, line, true);
+      return;
+    }
+    const mine = isMine(line.speaker);
+    const other = mine ? line.to : line.speaker;
+    const panel = other ? panelFor(other) : null;
+    if (!panel) {
+      // A private line with no panel to live in (e.g. addressed to an unknown seat): show it on the table, marked private.
+      addRow(S.feed, line, true);
+      return;
+    }
+    addRow(panel.feed, line, false);
+    if (mine) {
+      if (!fromHistory) addNotice(S.feed, "(private note sent to " + seatLabel(other) + ")", "private", line.ts);
+      return;
+    }
+    if (!fromHistory && !panelVisible(panel)) {
+      panel.unread++;
+      renderPanelBadge(panel);
+      updateUnreadTotals();
     }
   }
 
-  function renderStateSub() {
-    const pane = S.panes.get("coordinator");
-    if (!pane) return;
-    const st = S.gameState;
-    pane.sub.innerHTML = "";
-    if (!st) return;
-    const bits = [];
-    if (st.scene) bits.push(st.scene);
-    if (st.location) bits.push(st.location);
-    if (st.inGameTime) bits.push(st.inGameTime);
-    if (bits.length) pane.sub.appendChild(el("div", "", bits.join("  ·  ")));
-    if (st.inCombat && st.initiative && st.initiative.length) {
-      const line = el("div", "init");
-      line.appendChild(el("span", "", "Round " + st.round + ":  "));
-      st.initiative.forEach((e, i) => {
-        const s = el("span", i === st.activeIndex ? "active" : "", e.name + " " + e.initiative + (e.hp !== undefined ? " (" + e.hp + (e.maxHp !== undefined ? "/" + e.maxHp : "") + ")" : ""));
-        line.appendChild(s);
-        if (i < st.initiative.length - 1) line.appendChild(el("span", "", "  →  "));
-      });
-      pane.sub.appendChild(line);
-    }
-  }
-
-  function buildChips() {
-    const root = $("#to-chips");
-    root.innerHTML = "";
-    const candidates = [{ id: "coordinator", name: "Table", role: "coordinator" }].concat(
-      S.roster.filter((r) => r.role !== "coordinator" && r.role !== "helper" && r.controller !== "human"),
-    );
-    const ids = new Set(candidates.map((c) => c.id));
-    for (const id of [...S.to]) if (!ids.has(id)) S.to.delete(id);
-    if (!S.to.size) S.to.add("coordinator");
-    for (const c of candidates) {
-      const chip = el("button", "chip " + c.role + (S.to.has(c.id) ? " on" : ""), c.name);
-      chip.type = "button";
-      chip.addEventListener("click", () => {
-        if (c.id === "coordinator") { S.to = new Set(["coordinator"]); }
-        else {
-          S.to.delete("coordinator");
-          if (S.to.has(c.id)) S.to.delete(c.id); else S.to.add(c.id);
-          if (!S.to.size) S.to.add("coordinator");
-        }
-        buildChips();
-      });
-      root.appendChild(chip);
-    }
-    const t = [...S.to].filter((x) => x !== "coordinator");
-    $("#composer").placeholder = t.length
-      ? "Privately to " + t.map(seatName).join(", ") + ". Enter sends, Shift+Enter for a new line."
-      : "Say something to the table. Enter sends, Shift+Enter for a new line, Ctrl+K to focus.";
-  }
-
-  function renderLog(log) {
-    for (const line of log || []) {
-      const kind = line.kind || "text";
-      if (kind === "text" && isHumanFrom(line.from)) { addHumanMessage(line.text, [], line.ts); continue; }
-      addMessage(line.from, { from: seatName(seatId(line.from)), text: line.text, kind, ts: line.ts });
-    }
-    for (const pane of S.panes.values()) settle(pane, true);
+  function onRaw(ev) {
+    if (typeof ev.text !== "string") return;
+    if (ev.from === "human" || isMine(ev.from)) return;
+    // Only seats with a private panel keep their raw output; helper and coordinator chatter is dropped.
+    const panel = panelFor(ev.from);
+    if (!panel) return;
+    addRaw(panel.feed, ev.from, ev.text, ev.kind || "text", ev.ts);
   }
 
   function applySnapshot(snap) {
@@ -565,14 +843,19 @@
     S.sheets = new Map((snap.sheets || []).map((s) => [s.id, s]));
     const human = S.roster.find((r) => r.controller === "human");
     S.humanSeat = human ? human.id : null;
-    $("#topbar-title").textContent = snap.campaign ? snap.campaign.name + "  ·  " + (snap.campaign.mode === "human-dm" ? "you are the DM" : "you are a player") : S.slug;
+    $("#topbar-title").textContent = snap.campaign ? snap.campaign.name : S.slug;
     document.title = (snap.campaign ? snap.campaign.name : S.slug) + " - Tabletop Agents";
-    buildPanes();
-    renderStateSub();
-    buildChips();
+    renderStageHead();
+    resetFeed(S.feed);
+    buildChats();
+    clearStatuses();
+    for (const line of snap.lines || []) onLine(line, true);
+    settleFeed(S.feed, true);
+    for (const p of S.panels.values()) settleFeed(p.feed, true);
+    buildToSelector();
     buildTabs();
-    renderLog(snap.log);
     loadWorld();
+    markVisibleRead();
   }
 
   // ---------------------------------------------------------------- socket
@@ -595,7 +878,7 @@
     ws.addEventListener("close", (e) => {
       if (S.ws !== ws) return;
       S.ws = null;
-      for (const seat of S.panes.keys()) setStatus(seat, "idle");
+      clearStatuses();
       if (!S.wantSocket) return;
       if (e.code === 1011) {
         // The server could not start the engine for this campaign; retrying would just repeat the failure.
@@ -628,79 +911,43 @@
         banner(null);
         applySnapshot(ev.snapshot);
         break;
-      case "stream": {
-        if (typeof ev.delta !== "string" || !ev.delta) break;
-        const pane = paneFor(ev.from);
-        if (!pane) break;
-        let live = S.live.get(ev.from);
-        if (!live) {
-          live = { text: "", node: makeMessage({ from: seatName(seatId(ev.from)), text: "", kind: "text", live: true, ts: Date.now() }) };
-          appendToPane(pane, live.node);
-          S.live.set(ev.from, live);
-        }
-        live.text += ev.delta;
-        const stick = nearBottom(pane.messages);
-        $(".body", live.node).innerHTML = renderMd(live.text);
-        settle(pane, stick);
+      case "line":
+        onLine(ev.line, false);
         break;
-      }
-      case "message": {
-        if (typeof ev.text !== "string") break;
-        if (ev.kind !== "system" && isHumanFrom(ev.from)) {
-          const idx = S.pendingEcho.findIndex((p) => p.text === ev.text);
-          if (idx >= 0) { S.pendingEcho.splice(idx, 1); break; }
-          addHumanMessage(ev.text, [], ev.ts);
-          break;
-        }
-        // Finish the live bubble this text was streamed into (or one that an "idle" status already closed with the same text).
-        const live = ev.kind === "text" ? S.live.get(ev.from) || S.settled.get(ev.from) : null;
-        S.settled.delete(ev.from);
-        if (live && (S.live.has(ev.from) || live.text === ev.text)) {
-          S.live.delete(ev.from);
-          live.node.classList.remove("live");
-          const pane = paneFor(ev.from);
-          const stick = nearBottom(pane.messages);
-          $(".body", live.node).innerHTML = renderMd(ev.text);
-          settle(pane, stick);
-        } else {
-          addMessage(ev.from, { from: seatName(seatId(ev.from)), text: ev.text, kind: ev.kind, ts: ev.ts });
-        }
+      case "message":
+        onRaw(ev);
         break;
-      }
+      case "stream":
+        // The coordinator is writing its script: a "Table" waiting row until the next line lands.
+        if (typeof ev.delta === "string" && ev.delta && !S.status.has("coordinator")) setStatus("coordinator", "thinking");
+        break;
       case "status":
-        setStatus(seatId(ev.from), ev.state, ev.detail);
-        if (ev.state === "idle") {
-          const live = S.live.get(ev.from);
-          if (live && live.text) { live.node.classList.remove("live"); S.live.delete(ev.from); S.settled.set(ev.from, live); }
-        }
+        setStatus(ev.from, ev.state, ev.detail);
         break;
       case "sheet": {
         if (!ev.sheet || !ev.sheet.id) break;
         const isNew = !S.sheets.has(ev.sheet.id);
         S.sheets.set(ev.sheet.id, ev.sheet);
-        const pane = S.panes.get(ev.sheet.id);
-        if (pane) pane.hp.textContent = hpText(ev.sheet);
+        const panel = S.panels.get(ev.sheet.id);
+        if (panel) panel.sub.textContent = hpText(ev.sheet);
         if (isNew) buildTabs();
-        else if (S.activeTab === ev.sheet.id) renderSheet(ev.sheet);
+        else if (S.activeSheet === ev.sheet.id) renderSheet(ev.sheet);
         break;
       }
       case "state":
         S.gameState = ev.state;
-        renderStateSub();
+        renderStageHead();
         loadWorld();
         break;
       case "turn_end":
         // The engine reports the session's running total, so show it rather than summing.
         S.cost = Number(ev.costUsd) || S.cost;
-        $("#cost").textContent = "$" + S.cost.toFixed(2) + " session";
-        for (const [seat, live] of S.live) { live.node.classList.remove("live"); S.live.delete(seat); }
-        S.settled.clear();
-        S.pendingEcho.length = 0;
-        for (const seat of S.panes.keys()) setStatus(seat, "idle");
+        $("#cost").textContent = "$" + S.cost.toFixed(2);
+        clearStatuses();
         break;
       case "error":
         banner(ev.message, "error", 6000);
-        addMessage("coordinator", { from: "error", text: ev.message, kind: "text", error: true, ts: Date.now() });
+        addNotice(S.feed, ev.message, "error", Date.now());
         break;
       default:
         break;
@@ -712,43 +959,117 @@
     S.slug = slug;
     showScreen("table");
     if (changed) {
-      $("#panes").innerHTML = "";
-      S.panes.clear();
+      resetFeed(S.feed);
+      $("#side-chats").innerHTML = "";
+      S.panels.clear();
       S.cost = 0;
-      $("#cost").textContent = "$0.00 session";
-      S.to = new Set(["coordinator"]);
-      S.activeTab = null;
+      $("#cost").textContent = "$0.00";
+      S.activeSheet = null;
       S.world = "";
+      S.to = "table";
+      updateUnreadTotals();
     }
     $("#topbar-title").textContent = slug;
+    applySidebarState();
     disconnect();
     S.wantSocket = true;
     S.reconnectDelay = 500;
     connect();
-    setTimeout(() => $("#composer").focus(), 50);
+    setTimeout(() => composer.focus(), 50);
   }
 
   // -------------------------------------------------------------- composer
 
   const composer = $("#composer");
+  S.feed = makeFeed($("#chat"), $("#chat-jump"), $("#waiting"));
+
+  function autoGrow(ta, max) {
+    ta.style.height = "auto";
+    ta.style.height = Math.min(ta.scrollHeight, max) + "px";
+  }
+
+  /** Resolve a leading "@dm" / "@name" to an addressable seat id, the way the engine does. */
+  function mentionedSeat(text) {
+    const m = /^\s*@([a-z0-9][a-z0-9-]*)\b/i.exec(text);
+    if (!m) return null;
+    const n = m[1].toLowerCase();
+    if (n === "dm" || n === "gm") return S.roster.some((r) => r.id === "dm" && r.controller === "agent") ? "dm" : null;
+    for (const r of agentSeats()) {
+      if (r.id.toLowerCase() === n || r.name.toLowerCase() === n || r.name.toLowerCase().split(/\s+/)[0] === n) return r.id;
+    }
+    return null;
+  }
+
+  function toOptions() {
+    return [{ id: "table", name: "Table" }].concat(agentSeats().map((r) => ({ id: r.id, name: r.role === "dm" ? "DM" : r.name })));
+  }
+
+  function setTo(id, fromMention) {
+    const opts = toOptions();
+    if (!opts.some((o) => o.id === id)) id = "table";
+    S.to = id;
+    S.toFromMention = Boolean(fromMention);
+    for (const c of document.querySelectorAll("#to-select .tochip")) c.classList.toggle("on", c.dataset.id === id);
+    const sel = $("#to-select select");
+    if (sel) sel.value = id;
+    const name = (opts.find((o) => o.id === id) || opts[0]).name;
+    composer.placeholder = id === "table" ? "Say something to the table…" : "Private note to " + name + "…";
+    composer.style.setProperty("--seat", id === "table" ? "var(--accent)" : seatColor(id));
+  }
+
+  /** The "To" selector: segmented chips when there are few seats, a dropdown otherwise. */
+  function buildToSelector() {
+    const root = $("#to-select");
+    root.innerHTML = "";
+    const opts = toOptions();
+    if (opts.length <= 5) {
+      for (const o of opts) {
+        const chip = el("button", "tochip", o.name);
+        chip.type = "button";
+        chip.dataset.id = o.id;
+        chip.style.setProperty("--seat", o.id === "table" ? "var(--accent)" : seatColor(o.id));
+        chip.addEventListener("click", () => { setTo(o.id); composer.focus(); });
+        root.appendChild(chip);
+      }
+    } else {
+      const sel = el("select");
+      sel.setAttribute("aria-label", "Who hears this");
+      for (const o of opts) sel.appendChild(new Option(o.id === "table" ? "To: Table" : "To: " + o.name, o.id));
+      sel.addEventListener("change", () => { setTo(sel.value); composer.focus(); });
+      root.appendChild(sel);
+    }
+    setTo(S.to || "table");
+  }
+
   function send() {
     const text = composer.value.trim();
     if (!text) return;
-    const targets = [...S.to].filter((x) => x !== "coordinator");
+    // A leading @mention is the engine's job (it only parses it when `to` is absent); otherwise the selector decides.
+    const mention = mentionedSeat(text);
     const cmd = { type: "say", text };
-    if (targets.length) cmd.to = targets.length === 1 ? targets[0] : targets;
+    if (!mention && S.to && S.to !== "table") cmd.to = S.to;
+    // The engine echoes the human's line back as a `line` event, so nothing is rendered locally.
     if (!sendCommand(cmd)) return;
-    S.pendingEcho.push({ text });
-    addHumanMessage(text, targets, Date.now());
     composer.value = "";
+    autoGrow(composer, 200);
+    if (S.toFromMention) setTo("table");
   }
   $("#btn-send").addEventListener("click", send);
-  $("#btn-stop").addEventListener("click", () => sendCommand({ type: "interrupt" }));
+  $("#btn-stop").addEventListener("click", () => {
+    if (sendCommand({ type: "interrupt" })) addNotice(S.feed, "Stop requested.", "", Date.now());
+  });
   composer.addEventListener("keydown", (e) => {
     if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); send(); }
   });
+  composer.addEventListener("input", () => {
+    autoGrow(composer, 200);
+    const mention = mentionedSeat(composer.value);
+    if (mention && mention !== S.to) setTo(mention, true);
+    else if (!mention && S.toFromMention) setTo("table");
+  });
   document.addEventListener("keydown", (e) => {
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k" && document.body.classList.contains("on-table")) {
+    if (!document.body.classList.contains("on-table")) return;
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
       e.preventDefault();
       composer.focus();
     }
@@ -757,8 +1078,31 @@
 
   // --------------------------------------------------------------- sidebar
 
-  $("#btn-sheets").addEventListener("click", () => document.body.classList.toggle("sidebar-open"));
+  function applySidebarState() {
+    document.body.classList.toggle("sidebar-rail", S.side.rail);
+    for (const b of document.querySelectorAll(".side-tab, .rail-btn")) b.classList.toggle("active", b.dataset.tab === S.side.tab);
+    for (const name of ["chats", "sheets", "world"]) $("#side-" + name).classList.toggle("hidden", name !== S.side.tab);
+    markVisibleRead();
+  }
+
+  function selectTab(tab) {
+    S.side.tab = tab;
+    try { localStorage.setItem("tt.sideTab", tab); } catch { /* private mode */ }
+    applySidebarState();
+  }
+
+  function setRail(rail) {
+    S.side.rail = rail;
+    try { localStorage.setItem("tt.sidebar", rail ? "rail" : "open"); } catch { /* private mode */ }
+    applySidebarState();
+  }
+
+  for (const b of document.querySelectorAll(".side-tab")) b.addEventListener("click", () => selectTab(b.dataset.tab));
+  for (const b of document.querySelectorAll(".rail-btn")) b.addEventListener("click", () => { selectTab(b.dataset.tab); setRail(false); });
+  $("#btn-sidebar-collapse").addEventListener("click", () => setRail(true));
+  $("#btn-drawer").addEventListener("click", () => { document.body.classList.toggle("sidebar-open"); markVisibleRead(); });
   $("#btn-sidebar-close").addEventListener("click", () => document.body.classList.remove("sidebar-open"));
+  window.matchMedia("(max-width: 999px)").addEventListener("change", () => { document.body.classList.remove("sidebar-open"); applySidebarState(); });
 
   function buildTabs() {
     const root = $("#sheet-tabs");
@@ -766,24 +1110,16 @@
     const ids = [...S.sheets.keys()];
     const human = S.humanSeat && S.sheets.has(S.humanSeat) ? S.humanSeat : null;
     if (human) { ids.splice(ids.indexOf(human), 1); ids.unshift(human); }
-    if (!S.activeTab || (S.activeTab !== "world" && !S.sheets.has(S.activeTab))) S.activeTab = human || ids[0] || "world";
+    if (!S.activeSheet || !S.sheets.has(S.activeSheet)) S.activeSheet = human || ids[0] || null;
     for (const id of ids) {
       const s = S.sheets.get(id);
-      const t = el("button", "tab" + (S.activeTab === id ? " active" : ""), s.name + (id === S.humanSeat ? " (you)" : ""));
+      const t = el("button", "tab" + (S.activeSheet === id ? " active" : ""), s.name + (id === S.humanSeat ? " (you)" : ""));
       t.type = "button";
-      t.addEventListener("click", () => { S.activeTab = id; buildTabs(); });
+      t.style.setProperty("--seat", seatColor(id));
+      t.addEventListener("click", () => { S.activeSheet = id; buildTabs(); });
       root.appendChild(t);
     }
-    const w = el("button", "tab" + (S.activeTab === "world" ? " active" : ""), "World");
-    w.type = "button";
-    w.addEventListener("click", () => { S.activeTab = "world"; buildTabs(); });
-    root.appendChild(w);
-    renderActiveTab();
-  }
-
-  function renderActiveTab() {
-    if (S.activeTab === "world") renderWorld();
-    else if (S.sheets.has(S.activeTab)) renderSheet(S.sheets.get(S.activeTab));
+    if (S.activeSheet && S.sheets.has(S.activeSheet)) renderSheet(S.sheets.get(S.activeSheet));
     else $("#sheet-view").innerHTML = "<p class='muted'>No character sheets yet.</p>";
   }
 
@@ -793,11 +1129,11 @@
       const r = await api("/api/campaigns/" + encodeURIComponent(S.slug) + "/world");
       S.world = (r && r.text) || "";
     } catch { S.world = ""; }
-    if (S.activeTab === "world") renderWorld();
+    renderWorld();
   }
 
   function renderWorld() {
-    const v = $("#sheet-view");
+    const v = $("#world-view");
     v.innerHTML = S.world.trim()
       ? "<div class='world'>" + renderMd(S.world) + "</div>"
       : "<p class='muted'>The world has not been written yet. The worldbuilder fills this in when the campaign starts.</p>";
@@ -1011,6 +1347,7 @@
 
   // ----------------------------------------------------------------- boot
 
+  applySidebarState();
   window.addEventListener("hashchange", route);
   route();
 })();
