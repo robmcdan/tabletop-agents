@@ -137,12 +137,19 @@ export async function createEngine(slug: string, opts: EngineOptions = {}): Prom
   function humanName(): string {
     return humanSeat === "dm" ? "DM" : (sheets.find((s) => s.id === humanSeat)?.name ?? "You");
   }
-  /** Keys of lines already shown live, so the coordinator's later copy is not shown twice. */
-  const liveKeys: string[] = [];
+  /**
+   * Keys of recently shown lines, so a line is not shown twice: a seat's live
+   * reply and the coordinator's later copy, the human's own words re-posted by
+   * the coordinator, or the coordinator repeating itself across turns. Short
+   * lines ("Yes.") are allowed to repeat.
+   */
+  const shownKeys: string[] = [];
   function pushLines(ls: TableLine[]) {
     for (const l of ls) {
-      if (!l.live && !l.private && liveKeys.includes(lineKey(l.speaker, l.text))) continue;
-      if (l.live) { liveKeys.push(lineKey(l.speaker, l.text)); if (liveKeys.length > 60) liveKeys.shift(); }
+      const key = lineKey(l.speaker, l.text);
+      const dedupable = !l.private && l.text.replace(/[^a-z0-9]/gi, "").length >= 15;
+      if (dedupable && shownKeys.includes(key)) continue;
+      if (dedupable) { shownKeys.push(key); if (shownKeys.length > 80) shownKeys.shift(); }
       lines.push(l);
       emit({ type: "line", line: l });
     }
