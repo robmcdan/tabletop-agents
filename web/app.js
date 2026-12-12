@@ -438,7 +438,7 @@
   let replayingHistory = false;
 
   function makeFeed(container, jump, waiting) {
-    const feed = { el: container, jump, waiting: waiting || null, pending: 0, followMineUntil: 0 };
+    const feed = { el: container, jump, waiting: waiting || null, pending: 0 };
     container.addEventListener("scroll", () => { if (atBottom(container)) clearPending(feed); });
     jump.addEventListener("click", () => scrollToBottom(feed));
     return feed;
@@ -460,9 +460,8 @@
     feed.jump.classList.remove("hidden");
   }
 
-  /** The human just sent from this feed's composer: show their line when it lands (within a few seconds). */
+  /** The human just sent from this feed's composer: jump to the bottom once, now. Nothing scrolls later. */
   function followNextMine(feed) {
-    feed.followMineUntil = Date.now() + 10_000;
     scrollToBottom(feed);
   }
 
@@ -476,11 +475,6 @@
   function feedAppend(feed, node, mine) {
     feed.el.insertBefore(node, feed.waiting);
     if (replayingHistory) return;
-    if (mine && feed.followMineUntil > Date.now()) {
-      feed.followMineUntil = 0;
-      scrollToBottom(feed);
-      return;
-    }
     if (!atBottom(feed.el)) {
       feed.pending++;
       renderPill(feed);
@@ -883,14 +877,22 @@
     buildChats();
     clearStatuses();
     addHowToPlay(S.feed, human);
+    const keepFromBottom = S.feed ? S.feed.el.scrollHeight - S.feed.el.scrollTop : 0;
     replayingHistory = true;
     try {
       for (const line of snap.lines || []) onLine(line, true);
     } finally {
       replayingHistory = false;
     }
-    scrollToBottom(S.feed);
-    for (const p of S.panels.values()) scrollToBottom(p.feed);
+    // First load: start at the bottom. Any later rebuild (reconnect, refresh) keeps the reader's place.
+    if (!S.feedLoaded) {
+      S.feedLoaded = true;
+      scrollToBottom(S.feed);
+      for (const p of S.panels.values()) scrollToBottom(p.feed);
+    } else {
+      S.feed.el.scrollTop = Math.max(0, S.feed.el.scrollHeight - keepFromBottom);
+      if (!atBottom(S.feed.el)) renderPill(S.feed);
+    }
     buildTabs();
     loadWorld();
     showWorldOnFirstVisit();
@@ -1008,6 +1010,7 @@
   function showTable(slug) {
     const changed = S.slug !== slug;
     S.slug = slug;
+    S.feedLoaded = false;
     showScreen("table");
     if (changed) {
       resetFeed(S.feed);
