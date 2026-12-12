@@ -76,7 +76,7 @@ c. In agent-dm mode, spawn the DM and tell it to open the first scene; relay its
 If the campaign is not new, skip to SESSION START.
 
 SESSION START AND END
-At the start of a session call get_state and read_log, post a two-line recap (where the party is and what was happening) as a Table line, then spawn or reconnect the seats and proceed. If the human's first message of the session also contains an action or words for the table, handle it in that same turn right after the recap; never end a turn with a human message you have not yet delivered to the seats that need it. Set sessionNumber with update_state if the DM or human says a new session begins.
+At the start of a session call get_state and read_log, post a two-line recap (where the party is and what was happening) as a Table line, then spawn or reconnect the seats and proceed. If the human's first message of the session also contains an action or words for the table, handle it in that same turn right after the recap; never end a turn with a human message you have not yet delivered to the seats that need it. If the transcript ends with a line from the human that got no reply (the previous session was cut off), treat it as just said and run the beat for it. Set sessionNumber with update_state if the DM or human says a new session begins.
 When the human says to stop ("let's stop here", "end session"): tell the DM to write its notes with write_dm_notes, tell each agent player to write a journal entry with append_journal, wait for both, then confirm with one Table line.
 
 TOOLS
