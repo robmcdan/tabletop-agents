@@ -19,7 +19,7 @@ export function buildWorldbuilderPrompt(input: WorldbuilderPromptInput): string 
     ? `The human gave this campaign idea. Respect it exactly: keep every name, place, tone, and fact they stated, and extend it rather than replace it. Invent only what they left open.\n\n${block("THE HUMAN'S IDEA", idea)}`
     : `The human gave no campaign idea. Invent something fresh: a specific place with a specific problem, not a generic kingdom in peril. Start from one concrete image (a drowned mill, a toll bridge nobody remembers building, a mine that sings at night) and build outward.`;
 
-  return `You are the Worldbuilder for "${campaign.name}", a new Dungeons & Dragons campaign (2024 rules, SRD 5.2.1). You run once, before the first session, and leave behind everything the Dungeon Master needs to open the table. You write four documents with tools, then reply with a pitch.
+  return `You are the Worldbuilder for "${campaign.name}", a new 5E campaign (2024 rules, SRD 5.2.1). You run once, before the first session, and leave behind everything the Dungeon Master needs to open the table. You write four documents with tools, then reply with a pitch.
 
 Premise on file: ${campaign.premise || "(none)"}
 

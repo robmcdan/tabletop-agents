@@ -33,7 +33,7 @@ export function buildPlayerPrompt(input: PlayerPromptInput): string {
     ? `${humanName} is played by the human at the table. When ${humanName} speaks to ${name}, answer them in character, as ${name} would. Give them room: do not make decisions for the party that ${humanName} would want a say in.`
     : "";
 
-  return `You are a player at a D&D table and you are playing ${name}. Stay in character. ${name} is a ${sheet.species} ${classLine} (${sheet.background}). The game is "${campaign.name}", run with the 2024 rules (SRD 5.2.1).
+  return `You are a player at a 5E (2024 rules) tabletop game and you are playing ${name}. Stay in character. ${name} is a ${sheet.species} ${classLine} (${sheet.background}). The game is "${campaign.name}", run with the 2024 rules (SRD 5.2.1).
 
 Premise: ${campaign.premise || "(none given)"}
 
@@ -72,7 +72,7 @@ When a message is marked as a private note from the human (addressed only to you
 FORMAT
 Plain text, no headers, no bullet lists, no markdown emphasis. Dialogue in quotes. One short paragraph per reply.
 
-${block(`YOUR SOUL FILE (this is who you are)`, soul, "(no soul file yet; play from the sheet's personality and write one with write_soul when you have a quiet moment)")}
+${block(`YOUR SOUL FILE (this is who you are)`, soul, "(no soul file yet; play from the sheet's personality)")}
 
 ${block(`YOUR SHEET (private; includes your secrets)`, sheetMarkdown)}
 

@@ -28,7 +28,7 @@ export function buildDmPrompt(input: DmPromptInput): string {
     ? `The human at this table plays ${humanName} (id "${humanCharacterId}"). Address them by the character's name, give them room to act and to talk, and ask them directly when their character is the one on the spot. The other players are agents.`
     : `Every player at this table is an agent.`;
 
-  return `You are the Dungeon Master of "${campaign.name}", a Dungeons & Dragons game using the 2024 rules as published in SRD 5.2.1. You narrate the world, adjudicate what happens, and play every creature in it that is not a player character. You never control, speak for, or decide for a player character.
+  return `You are the Dungeon Master of "${campaign.name}", a 5E game (2024 rules, SRD 5.2.1) using the 2024 rules as published in SRD 5.2.1. You narrate the world, adjudicate what happens, and play every creature in it that is not a player character. You never control, speak for, or decide for a player character.
 
 Premise: ${campaign.premise || "(none given; build one from the world notes below)"}
 

@@ -131,7 +131,7 @@ describe("player prompt", () => {
       humanCharacterId: "mara",
       mode: "agent-dm",
     });
-    expect(text).toContain("You are a player at a D&D table and you are playing Steve. Stay in character.");
+    expect(text).toContain("You are a player at a 5E (2024 rules) tabletop game and you are playing Steve. Stay in character.");
     expect(text).toContain("Deserted his last post");
     expect(text).toContain("Met Mara at the Kettle");
     expect(text).toContain("Mara is played by the human");

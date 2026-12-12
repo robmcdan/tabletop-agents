@@ -1,6 +1,6 @@
 # Tabletop Agents
 
-Local D&D (2024 rules, SRD 5.2.1) table where the seats are Claude agents.
+Local 5E (2024 rules, SRD 5.2.1) table where the seats are Claude agents.
 Read docs/ARCHITECTURE.md before changing how agents, tools, or files fit
 together; it is the contract the modules were built against.
 

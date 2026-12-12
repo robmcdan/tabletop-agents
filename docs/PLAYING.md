@@ -17,7 +17,8 @@ Open the app and pick **New campaign**.
   ("a nervous archer who talks too much"). The scribe agent writes the rest.
 
 The first start of a new campaign takes a few minutes while the worldbuilder
-and scribe work. You can watch them in their panes.
+and scribe work. Their progress shows in the dotted waiting rows under the
+transcript.
 
 ## The table
 

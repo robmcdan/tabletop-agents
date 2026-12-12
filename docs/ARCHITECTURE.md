@@ -1,6 +1,6 @@
 # Architecture
 
-Tabletop Agents runs a D&D game (2024 rules, SRD 5.2.1 content) where every seat
+Tabletop Agents runs a 5E game (2024 rules, SRD 5.2.1 content) where every seat
 at the table is either a human or a Claude agent. One **coordinator** agent is
 the only thing the human talks to. The **Dungeon Master** and each **player
 character** are subagents the coordinator spawns once per session and then

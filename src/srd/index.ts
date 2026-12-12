@@ -1,5 +1,5 @@
 /**
- * SRD 5.2.1 (D&D 2024 rules) data layer.
+ * SRD 5.2.1 (5E 2024 rules) data layer.
  *
  * Loads the JSON files under data/srd/2024/ (fetched by scripts/fetch-srd.ts
  * from the 5e-bits/5e-srd-api project) plus the extracted rules chapters under

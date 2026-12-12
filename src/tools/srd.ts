@@ -25,7 +25,7 @@ export function srdTools(srd: Srd): ReturnType<typeof tool>[] {
 
   const srdSearch = tool(
     "srd_search",
-    "Fuzzy search the SRD 5.2.1 (D&D 2024 rules) for spells, monsters, equipment, magic items, classes, subclasses, " +
+    "Fuzzy search the SRD 5.2.1 (5E 2024 rules) for spells, monsters, equipment, magic items, classes, subclasses, " +
       "species, backgrounds, feats, class features, species traits, conditions, skills, weapon properties, poisons, and rules sections. " +
       "Use this when you know roughly what something is called but not its exact index, or to see what options exist " +
       "(e.g. 'fire', 'goblin', 'healing potion', 'sword'). Returns a ranked list with one-line summaries and the index " +

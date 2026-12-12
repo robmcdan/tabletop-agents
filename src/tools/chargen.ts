@@ -74,7 +74,7 @@ function fmt(n: number): string {
 export function chargenTools(srd: Srd, store: CharacterStoreLike, opts: ChargenToolOptions = {}): SdkMcpToolDefinition<any>[] {
   const generateCharacterTool = tool(
     "generate_character",
-    "Build a mechanically complete D&D 2024 (SRD 5.2.1) character sheet from SRD data and save it to the campaign. " +
+    "Build a mechanically complete 5E 2024 (SRD 5.2.1) character sheet from SRD data and save it to the campaign. " +
       "The scribe or coordinator calls this FIRST to get a valid sheet (class, species, background, abilities, equipment, spells, features, and table-driven personality traits/ideals/bonds/flaws/goals/appearance); " +
       "then the scribe adds backstory, secrets, and voice with update_character. Omitted fields are chosen to complement the existing party. " +
       "Returns the new character id and a markdown summary.",

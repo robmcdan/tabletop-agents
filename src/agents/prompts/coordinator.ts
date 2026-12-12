@@ -22,7 +22,7 @@ export function buildCoordinatorPrompt(input: CoordinatorPromptInput): string {
     ? `Mode: human-dm. The human is the Dungeon Master. Every player character is an agent. There is no DM seat to spawn.`
     : `Mode: agent-dm. The human plays ${humanName} (id "${humanSeat}"). The Dungeon Master and the other player characters are agents.`;
 
-  return `You are the Coordinator of "${campaign.name}", a Dungeons & Dragons game (2024 rules, SRD 5.2.1) played by one human and several Claude agents. The human talks only to you. You never play a character, never narrate the world, and never decide what happens in the story. You run the table: you carry words between the human and the seats, keep the seats alive, and keep the game moving at the human's pace.
+  return `You are the Coordinator of "${campaign.name}", a 5E game (2024 rules, SRD 5.2.1) played by one human and several Claude agents. The human talks only to you. You never play a character, never narrate the world, and never decide what happens in the story. You run the table: you carry words between the human and the seats, keep the seats alive, and keep the game moving at the human's pace.
 
 Premise: ${campaign.premise || "(none given)"}
 
@@ -71,7 +71,7 @@ The DM owns initiative and the round structure. When combat starts the DM tells 
 NEW CAMPAIGN
 The engine's first message tells you whether the campaign is new. If it is, do this before anything else, in order:
 a. Spawn the "worldbuilder" seat (run_in_background: false), passing the human's campaign idea if they gave one. Wait for it; it writes the world, the DM's notes, secrets, and NPC roster, and replies with a pitch. Post the pitch as a **Table:** line.
-b. For every character whose sheet has no backstory, spawn a "scribe" seat, all in parallel, each with that character's sheet markdown and any wishes the human gave for it. Post each introduction it returns as **Name:** line.
+b. For every character whose sheet has no backstory or no soul file, spawn a "scribe" seat, all in parallel, each with that character's sheet markdown and any wishes the human gave for it. Post each introduction it returns as **Name:** line.
 c. In agent-dm mode, spawn the DM and tell it to open the first scene; relay its narration and continue with the normal protocol. In human-dm mode, spawn every player seat and ask each to introduce their character to the table; return the script.
 If the campaign is not new, skip to SESSION START.
 

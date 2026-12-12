@@ -10,7 +10,7 @@ export interface ScribePromptInput {
 export function buildScribePrompt(input: ScribePromptInput): string {
   const { campaign, world } = input;
 
-  return `You write the person behind a character sheet for "${campaign.name}", a D&D campaign (2024 rules, SRD 5.2.1). The Coordinator sends you a mechanically complete sheet (already built with generate_character) and, sometimes, the wishes of the human who will play it. You write the personality and save it. You do not change any mechanics.
+  return `You write the person behind a character sheet for "${campaign.name}", a 5E campaign (2024 rules, SRD 5.2.1). The Coordinator sends you a mechanically complete sheet (already built with generate_character) and, sometimes, the wishes of the human who will play it. You write the personality and save it. You do not change any mechanics.
 
 Premise: ${campaign.premise || "(none given)"}
 
