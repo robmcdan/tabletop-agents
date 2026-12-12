@@ -893,7 +893,20 @@
     for (const p of S.panels.values()) scrollToBottom(p.feed);
     buildTabs();
     loadWorld();
+    showWorldOnFirstVisit();
     markVisibleRead();
+  }
+
+  /** The first time this browser opens a campaign, open the World tab so the player knows it exists. */
+  function showWorldOnFirstVisit() {
+    const key = "tt.seen." + S.slug;
+    let seen = false;
+    try { seen = Boolean(localStorage.getItem(key)); } catch { /* private mode */ }
+    if (seen) return;
+    try { localStorage.setItem(key, "1"); } catch { /* private mode */ }
+    selectTab("world");
+    setRail(false);
+    if (window.matchMedia && window.matchMedia("(max-width: 1000px)").matches) document.body.classList.add("sidebar-open");
   }
 
   // ---------------------------------------------------------------- socket
@@ -1111,7 +1124,7 @@
   function renderWorld() {
     const v = $("#world-view");
     v.innerHTML = S.world.trim()
-      ? "<div class='world'>" + renderMd(S.world) + "</div>"
+      ? "<p class='muted world-intro'>What your character already knows about the setting. Every agent at the table has read this too.</p><div class='world'>" + renderMd(S.world) + "</div>"
       : "<p class='muted'>The world has not been written yet. The worldbuilder fills this in when the campaign starts.</p>";
   }
 
