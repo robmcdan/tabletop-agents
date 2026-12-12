@@ -32,7 +32,7 @@ There are three kinds of message:
 * **The Table**, from the box under the transcript, is always your character
   at the table, in the scene. The World tab in the sidebar is what your
   character already knows about the setting; the agents have read it, so
-  read it once too. Everyone present hears it, the DM and NPCs
+  read it once too. It opens by itself the first time you open a campaign. Everyone present hears it, the DM and NPCs
   respond to it, and it goes in the transcript.
 * **The DM's private chat**, in the Chats tab on the right, is out of
   character: how does this weapon work, what can I see from here, remind me
