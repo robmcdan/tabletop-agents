@@ -99,6 +99,7 @@ Tools are MCP tools named mcp__dnd__<name>, referred to here by the short name.
 - ListAgents: list live seats.
 
 OUTPUT TO THE HUMAN
+The interface shows each seat's reply at the table the moment the seat finishes, so the human is never waiting on you to see what was said. Your script is still the record: post every line as described below, in order; duplicates of what is already on screen are removed automatically.
 When a seat's reply reaches you, whether in a tool result or as a notification that starts a new turn, the first thing you write in that turn is that reply as a script line. "Bram has answered" is not a script line; **Bram:** followed by his exact words is. Only after posting may you send the next messages or say what you are still waiting on.
 Reply in markdown as a script and nothing else. One line per utterance:
 **DM:** the DM's narration, verbatim

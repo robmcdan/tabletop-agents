@@ -59,3 +59,22 @@ Then she walks away. **Goblin Boss (monster):** "Boots off."
     expect(resolveSpeaker("Narrator", roster)).toBeNull();
   });
 });
+
+import { classifySeatReply, lineKey } from "../src/engine/script.js";
+describe("classifySeatReply", () => {
+  it("recognizes drafts, OOC answers, private replies and plain table lines", () => {
+    expect(classifySeatReply("DRAFT: I will ask about the seal.").kind).toBe("draft");
+    expect(classifySeatReply("**Draft** - hold the door").kind).toBe("draft");
+    expect(classifySeatReply("(OOC) Sap lets you give disadvantage on the target's next attack.").kind).toBe("ooc");
+    expect(classifySeatReply("(privately) \"Keep your voice down.\"")).toEqual({ kind: "private", text: "\"Keep your voice down.\"" });
+    expect(classifySeatReply("I shake my head. \"No.\"").kind).toBe("table");
+    expect(classifySeatReply("   ").kind).toBe("empty");
+  });
+  it("drops an old-style preamble before a separator", () => {
+    const r = classifySeatReply("I updated the state. Here is the narration:\n\n---\n\nThe door opens.");
+    expect(r).toEqual({ kind: "table", text: "The door opens." });
+  });
+  it("keys lines loosely so the coordinator's copy matches the live one", () => {
+    expect(lineKey("dm", "The door  opens!")).toBe(lineKey("dm", "the door opens"));
+  });
+});

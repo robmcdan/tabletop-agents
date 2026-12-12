@@ -25,7 +25,7 @@ import { buildCoordinatorPrompt, buildDmPrompt, buildPlayerPrompt, buildScribePr
 import type { CharacterSheet } from "../rules/schema.js";
 import type { CampaignState } from "../campaign/types.js";
 import type { GameEngine, GameEvent, RosterEntry, Seat, Snapshot, ClientCommand, LogLine, TableLine } from "./types.js";
-import { parseScript } from "./script.js";
+import { parseScript, splitNpcSpeech, classifySeatReply, lineKey } from "./script.js";
 
 const SRD_TOOLS = ["mcp__dnd__srd_search", "mcp__dnd__srd_get", "mcp__dnd__srd_rule", "mcp__dnd__srd_class_spells"];
 const PLAYER_TOOLS = [
@@ -137,9 +137,36 @@ export async function createEngine(slug: string, opts: EngineOptions = {}): Prom
   function humanName(): string {
     return humanSeat === "dm" ? "DM" : (sheets.find((s) => s.id === humanSeat)?.name ?? "You");
   }
+  /** Keys of lines already shown live, so the coordinator's later copy is not shown twice. */
+  const liveKeys: string[] = [];
   function pushLines(ls: TableLine[]) {
-    for (const l of ls) { lines.push(l); emit({ type: "line", line: l }); }
+    for (const l of ls) {
+      if (!l.live && !l.private && liveKeys.includes(lineKey(l.speaker, l.text))) continue;
+      if (l.live) { liveKeys.push(lineKey(l.speaker, l.text)); if (liveKeys.length > 60) liveKeys.shift(); }
+      lines.push(l);
+      emit({ type: "line", line: l });
+    }
     if (lines.length > 500) lines.splice(0, lines.length - 500);
+  }
+  /** Seats whose next reply is a private draft (the coordinator asked for one) or a private note reply. */
+  const expectDraft = new Set<Seat>();
+  const expectPrivate = new Set<Seat>();
+  function isSeat(id: Seat): boolean {
+    return id === "dm" || sheets.some((c) => c.id === id && c.controller === "agent");
+  }
+  /** A seat replied: post it to the table now unless it is a draft, OOC, or private. */
+  function relaySeatReply(seat: Seat, raw: string, ts: number) {
+    const { kind, text } = classifySeatReply(raw);
+    if (kind === "empty") return;
+    if (kind === "draft" || expectDraft.has(seat)) { expectDraft.delete(seat); return; }
+    const name = seat === "dm" ? "DM" : (sheets.find((c) => c.id === seat)?.name ?? seat);
+    if (kind === "ooc" || kind === "private" || expectPrivate.has(seat)) {
+      expectPrivate.delete(seat);
+      pushLines([{ speaker: seat, speakerName: name, text, ts, private: true, to: humanSeat, live: true }]);
+      return;
+    }
+    const base: TableLine = { speaker: seat, speakerName: name, text, ts, private: false, live: true };
+    pushLines(seat === "dm" ? splitNpcSpeech(base, roster()).map((l) => ({ ...l, live: true })) : [base]);
   }
   // Rebuild the gameplay feed from the transcript so a reload shows history.
   for (const l of recentLog) {
@@ -336,14 +363,21 @@ export async function createEngine(slug: string, opts: EngineOptions = {}): Prom
               await store.appendLog({ from, text: block.text, ts });
               recentLog.push({ from, text: block.text, ts });
               pushLines(parseScript(block.text, roster(), ts, humanSeat));
+            } else if (isSeat(from)) {
+              relaySeatReply(from, block.text, ts);
             }
           } else if (block.type === "tool_use") {
             const name = block.name.replace(/^mcp__dnd__/, "");
             emit({ type: "status", from, state: "tool", detail: name });
             if (from === "coordinator" && (block.name === "Agent" || block.name === "SendMessage")) {
-              const input = block.input as { subagent_type?: string; to?: string; recipient?: string };
+              const input = block.input as { subagent_type?: string; to?: string; recipient?: string; prompt?: string; message?: string; content?: string };
               const target = input.subagent_type ?? seatByAgentId.get(input.to ?? input.recipient ?? "") ?? input.to ?? "?";
               emit({ type: "status", from: target, state: "thinking" });
+              const sent = input.prompt ?? input.message ?? input.content ?? "";
+              if (isSeat(target)) {
+                if (/\bdraft\b/i.test(sent) && !/\bfinal\b/i.test(sent)) expectDraft.add(target);
+                if (/out of character|\(privately\)|private note|privately/i.test(sent)) expectPrivate.add(target);
+              }
             }
           }
         }
@@ -494,6 +528,7 @@ export async function createEngine(slug: string, opts: EngineOptions = {}): Prom
       void store.appendLog({ from: label, text: to.length ? `${header} ${cmd.text}` : cmd.text, ts });
       recentLog.push({ from: "human", text: cmd.text, ts });
       const targets = to.filter((t) => t !== "table");
+      for (const t of targets) if (isSeat(t)) expectPrivate.add(t);
       pushLines([{ speaker: humanSeat, speakerName: humanName(), text: cmd.text, ts, private: targets.length > 0, to: targets[0] }]);
       inbox.push({ type: "user", message: { role: "user", content: text }, parent_tool_use_id: null });
       emit({ type: "status", from: "coordinator", state: "thinking" });

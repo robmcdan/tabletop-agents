@@ -46,6 +46,8 @@ export interface TableLine {
   npc?: boolean;
   /** What kind of thing is speaking, as the DM labelled it: "NPC", "monster", "widow", "goblin"... */
   kind?: string;
+  /** Posted straight from the seat's reply as it arrived, before the coordinator's script */
+  live?: boolean;
 }
 
 export type GameEvent =

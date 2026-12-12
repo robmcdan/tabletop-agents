@@ -107,3 +107,29 @@ function isRosterName(name: string, roster: RosterEntry[]): boolean {
   if (n === "dm" || n === "table" || n === "dungeon master") return true;
   return roster.some((r) => normalize(r.name) === n || normalize(r.id) === n || normalize(r.name).split(" ")[0] === n);
 }
+
+/**
+ * Classify a seat's raw reply so the engine can post it to the table the
+ * moment it arrives instead of waiting for the coordinator's script.
+ */
+export type SeatReplyKind = "draft" | "ooc" | "private" | "table" | "empty";
+
+export function classifySeatReply(raw: string): { kind: SeatReplyKind; text: string } {
+  let text = raw.trim();
+  if (!text) return { kind: "empty", text };
+  // An older DM prompt wrapped narration in a preamble and a separator; keep what follows the last separator.
+  const sep = text.lastIndexOf("\n---");
+  if (sep >= 0) {
+    const after = text.slice(sep + 4).trim();
+    if (after) text = after;
+  }
+  if (/^(\*\*)?draft\b/i.test(text)) return { kind: "draft", text: text.replace(/^(\*\*)?draft(\*\*)?\s*[:.-]?\s*/i, "").trim() };
+  if (/^\(?ooc\)?[:\s]/i.test(text) || /^\(out of character\)/i.test(text)) return { kind: "ooc", text };
+  if (/^\(privately\)/i.test(text)) return { kind: "private", text: text.replace(/^\(privately\)\s*/i, "").trim() };
+  return { kind: "table", text };
+}
+
+/** Normalize text for duplicate detection between a live seat line and the coordinator's later copy. */
+export function lineKey(speaker: string, text: string): string {
+  return speaker + "|" + text.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().slice(0, 120);
+}

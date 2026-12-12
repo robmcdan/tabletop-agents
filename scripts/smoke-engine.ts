@@ -15,12 +15,14 @@ const { slug } = await api.create(fresh
     libraryCampaign: "the-salt-road", libraryCharacter: mode === "agent-dm" ? "kestrel-vane" : undefined, libraryParty: true,
   });
 console.log("campaign", slug, "root", root);
+const t0 = Date.now();
 const engine = await createEngine(slug, { campaignsRoot: root, apiKey: resolveApiKey() });
 let resolveTurn: (() => void) | undefined;
 const nextTurn = () => new Promise<void>((r) => (resolveTurn = r));
 engine.subscribe((e) => {
   if (e.type === "stream") return;
-  if (e.type === "message") console.log(`\n[${e.from}] ${e.text.slice(0, 1200)}`);
+  if (e.type === "line") console.log(`\n  LINE +${((Date.now() - t0) / 1000).toFixed(0)}s ${e.line.live ? "live " : "script "}${e.line.private ? "private " : ""}${e.line.speakerName}: ${e.line.text.slice(0, 100)}`);
+  if (e.type === "message") console.log(`\n[${e.from}] ${e.text.slice(0, 300)}`);
   else if (e.type === "status") console.log(`  (${e.from}: ${e.state}${e.detail ? " " + e.detail : ""})`);
   else if (e.type === "turn_end") { console.log(`== turn end, cost $${e.costUsd.toFixed(3)}`); resolveTurn?.(); }
   else if (e.type === "error") console.log("!! error", e.message);
