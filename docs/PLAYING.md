@@ -52,8 +52,8 @@ them.
 
 **Stop** interrupts the current turn.
 
-Typing `/respawn dm` (or `/respawn <character id>`) in the composer forgets
-that seat's agent so it is spawned fresh with the current prompts; it
+Typing `/respawn dm`, `/respawn <character id>`, or `/respawn all` in the
+composer forgets that seat's agent so it is spawned fresh with the current prompts; it
 catches up from its notes or journal, its soul file, and the transcript.
 Useful after updating the app, since a running seat keeps the prompt it was
 started with.

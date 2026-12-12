@@ -455,16 +455,18 @@ export async function createEngine(slug: string, opts: EngineOptions = {}): Prom
       // coordinator spawns it fresh (with the current prompt) and it catches up from the files.
       const slash = /^\s*\/respawn\s+(\S+)\s*$/i.exec(cmd.text);
       if (slash) {
-        const seat = resolveSeat(slash[1]) ?? slash[1];
         const ids = { ...(state.agentIds ?? {}) };
-        const had = seat in ids;
-        delete ids[seat];
+        const seats = slash[1].toLowerCase() === "all" ? Object.keys(ids) : [resolveSeat(slash[1]) ?? slash[1]];
+        for (const seat of seats) {
+          delete ids[seat];
+          for (const [id, s] of seatByAgentId) if (s === seat) seatByAgentId.delete(id);
+        }
         void store.saveState({ agentIds: ids }).then((next) => { state = next; emit({ type: "state", state }); });
-        for (const [id, s] of seatByAgentId) if (s === seat) seatByAgentId.delete(id);
         const ts = Date.now();
-        emit({ type: "message", from: "coordinator", text: had ? `Seat "${seat}" will be spawned fresh on its next turn.` : `No live seat "${seat}" to respawn; it will be spawned when next needed.`, ts, kind: "system" });
-        pushLines([{ speaker: "table", speakerName: "Table", text: `(${seat} seat reset; it will be spawned fresh and catch up from its notes and the transcript)`, ts, private: false }]);
-        inbox.push({ type: "user", message: { role: "user", content: `[to: table]\n[system] The "${seat}" seat was reset by the human. Its old agent id is gone from state. Spawn it again with the Agent tool the next time it needs to act, and do not reply to this message.` }, parent_tool_use_id: null });
+        const list = seats.length ? seats.join(", ") : "(none)";
+        emit({ type: "message", from: "coordinator", text: `Reset: ${list}. Each will be spawned fresh on its next turn.`, ts, kind: "system" });
+        pushLines([{ speaker: "table", speakerName: "Table", text: `(seats reset: ${list}; they will be spawned fresh and catch up from their notes, soul files, journals and the transcript)`, ts, private: false }]);
+        inbox.push({ type: "user", message: { role: "user", content: `[to: table]\n[system] These seats were reset by the human: ${list}. Their old agent ids are gone from state. Spawn each again with the Agent tool the next time it needs to act, and do not reply to this message.` }, parent_tool_use_id: null });
         return;
       }
       let to = Array.isArray(cmd.to) ? cmd.to : cmd.to ? [cmd.to] : [];
