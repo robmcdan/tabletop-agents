@@ -40,8 +40,11 @@ The composer at the bottom has a To selector with three kinds of message:
 Typing `@dm` or `@steve` at the start of a line does the same as picking
 them.
 
-* As a player: declare what your character does. The DM asks for rolls; you
-  roll by saying so ("Stealth check: 17") or ask the DM to roll for you.
+* As a player: say what you do and what you say, the way you would at a
+  table. Actions in first person, speech in quotes: `I shake my head.
+  "No. I don't buy it."` The agent players write the same way. The DM asks
+  for rolls; you roll by saying so ("Stealth check: 17") or ask the DM to
+  roll for you.
 * As the DM: narrate. The coordinator sends your narration to the players
   who would hear it and returns their actions as a script. A note to one
   player (`@mara you notice the guard is drunk`) is private, and her reply
