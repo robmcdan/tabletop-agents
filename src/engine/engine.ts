@@ -148,8 +148,11 @@ export async function createEngine(slug: string, opts: EngineOptions = {}): Prom
    * lines ("Yes.") are allowed to repeat.
    */
   const shownKeys: string[] = [];
+  /** The coordinator's own voice is for table management only; waiting notices are noise the interface already covers. */
+  const WAITING_NOTICE = /\b(waiting (on|for)|as soon as|will (go|show|appear|post)|sent .{0,80}\bto the dm|has(n't| not) (replied|answered|come back)|hasn't come back|still waiting|your (question|message|words) (is|are) with)\b/i;
   function pushLines(ls: TableLine[]) {
     for (const l of ls) {
+      if (l.speaker === "table" && WAITING_NOTICE.test(l.text)) continue;
       const key = lineKey(l.speaker, l.text);
       const dedupable = !l.private && l.text.replace(/[^a-z0-9]/gi, "").length >= 15;
       if (dedupable && shownKeys.includes(key)) continue;
@@ -498,6 +501,16 @@ export async function createEngine(slug: string, opts: EngineOptions = {}): Prom
     send(cmd: Extract<ClientCommand, { type: "say" }>) {
       // Table commands: "/respawn dm" or "/respawn <character id>" forgets a seat's agent so the
       // coordinator spawns it fresh (with the current prompt) and it catches up from the files.
+      const pause = /^\s*\/(pause|resume)\s*$/i.exec(cmd.text);
+      if (pause) {
+        const paused = pause[1].toLowerCase() === "pause";
+        const ts = Date.now();
+        pushLines([{ speaker: "table", speakerName: "Table", text: paused ? "(paused: the table waits until you type /resume)" : "(resumed)", ts, private: false }]);
+        inbox.push({ type: "user", message: { role: "user", content: paused
+          ? "[to: table]\n[system] The human paused the game. Start nothing and finish nothing at the table until a resume message arrives; answer only private notes. Do not reply to this message."
+          : "[to: table]\n[system] The human resumed the game. Continue from where the table stopped. Do not reply to this message unless there is something to post." }, parent_tool_use_id: null });
+        return;
+      }
       const slash = /^\s*\/respawn\s+(\S+)\s*$/i.exec(cmd.text);
       if (slash) {
         const ids = { ...(state.agentIds ?? {}) };

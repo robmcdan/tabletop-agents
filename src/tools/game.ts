@@ -330,7 +330,7 @@ export function gameTools(store: CampaignStore, opts: GameToolOptions = {}): Ret
 
   const writeSoul = tool(
     "write_soul",
-    "Write a character's soul file (full replacement, markdown). The scribe writes it when a character is created. A player may rewrite their own as the character changes, for example to update what they think of the others; keep every section and change only what play has changed.",
+    "Write a character's soul file (full replacement, markdown). The scribe writes it when a character is created; the DM may correct it. Players add to their own with append_soul instead.",
     { character_id: characterId, text: z.string().min(1).describe("The whole soul file (markdown)") },
     guard(async ({ character_id, text }) => {
       await store.getCharacter(character_id);

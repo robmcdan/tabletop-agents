@@ -23,8 +23,9 @@ browser  <-- WebSocket -->  src/server  <-->  src/engine (Claude Agent SDK query
   roster from character sheets, the tool server, hooks, and session resume.
 * `src/server/` is a small HTTP + WebSocket server that serves `web/` and
   bridges `GameEvent`s to the browser.
-* `web/` is a dependency-free single page app: one pane per seat, a human
-  input box with a "to" selector, and a character sheet viewer.
+* `web/` is a dependency-free single page app: the table transcript, a
+  table composer, a private chat panel per agent seat, and sheet and world
+  viewers.
 * `src/rules/` is the deterministic rules engine (no LLM).
 * `src/srd/` loads SRD 5.2.1 JSON from `data/srd/2024/` and indexes it.
 * `src/chargen/` builds mechanically valid characters from SRD data.
@@ -181,7 +182,7 @@ agent-dm mode, each beat:
 4. Coordinator posts the DM's narration to the table and waits for the human.
 
 human-dm mode: the human's narration goes to the players; the coordinator
-returns the script of their actions. Private notes (`@steve`) go only to that
-seat and that seat's reply is returned privately.
+returns the script of their actions. Private notes (sent from a player's panel)
+go only to that seat and that seat's reply is returned privately.
 
 The coordinator never invents a character's words. It relays.

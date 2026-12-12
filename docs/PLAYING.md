@@ -30,7 +30,9 @@ agent player, character sheets, and the world.
 There are three kinds of message:
 
 * **The Table**, from the box under the transcript, is always your character
-  at the table, in the scene. Everyone present hears it, the DM and NPCs
+  at the table, in the scene. The World tab in the sidebar is what your
+  character already knows about the setting; the agents have read it, so
+  read it once too. Everyone present hears it, the DM and NPCs
   respond to it, and it goes in the transcript.
 * **The DM's private chat**, in the Chats tab on the right, is out of
   character: how does this weapon work, what can I see from here, remind me
@@ -53,11 +55,16 @@ Each private chat is a collapsible panel with its own box.
 
 **Stop** interrupts the current turn.
 
-Typing `/respawn dm`, `/respawn <character id>`, or `/respawn all` in the
-composer forgets that seat's agent so it is spawned fresh with the current prompts; it
-catches up from its notes or journal, its soul file, and the transcript.
-Useful after updating the app, since a running seat keeps the prompt it was
-started with.
+Typing `/respawn dm`, `/respawn <character id or name>`, or `/respawn all`
+in the table box forgets that seat's agent so it is spawned fresh with the
+current prompts. A player catches up from its soul file, sheet, journal, and
+the transcript; the DM from the campaign state and transcript, and it reads
+its notes on request. An unknown name is reported, not an error.
+
+`/pause` freezes the table until `/resume`. Otherwise the game does not wait
+for you inside a beat: the agent players act, the DM narrates the result,
+and then the table idles until you speak, so nothing runs while you are
+away. In combat the order stops at your turn.
 
 ## Sessions and memory
 

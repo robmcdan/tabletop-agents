@@ -424,40 +424,67 @@
 
   // ---- feeds: a scrolling transcript, used by the table and each private panel
 
-  function nearBottom(node) {
-    return node.scrollHeight - node.scrollTop - node.clientHeight < 48;
+  /**
+   * A feed never scrolls on its own while the reader is reading: new lines append below without moving
+   * the viewport, and a pinned "N new" pill offers the way down. The one exception is the human's own
+   * line arriving right after they sent from that feed's composer. No ResizeObserver: the browser keeps
+   * scrollTop as it is when the feed resizes, which is exactly the "do not move my view" behaviour wanted.
+   */
+  function atBottom(node) {
+    return node.scrollHeight - node.scrollTop - node.clientHeight <= 4;
   }
 
+  /** True while a snapshot's history is being replayed, so nothing counts as "new". */
+  let replayingHistory = false;
+
   function makeFeed(container, jump, waiting) {
-    const feed = { el: container, jump, waiting: waiting || null, atBottom: true };
-    container.addEventListener("scroll", () => {
-      feed.atBottom = nearBottom(container);
-      if (feed.atBottom) jump.classList.add("hidden");
-    });
-    jump.addEventListener("click", () => settleFeed(feed, true));
-    // The header or sidebar changing size shrinks the feed; keep a reader who was at the bottom there.
-    if (typeof ResizeObserver === "function") {
-      new ResizeObserver(() => { if (feed.atBottom) container.scrollTop = container.scrollHeight; }).observe(container);
-    }
+    const feed = { el: container, jump, waiting: waiting || null, pending: 0, followMineUntil: 0 };
+    container.addEventListener("scroll", () => { if (atBottom(container)) clearPending(feed); });
+    jump.addEventListener("click", () => scrollToBottom(feed));
     return feed;
   }
 
-  /** Scroll to the bottom if the reader was already there; otherwise show the "new" pill instead of yanking. */
-  function settleFeed(feed, stick) {
-    if (stick) { feed.el.scrollTop = feed.el.scrollHeight; feed.atBottom = true; feed.jump.classList.add("hidden"); }
-    else if (feed.el.scrollHeight > feed.el.clientHeight) feed.jump.classList.remove("hidden");
+  function clearPending(feed) {
+    feed.pending = 0;
+    feed.jump.classList.add("hidden");
+  }
+
+  function scrollToBottom(feed) {
+    feed.el.scrollTop = feed.el.scrollHeight;
+    clearPending(feed);
+  }
+
+  function renderPill(feed) {
+    if (!feed.pending) { feed.jump.classList.add("hidden"); return; }
+    feed.jump.textContent = "\u2304 " + feed.pending + " new";
+    feed.jump.classList.remove("hidden");
+  }
+
+  /** The human just sent from this feed's composer: show their line when it lands (within a few seconds). */
+  function followNextMine(feed) {
+    feed.followMineUntil = Date.now() + 10_000;
+    scrollToBottom(feed);
   }
 
   function resetFeed(feed) {
     feed.el.innerHTML = "";
     if (feed.waiting) feed.el.appendChild(feed.waiting);
+    clearPending(feed);
   }
 
-  /** Append above the waiting rows, which always stay last. */
-  function feedAppend(feed, node) {
-    const stick = nearBottom(feed.el);
+  /** Append above the waiting rows, which always stay last. The viewport does not move. */
+  function feedAppend(feed, node, mine) {
     feed.el.insertBefore(node, feed.waiting);
-    settleFeed(feed, stick);
+    if (replayingHistory) return;
+    if (mine && feed.followMineUntil > Date.now()) {
+      feed.followMineUntil = 0;
+      scrollToBottom(feed);
+      return;
+    }
+    if (!atBottom(feed.el)) {
+      feed.pending++;
+      renderPill(feed);
+    }
   }
 
   /** A standing reminder at the top of the transcript of how to type at the table. */
@@ -465,7 +492,7 @@
     const asDm = human && human.id === "dm";
     const text = asDm
       ? 'You are the DM. Narrate to the table in plain prose; put a creature\'s speech in quotes after its bold name: **Old Harl (innkeeper):** "Not for sale." For a private word with a player, open Chats on the right.'
-      : 'How to play: type what you do and what you say, like at a table. Actions plain, speech in quotes: I shake my head. "Not a chance." Everything here is your character in the scene and everyone hears it. For a private word with the DM (rules, the world, a recap) or with a player, open Chats on the right.';
+      : 'How to play: type what you do and what you say, like at a table. Actions plain, speech in quotes: I shake my head. "Not a chance." Everything here is your character in the scene and everyone hears it. For a private word with the DM (rules, the world, a recap) or with a player, open Chats on the right. The World tab is what your character already knows about the setting; read it once.';
     addNotice(feed, text, "howto");
   }
 
@@ -492,7 +519,7 @@
     const text = el("div", "rtext");
     text.innerHTML = renderMd(line.text);
     row.appendChild(text);
-    feedAppend(feed, row);
+    feedAppend(feed, row, mine);
     return row;
   }
 
@@ -571,8 +598,8 @@
   }
 
   function renderWaiting() {
+    // Waiting rows come and go below the last line without moving the reader's view.
     const box = S.feed.waiting;
-    const stick = nearBottom(S.feed.el);
     box.innerHTML = "";
     for (const [seat, st] of S.status) {
       if (!st || st.state === "idle" || isMine(seat)) continue;
@@ -588,7 +615,6 @@
       row.appendChild(text);
       box.appendChild(row);
     }
-    settleFeed(S.feed, stick);
   }
 
   function setStatus(seat, state, detail) {
@@ -667,7 +693,7 @@
     panel.el.classList.toggle("open", open);
     panel.caret.textContent = open ? "▾" : "▸";
     if (open) {
-      settleFeed(panel.feed, true);
+      scrollToBottom(panel.feed);
       if (panelVisible(panel)) markRead(panel);
     }
   }
@@ -676,7 +702,7 @@
     panel.showRaw = on;
     panel.el.classList.toggle("show-raw", on);
     panel.rawToggle.checked = on;
-    settleFeed(panel.feed, true);
+    scrollToBottom(panel.feed);
   }
 
   function buildPanel(spec, prev) {
@@ -750,6 +776,7 @@
     const text = panel.composer.value.trim();
     if (!text) return;
     if (!sendCommand({ type: "say", text, to: panel.id })) return;
+    followNextMine(panel.feed);
     panel.composer.value = "";
     autoGrow(panel.composer, 120);
   }
@@ -856,9 +883,14 @@
     buildChats();
     clearStatuses();
     addHowToPlay(S.feed, human);
-    for (const line of snap.lines || []) onLine(line, true);
-    settleFeed(S.feed, true);
-    for (const p of S.panels.values()) settleFeed(p.feed, true);
+    replayingHistory = true;
+    try {
+      for (const line of snap.lines || []) onLine(line, true);
+    } finally {
+      replayingHistory = false;
+    }
+    scrollToBottom(S.feed);
+    for (const p of S.panels.values()) scrollToBottom(p.feed);
     buildTabs();
     loadWorld();
     markVisibleRead();
@@ -999,6 +1031,7 @@
     if (!text) return;
     // The engine echoes the human's line back as a `line` event, so nothing is rendered locally.
     if (!sendCommand({ type: "say", text })) return;
+    followNextMine(S.feed);
     composer.value = "";
     autoGrow(composer, 200);
   }
