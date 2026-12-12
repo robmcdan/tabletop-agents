@@ -117,11 +117,13 @@ export type SeatReplyKind = "draft" | "ooc" | "private" | "table" | "empty";
 export function classifySeatReply(raw: string): { kind: SeatReplyKind; text: string } {
   let text = raw.trim();
   if (!text) return { kind: "empty", text };
-  // An older DM prompt wrapped narration in a preamble and a separator; keep what follows the last separator.
-  const sep = text.lastIndexOf("\n---");
+  // An older DM prompt wrapped narration in a short preamble ("Here is the narration:") and a
+  // separator. Strip that only when the part before the first separator is clearly a preamble.
+  const sep = text.indexOf("\n---");
   if (sep >= 0) {
+    const before = text.slice(0, sep).trim();
     const after = text.slice(sep + 4).trim();
-    if (after) text = after;
+    if (after && before.length <= 300 && /narration|to show|to the table|updated|set the state|wrote/i.test(before)) text = after;
   }
   if (/^(\*\*)?draft\b/i.test(text)) return { kind: "draft", text: text.replace(/^(\*\*)?draft(\*\*)?\s*[:.-]?\s*/i, "").trim() };
   if (/^\(?ooc\)?[:\s]/i.test(text) || /^\(out of character\)/i.test(text)) return { kind: "ooc", text };

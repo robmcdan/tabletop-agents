@@ -70,9 +70,11 @@ describe("classifySeatReply", () => {
     expect(classifySeatReply("I shake my head. \"No.\"").kind).toBe("table");
     expect(classifySeatReply("   ").kind).toBe("empty");
   });
-  it("drops an old-style preamble before a separator", () => {
+  it("drops an old-style preamble before a separator but keeps a scene break", () => {
     const r = classifySeatReply("I updated the state. Here is the narration:\n\n---\n\nThe door opens.");
     expect(r).toEqual({ kind: "table", text: "The door opens." });
+    const scene = "The road climbs for an hour and the rain stops.\n\n---\n\nAt the top, a gate.";
+    expect(classifySeatReply(scene).text).toBe(scene);
   });
   it("keys lines loosely so the coordinator's copy matches the live one", () => {
     expect(lineKey("dm", "The door  opens!")).toBe(lineKey("dm", "the door opens"));

@@ -162,8 +162,7 @@ export async function createEngine(slug: string, opts: EngineOptions = {}): Prom
     }
     if (lines.length > 500) lines.splice(0, lines.length - 500);
   }
-  /** Seats whose next reply is a private draft (the coordinator asked for one) or a private note reply. */
-  const expectDraft = new Set<Seat>();
+  /** Seats whose next reply answers a private note from the human. */
   const expectPrivate = new Set<Seat>();
   function isSeat(id: Seat): boolean {
     return id === "dm" || sheets.some((c) => c.id === id && c.controller === "agent");
@@ -172,7 +171,7 @@ export async function createEngine(slug: string, opts: EngineOptions = {}): Prom
   function relaySeatReply(seat: Seat, raw: string, ts: number) {
     const { kind, text } = classifySeatReply(raw);
     if (kind === "empty") return;
-    if (kind === "draft" || expectDraft.has(seat)) { expectDraft.delete(seat); return; }
+    if (kind === "draft") return;
     const name = seat === "dm" ? "DM" : (sheets.find((c) => c.id === seat)?.name ?? seat);
     if (kind === "ooc" || kind === "private" || expectPrivate.has(seat)) {
       expectPrivate.delete(seat);
@@ -387,11 +386,9 @@ export async function createEngine(slug: string, opts: EngineOptions = {}): Prom
               const input = block.input as { subagent_type?: string; to?: string; recipient?: string; prompt?: string; message?: string; content?: string };
               const target = input.subagent_type ?? seatByAgentId.get(input.to ?? input.recipient ?? "") ?? input.to ?? "?";
               emit({ type: "status", from: target, state: "thinking" });
-              const sent = input.prompt ?? input.message ?? input.content ?? "";
-              if (isSeat(target)) {
-                if (/\bdraft\b/i.test(sent) && !/\bfinal\b/i.test(sent)) expectDraft.add(target);
-                if (/out of character|\(privately\)|private note|privately/i.test(sent)) expectPrivate.add(target);
-              }
+              // Drafts and private replies are recognized by how the seat prefixes its reply
+              // (DRAFT:, (OOC), (privately)) and by the human's own private sends, never by
+              // guessing from the coordinator's wording: that withheld real lines from the table.
             }
           }
         }
