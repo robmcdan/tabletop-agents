@@ -5,6 +5,7 @@
  */
 import { tool } from "@anthropic-ai/claude-agent-sdk";
 import { z } from "zod";
+import { beatOrder, SITUATIONS } from "../engine/order.js";
 import type { CampaignStore } from "../campaign/store.js";
 import { InitiativeEntry, type CampaignState } from "../campaign/types.js";
 import { Condition, type CharacterSheet } from "../rules/schema.js";
@@ -355,6 +356,27 @@ export function gameTools(store: CampaignStore, opts: GameToolOptions = {}): Ret
     { alwaysLoad: true },
   );
 
+  const beatOrderTool = tool(
+    "beat_order",
+    "Decide the order in which the agent players act this beat. Call it once per beat with the situation (social: talking and persuading; danger: something threatening just happened; exploration: searching, travelling, noticing; puzzle: a problem to reason through; combat: use the initiative tracker; default: plain rotation). Optionally name a character the DM or another character addressed directly, who then goes first. Returns the ordered character ids and records who went first for next time.",
+    {
+      situation: z.enum(SITUATIONS).default("default"),
+      addressed: z.string().optional().describe("Character id that was addressed by name, if any"),
+    },
+    guard(async ({ situation, addressed }) => {
+      const sheets = (await store.listCharacters()).filter((c) => c.controller === "agent");
+      const state = await store.getState();
+      const order = beatOrder({ seats: sheets, situation, state, addressed });
+      if (order.length) {
+        const next = await store.saveState({ lastFirstSeat: order[0] });
+        opts.onStateChange?.(next);
+      }
+      const names = order.map((id) => `${sheets.find((c) => c.id === id)?.name ?? id} (${id})`);
+      return ok(order.length ? `Order this beat (${situation}): ${names.join(", then ")}` : "No agent players.");
+    }),
+    { alwaysLoad: true },
+  );
+
   const readLog = tool(
     "read_log",
     "Read the last N entries of the current session's table transcript (what everyone said and did in public). Use it to catch up after being spawned or to check what was said.",
@@ -519,7 +541,7 @@ export function gameTools(store: CampaignStore, opts: GameToolOptions = {}): Ret
 
   return [
     rollDice, getCharacter, updateCharacter, adjustHp, deathSaveTool, spendResource, setConditionsTool, restTool,
-    readJournal, appendJournal, readSoul, writeSoul, appendSoul, readLog, getState, updateState, rollInitiative, readDmNotes, writeDmNotes,
+    readJournal, appendJournal, readSoul, writeSoul, appendSoul, readLog, beatOrderTool, getState, updateState, rollInitiative, readDmNotes, writeDmNotes,
     readWorld, writeWorld, levelUp,
   ] as ReturnType<typeof tool>[];
 }

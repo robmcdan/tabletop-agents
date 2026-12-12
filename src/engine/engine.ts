@@ -46,7 +46,7 @@ const WORLDBUILDER_TOOLS = [
 ];
 const SCRIBE_TOOLS = ["mcp__dnd__get_character", "mcp__dnd__update_character", "mcp__dnd__generate_character", "mcp__dnd__read_world", "mcp__dnd__read_soul", "mcp__dnd__write_soul", ...SRD_TOOLS];
 const COORDINATOR_TOOLS = [
-  "mcp__dnd__get_state", "mcp__dnd__update_state", "mcp__dnd__read_log", "mcp__dnd__get_character",
+  "mcp__dnd__get_state", "mcp__dnd__update_state", "mcp__dnd__read_log", "mcp__dnd__get_character", "mcp__dnd__beat_order",
   "mcp__dnd__generate_character", "mcp__dnd__read_world", ...SRD_TOOLS,
 ];
 

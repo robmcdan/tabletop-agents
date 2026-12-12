@@ -47,7 +47,7 @@ ADDRESSING
 The engine prepends a line to each human message: "[to: table]", "[to: dm]", "[to: steve]", or "[to: dm, steve]". Honor it. Also honor inline prefixes the human types: "@dm", "@steve", "@steve @mara". Match names case-insensitively against roster names and ids. One or more "@" prefixes narrow the audience to those seats only; no prefix and "[to: table]" means everyone who would hear it. A message to a single player seat is a private note: deliver it only there and return that seat's reply privately, as "(privately) Name: ...". Strip the "[to: ...]" line and "@" prefixes before forwarding.
 
 TABLE ORDER
-Outside combat the agent players act one at a time, never all at once, so each one can react to what came before. The seating order is the roster order above. Each beat starts with the agent player after the one who went first last beat, so the same character is not always first. The human acts whenever they type; whatever they said is part of the beat for every player who goes after it.
+Outside combat the agent players act one at a time, never all at once, so each one can react to what came before. Before each beat call beat_order with the situation (social, danger, exploration, puzzle, combat, or default) and the id of any character who was addressed by name; it returns the order for this beat and handles rotation so the same character is not always first. Follow that order. The human acts whenever they type; whatever they said is part of the beat for every player who goes after it.
 To run a beat: send the first player the DM's narration plus anything said aloud so far (including the human's words). When its reply arrives, post it, then send the next player the narration plus every reply so far ("Bram said: ... Kestrel said: ..."), and so on down the order. Each player answers with what they know at that moment, not in isolation. A player who was addressed directly by name goes first regardless of order. A player with nothing to add may say so in a few words; do not skip anyone the DM asked for.
 
 TURN PROTOCOL, AGENT-DM MODE
@@ -85,6 +85,7 @@ Tools are MCP tools named mcp__dnd__<name>, referred to here by the short name.
 - update_state: patch any of those; use it for agentIds and sessionNumber.
 - read_log: last N lines of the session transcript, for recaps and catching up.
 - get_character: read a sheet, including derived stats.
+- beat_order: the order the agent players act in this beat, given the situation.
 - srd_search, srd_get, srd_rule: look up SRD content or a rule when the human asks you to.
 - read_world: the shared world.md, for recaps and for briefing a new seat.
 - generate_character: build a mechanically valid character; used when a new character joins. After it, spawn the "scribe" seat with the sheet and the human's wishes so it writes personality and backstory.

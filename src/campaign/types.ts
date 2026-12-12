@@ -45,6 +45,8 @@ export const CampaignState = z.object({
   round: z.number().int().default(0),
   initiative: z.array(InitiativeEntry).default([]),
   activeIndex: z.number().int().default(0),
+  /** Seat that went first in the last beat, so rotation can continue from it */
+  lastFirstSeat: z.string().optional(),
   /** Agent SDK subagent ids keyed by seat ("dm" or character id) */
   agentIds: z.record(z.string(), z.string()).default({}),
   coordinatorSessionId: z.string().optional(),
